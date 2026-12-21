@@ -1,3 +1,5 @@
+import { Access } from "@/components/pilot/access";
+import { enrollment } from "@/lib/pilot/enrollment";
 import { StudentShell } from "@/components/student-shell";
 import { Suspense } from "react";
 import { requireRole } from "@/lib/auth";
@@ -10,5 +12,6 @@ export default function AlunoLayout({ children }: { children: React.ReactNode })
 
 async function StudentArea({ children }: { children: React.ReactNode }) {
   const user = await requireRole("STUDENT");
-  return <AvatarProvider initialAvatar={parseAvatar(user.avatar)}><StudentShell firstName={user.firstName} schoolName={user.school?.name ?? "Escola"}>{children}</StudentShell></AvatarProvider>;
+  const pupil=await enrollment(user);
+  return <AvatarProvider initialAvatar={parseAvatar(user.avatar)}><StudentShell firstName={user.firstName} schoolName={user.school?.name ?? "Escola"}>{pupil&&<Access id={user.id} supports={pupil.supports}/>}{children}</StudentShell></AvatarProvider>;
 }

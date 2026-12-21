@@ -1,3 +1,4 @@
+import { pilotEnabled } from "@/lib/pilot/local";
 import { CoordinationShell } from "@/components/coordination-shell";
 import "./coordination.css";
 import { Suspense } from "react";
@@ -9,5 +10,5 @@ export default function CoordinationLayout({ children }: { children: React.React
 
 async function CoordinationArea({ children }: { children: React.ReactNode }) {
   const user = await requireRole("COORDINATOR");
-  return <CoordinationShell firstName={user.firstName} lastName={user.lastName} schoolName={user.school?.name ?? "Escola"}>{children}</CoordinationShell>;
+  return <CoordinationShell pilot={pilotEnabled()} firstName={user.firstName} lastName={user.lastName} schoolName={user.school?.name ?? "Escola"}>{children}</CoordinationShell>;
 }

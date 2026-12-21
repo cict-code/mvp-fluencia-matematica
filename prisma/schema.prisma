@@ -7,6 +7,7 @@ datasource db {
 }
 
 enum Role {
+  SECRETARIAT
   ADMIN
   COORDINATOR
   TEACHER
@@ -47,6 +48,9 @@ enum ActivityStatus {
 }
 
 model School {
+  grants PilotGrant[]
+  periods PilotPeriod[]
+  simulations PilotSimulation[]
   id        String   @id @default(uuid()) @db.Uuid
   name      String
   address   String
@@ -61,6 +65,16 @@ model School {
 }
 
 model User {
+  grants PilotGrant[]
+  decisions PilotDecision[]
+  reviewHistory PilotReviewLog[]
+  followUps PilotFollowUp[]
+  examAttempts PilotAttempt[]
+  accessPlans PilotAccess[]
+  coverage CurriculumCoverage[]
+  evidence PilotEvidence[] @relation("PilotSubject")
+  observations PilotEvidence[] @relation("PilotAuthor")
+  simulations PilotSimulation[]
   id                 String      @id @default(uuid()) @db.Uuid
   schoolId           String?     @db.Uuid
   school             School?     @relation(fields: [schoolId], references: [id], onDelete: Restrict)
@@ -95,6 +109,10 @@ model User {
 }
 
 model SchoolClass {
+  pilotExams PilotExam[]
+  accessPlans PilotAccess[]
+  coverage CurriculumCoverage[]
+  evidence PilotEvidence[]
   id           String       @id @default(uuid()) @db.Uuid
   schoolId     String       @db.Uuid
   school       School       @relation(fields: [schoolId], references: [id], onDelete: Restrict)
@@ -354,4 +372,231 @@ model RouletteRound {
   elapsedMs    Int?
 
   @@id([matchId, position])
+}
+
+model CurriculumSource {
+  descriptors CurriculumDescriptor[]
+  id String @id
+  file String
+  digest String
+  pages Int
+  placements CurriculumPlacement[]
+}
+
+model CurriculumPlacement {
+  id String @id
+  sourceId String
+  source CurriculumSource @relation(fields: [sourceId], references: [id])
+  grade Int
+  term Int
+  month Int
+  page Int
+  code String
+  axis String
+  topic String
+  objective String
+  references Json
+  coverage CurriculumCoverage[]
+  evidence PilotEvidence[]
+
+  @@index([grade, term, month])
+  @@index([code])
+}
+
+enum CoverageState {
+  PLANNED
+  TAUGHT
+}
+
+model CurriculumCoverage {
+  classId String @db.Uuid
+  class SchoolClass @relation(fields: [classId], references: [id])
+  academicYear Int
+  placementId String
+  placement CurriculumPlacement @relation(fields: [placementId], references: [id])
+  state CoverageState
+  authorId String @db.Uuid
+  author User @relation(fields: [authorId], references: [id])
+  updatedAt DateTime @updatedAt
+  @@id([classId, academicYear, placementId])
+}
+
+model PilotPeriod {
+  schoolId String @db.Uuid
+  school School @relation(fields: [schoolId], references: [id])
+  academicYear Int
+  term Int
+  startsOn DateTime @db.Date
+  endsOn DateTime @db.Date
+  @@id([schoolId, academicYear, term])
+}
+
+model PilotEvidence {
+  id String @id @default(uuid()) @db.Uuid
+  classId String @db.Uuid
+  class SchoolClass @relation(fields: [classId], references: [id])
+  academicYear Int
+  studentId String @db.Uuid
+  student User @relation("PilotSubject", fields: [studentId], references: [id])
+  authorId String @db.Uuid
+  author User @relation("PilotAuthor", fields: [authorId], references: [id])
+  placementId String
+  placement CurriculumPlacement @relation(fields: [placementId], references: [id])
+  origin String
+  opportunity String
+  initialChoice Int?
+  correct Boolean?
+  assisted Boolean
+  attempts Int?
+  elapsedMs Int?
+  strategy String?
+  efficiency Int?
+  flexibility Int?
+  createdAt DateTime @default(now())
+  @@unique([studentId, opportunity])
+  @@index([classId, academicYear, studentId, createdAt])
+}
+
+model PilotSimulation {
+  id String @id @db.Uuid
+  authorId String @db.Uuid
+  author User @relation(fields: [authorId], references: [id])
+  schoolId String @db.Uuid
+  school School @relation(fields: [schoolId], references: [id])
+  grade Int
+  version String
+  input Json
+  result Json
+  createdAt DateTime @default(now())
+  @@index([schoolId, authorId, createdAt])
+}
+
+model CurriculumDescriptor {
+  sourceId String
+  source CurriculumSource @relation(fields: [sourceId], references: [id])
+  code String
+  page Int
+  correspondence String?
+  prompt String
+  @@id([sourceId, code])
+}
+
+// Apoios pedagógicos com vigência, sem diagnóstico ou texto clínico.
+model PilotAccess {
+  studentId  String @db.Uuid
+  classId    String @db.Uuid
+  student    User @relation(fields: [studentId], references: [id])
+  class      SchoolClass @relation(fields: [classId], references: [id])
+  authorId   String @db.Uuid
+  supports   String[]
+  validUntil DateTime @db.Date
+  updatedAt  DateTime @updatedAt
+
+  @@id([classId, studentId])
+}
+
+model PilotExam {
+  id           String @id @default(uuid()) @db.Uuid
+  classId      String @db.Uuid
+  class        SchoolClass @relation(fields: [classId], references: [id])
+  academicYear Int
+  grade        Int
+  term         Int
+  version      String
+  forms        Json
+  authorId     String @db.Uuid
+  createdAt    DateTime @default(now())
+  endsAt       DateTime
+  attempts     PilotAttempt[]
+
+  @@unique([classId, academicYear, term])
+}
+
+enum PilotStatus {
+  READY
+  ACTIVE
+  PAUSED
+  SUBMITTED
+  REVIEWED
+  RELEASED
+  INVALID
+}
+
+model PilotAttempt {
+  reviews PilotReviewLog[]
+  followUps PilotFollowUp[]
+  id          String @id @default(uuid()) @db.Uuid
+  examId      String @db.Uuid
+  exam        PilotExam @relation(fields: [examId], references: [id])
+  studentId   String @db.Uuid
+  student     User @relation(fields: [studentId], references: [id])
+  variant     String
+  status      PilotStatus @default(READY)
+  revision    Int @default(0)
+  entries     Json @default("[]")
+  review      Json?
+  result      Json?
+  reason      String?
+  deadline    DateTime
+  startedAt   DateTime?
+  submittedAt DateTime?
+  updatedAt   DateTime @updatedAt
+
+  @@unique([examId, studentId, variant])
+  @@index([studentId, status])
+}
+
+// Escopo explícito do piloto autenticado, independente do painel público.
+model PilotGrant {
+  actorId String @db.Uuid
+  schoolId String @db.Uuid
+  actor User @relation(fields: [actorId], references: [id])
+  school School @relation(fields: [schoolId], references: [id])
+  @@id([actorId, schoolId])
+}
+
+model PilotReviewLog {
+  attemptId String @db.Uuid
+  revision Int
+  attempt PilotAttempt @relation(fields: [attemptId], references: [id])
+  authorId String @db.Uuid
+  author User @relation(fields: [authorId], references: [id])
+  version String
+  cuts Json
+  review Json
+  result Json
+  createdAt DateTime @default(now())
+  @@id([attemptId, revision])
+}
+
+model PilotFollowUp {
+  id String @id @db.Uuid
+  attemptId String @db.Uuid
+  attempt PilotAttempt @relation(fields: [attemptId], references: [id])
+  teacherId String @db.Uuid
+  teacher User @relation(fields: [teacherId], references: [id])
+  revision Int
+  dimension String
+  action String
+  due DateTime @db.Date
+  outcome String?
+  closedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([attemptId, createdAt])
+}
+
+model PilotDecision {
+  id String @id @db.Uuid
+  actorId String @db.Uuid
+  actor User @relation(fields: [actorId], references: [id])
+  topic String
+  state String
+  owner String
+  version String
+  criterion String
+  resolution String
+  effective DateTime? @db.Date
+  revisit DateTime @db.Date
+  createdAt DateTime @default(now())
+  @@index([actorId, topic, createdAt])
 }

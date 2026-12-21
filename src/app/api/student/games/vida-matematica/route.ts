@@ -1,3 +1,7 @@
+import { enrollment } from "@/lib/pilot/enrollment";
+import { pilotEnabled } from "@/lib/pilot/local";
+import { chapters } from "@/lib/pilot/chapters";
+import { recordMission } from "@/lib/pilot/server";
 import { currentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ApiError, body, mutation } from "@/lib/coordination-server";
@@ -28,7 +32,10 @@ export async function POST(request: Request) {
     mutation(request);
     const user = await student();
     const input = await body(request);
-    const stage = vidaStages.find(item => item.id === input.stageId);
+    const pupil=await enrollment(user)
+    if(pilotEnabled()&&(!pupil||input.studentId!==user.id))throw new ApiError(403,"Confirme sua turma e seu acesso.")
+    const offer=pupil?[...chapters[pupil.grade],...(pupil.grade===5?vidaStages:[])]:vidaStages
+    const stage = offer.find(item => item.id === input.stageId);
     if (!stage) throw new ApiError(404, "Fase não encontrada.");
     const character = input.character as VidaCharacter;
     if (character !== "keven" && character !== "fernanda") throw new ApiError(400, "Personagem inválido.");
@@ -36,11 +43,12 @@ export async function POST(request: Request) {
     if (existing) return Response.json({ saved: true, alreadyCompleted: true, completedAt: existing.completedAt.toISOString() }, { headers });
     const completions = await prisma.vidaStageCompletion.findMany({ where: { studentId: user.id }, select: { stageId: true, completedAt: true } });
     const index = vidaStages.findIndex(item => item.id === stage.id);
-    if (!stageAvailable(index, completions.map(item => ({ stageId: item.stageId, completedAt: item.completedAt.toISOString() })))) throw new ApiError(409, "Esta fase ainda não foi desbloqueada.");
+    if (index>=0 && !stageAvailable(index, completions.map(item => ({ stageId: item.stageId, completedAt: item.completedAt.toISOString() })))) throw new ApiError(409, "Esta fase ainda não foi desbloqueada.");
     const answers = input.answers as VidaAnswer[];
     const result = gradeVida(stage, answers);
     const saved = await prisma.$transaction(async tx => {
       const completion = await tx.vidaStageCompletion.create({ data: { studentId: user.id, stageId: stage.id, character, answers: JSON.parse(JSON.stringify(answers)), correctCount: result.correctCount, totalMs: result.totalMs } });
+      await recordMission(tx, user, stage, answers);
       await tx.xpEvent.create({ data: { studentId: user.id, classId: user.classId!, sourceKey: `vida-matematica:${stage.id}:${user.id}`, amount: stage.xp, reason: `Vida Matemática — ${stage.title}` } });
       return completion;
     });

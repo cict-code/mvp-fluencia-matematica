@@ -31,5 +31,5 @@ export async function verifyAccess(token?: string): Promise<AccessClaims | null>
 }
 
 function isRole(value: unknown): value is Role {
-  return value === "ADMIN" || value === "COORDINATOR" || value === "TEACHER" || value === "STUDENT";
+  return value === "SECRETARIAT" || value === "ADMIN" || value === "COORDINATOR" || value === "TEACHER" || value === "STUDENT";
 }

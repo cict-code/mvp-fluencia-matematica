@@ -6,6 +6,10 @@ A primeira entrega recomendada é **um bimestre completo nas duas séries**. A c
 
 O plano cobre o ano inteiro. Os exemplos, os cortes e a tecnologia sugerida ainda precisam de validação. Esta documentação não altera o sistema em uso.
 
+**Teste das oito etapas** · [Guia integrado, relatórios e ensaio](12-diagnostico-e-ensaio.md). A turma A permite publicar e responder. A B já tem quatro bimestres fictícios. O professor confere cada nível, simula os cortes e acompanha ações. Coordenação e Secretaria recebem indicadores protegidos.
+
+**Próxima reunião** · [Oito etapas e roteiro da demonstração](10-etapas.md). Já é possível testar planejamento, práticas, uma trilha por série, avaliação com reposição e revisão no piloto local. Veja o [roteiro das etapas 04 a 06](11-piloto-aluno-e-avaliacao.md). Os cortes continuam em discussão.
+
 ## O que muda para a escola
 
 | Bimestre | 2º ano | 5º ano |

@@ -1,0 +1,105 @@
+.card {
+  padding: clamp(15px, 3vw, 28px);
+  background: white;
+  border: 1px solid #e5e2f3;
+  border-radius: 22px;
+  display: grid;
+  gap: 18px;
+  color: #2b2850;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.head,
+.bottom,
+.wallets {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.head span {
+  color: #6141c3;
+  font-weight: 700;
+  font-size: 13px;
+}
+.card h3,
+.card p {
+  margin: 3px 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.card button,
+.card select {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  background: #f5f3ff;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 8px 13px;
+  color: #5036b3;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.card select {
+  font-size: 15px;
+  margin-top: 5px;
+}
+.wallets button {
+  padding: 20px 8px;
+  background: #fbfbff;
+  border-color: #e9e6f7;
+  flex: 1 1 220px;
+}
+.wallets button[aria-pressed="true"] {
+  border-color: #573cc6;
+  background: #efebff;
+  box-shadow: 0 0 0 2px #d5cdff;
+}
+.wallets strong {
+  margin-right: 6px;
+}
+.wallets span {
+  font-size: 14px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: #c2eaf9;
+  color: #164873;
+  width: 58px;
+  height: 38px;
+  border: 2px solid #84c5e1;
+  outline: 1px dashed #5a96bf;
+  outline-offset: -5px;
+}
+.wallets span[data-value="5"] {
+  background: #edcafa;
+  color: #592978;
+  border-color: #cd99dd;
+  outline-color: #aa72ba;
+}
+.wallets span[data-value="1"] {
+  background: #f9f6ec;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #564213;
+  border: 4px solid #edc15f;
+  outline: none;
+  font-size: 12px;
+}
+.bottom {
+  align-items: end;
+}
+.card .confirm {
+  background: #603dc5;
+  color: white;
+}
+.card button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}

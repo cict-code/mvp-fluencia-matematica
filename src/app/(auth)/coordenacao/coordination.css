@@ -156,3 +156,6 @@
   .coord-chart-bars button { min-height:95px; }
   .coord-chart-day { font-size:9px; }
 }
+
+.coord-mobile-nav[data-pilot]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.coord-mobile-nav[data-pilot] a{min-width:0;font-size:clamp(8px,2.3vw,10px)}

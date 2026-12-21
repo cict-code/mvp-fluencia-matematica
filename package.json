@@ -16,11 +16,15 @@
     "db:migrate": "prisma migrate deploy",
     "verify:teacher-db": "node --env-file-if-exists=.env --import tsx scripts/verify-teacher-backend.ts",
     "verify:student-db": "node --env-file-if-exists=.env --import tsx scripts/verify-student-backend.ts",
-    "verify:flash-db": "node --env-file-if-exists=.env --import tsx scripts/verify-tabuada-flash-db.ts"
+    "verify:flash-db": "node --env-file-if-exists=.env --import tsx scripts/verify-tabuada-flash-db.ts",
+    "pilot:verify": "bash scripts/pilot-local.sh verify",
+    "pilot:local": "bash scripts/pilot-local.sh",
+    "test:pilot": "node --import tsx --test src/lib/pilot/*.test.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.1",
     "@prisma/adapter-neon": "^7.10.1",
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "bcryptjs": "^3.0.3",
     "jose": "^6.2.18",
@@ -28,7 +32,8 @@
     "pdf-lib": "^1.17.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "sonner": "^2.0.8"
+    "sonner": "^2.0.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -17,10 +17,10 @@ export async function proxy(request: NextRequest) {
   if (claims.mustChangePassword) return path === "/alterar-senha" ? NextResponse.next() : destination("/alterar-senha");
   if (path === "/alterar-senha") return destination(homeForRole(claims.role));
 
-  const role = path.startsWith("/aluno") ? "STUDENT"
+  const role = path.startsWith("/rede-piloto") ? "SECRETARIAT" : path.startsWith("/aluno") ? "STUDENT"
     : path.startsWith("/coordenacao") ? "COORDINATOR"
     : path.startsWith("/professor") ? "TEACHER" : "ADMIN";
   return claims.role === role ? NextResponse.next() : destination(homeForRole(claims.role));
 }
 
-export const config = { matcher: ["/login", "/renovar", "/alterar-senha", "/aluno/:path*", "/coordenacao/:path*", "/professor/:path*", "/admin/:path*"] };
+export const config = { matcher: ["/login", "/renovar", "/alterar-senha", "/aluno/:path*", "/coordenacao/:path*", "/professor/:path*", "/admin/:path*", "/rede-piloto/:path*"] };

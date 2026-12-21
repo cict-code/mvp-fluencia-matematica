@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import {pilotEnabled} from "@/lib/pilot/local";
 import Image from "next/image";
 import Link from "next/link";
 import hero from "@/assets/hero-explorer.png";
@@ -10,13 +12,15 @@ import { getRank } from "@/lib/ranks";
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "America/Fortaleza" }).format(new Date(value));
 
-export default async function AlunoHome() {
+export default function AlunoHome(){return <Suspense fallback={<p>Carregando sua trilha…</p>}><Home/></Suspense>}
+async function Home() {
   const { student, activities } = await getStudentData();
   const rank = getRank(student.xp);
   const next = activities.find(item => item.state === "Aberta" && !item.submissionStatus);
   const history = activities.filter(item => item.submissionStatus).slice(0, 4);
   return <div className="page-flow">
     <div className="page-heading"><div><span className="eyebrow">SEU ESPAÇO DE APRENDIZADO</span><h1>Olá, {student.firstName}! <span className="wave">✦</span></h1><p>Que bom ter você aqui. Vamos descobrir o que vem pela frente?</p></div><div className="heading-avatar"><StudentAvatar size={72}/></div></div>
+    {pilotEnabled()&&<Link className="button button-primary" href="/aluno/atividades">Minha trilha e avaliações · {student.gradeYear}º ano →</Link>}
     <section className="hero-card"><div className="hero-copy"><span className="hero-kicker"><Icon name="sparkles" size={16}/> SUA JORNADA</span><h2>A matemática fica mais divertida quando você joga.</h2><p>{next ? "Há uma atividade aberta para sua turma. Conheça sua próxima missão!" : "Quando seu professor abrir uma atividade, ela aparecerá aqui."}</p><Link href="/aluno/atividades" className="button button-white">Ver minhas atividades <Icon name="arrow" size={17}/></Link></div><div className="hero-art-wrap"><Image src={hero} alt="Estudante segurando uma estrela dourada" className="hero-art" sizes="(max-width: 800px) 0px, 390px" priority /></div><Image src={mobileHero} alt="Estudante sorrindo e acenando" className="hero-art-mobile" sizes="(max-width: 600px) 180px, 0px"/><span className="hero-spark hero-spark-one">✦</span><span className="hero-spark hero-spark-two">✦</span></section>
     <Link href="/aluno/jogos/vida-matematica" className="vida-home-banner"><Image src="/games/vida-matematica/feira-cenario.webp" alt="Barracas ilustradas da feira do bairro" fill sizes="(max-width: 800px) 100vw, 1100px"/><span className="vida-home-shade"/><span className="vida-home-copy"><small>✦ NOVA AVENTURA · SEMPRE DISPONÍVEL</small><strong>Vida Matemática</strong><span>Escolha Souzinha ou Fernanda e comece sua primeira missão na feira.</span><b>Jogar agora →</b></span></Link>
     <section className="stats-grid" aria-label="Seu progresso"><div className="stat-card"><span className="stat-icon violet">♛</span><span className="stat-caption">Posição na turma</span><strong>{student.position ? `${student.position}º` : "—"} <small>de {student.classSize}</small></strong><span className="stat-note">No ranking da sua turma</span></div><div className="stat-card"><span className="stat-icon blue">✦</span><span className="stat-caption">XP confirmado</span><strong>{student.xp.toLocaleString("pt-BR")}</strong><span className="stat-note">Pontos de experiência</span></div><div className="stat-card rank-stat"><Image src={rank.icon} alt="" width={52} height={52}/><span className="stat-caption">Sua patente</span><strong>{rank.title}</strong><span className="stat-note">Baseada no XP confirmado</span></div></section>

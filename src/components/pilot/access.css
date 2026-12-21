@@ -1,0 +1,143 @@
+.pilot-access {
+  position: relative;
+  z-index: 5;
+  color: #46338c;
+  margin: 0 0 12px;
+  font:
+    600 14px/1.5 Arial,
+    sans-serif;
+}
+.vida-app > .pilot-access {
+  margin: 0 auto;
+  padding: 6px 16px;
+  max-width: 1160px;
+}
+.pilot-access summary {
+  cursor: pointer;
+  width: fit-content;
+  padding: 8px 12px;
+  background: #efecff;
+  border-radius: 13px;
+  list-style: none;
+}
+.pilot-access[open] {
+  background: white;
+  border-radius: 16px;
+  padding: 12px;
+}
+.pilot-access div,
+.pilot-access label,
+.pilot-listen button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pilot-access div {
+  gap: 20px;
+  padding: 12px 4px;
+}
+.pilot-access input {
+  height: 20px;
+  width: 20px;
+  accent-color: #6340cd;
+}
+.pilot-access button,
+.pilot-listen button {
+  cursor: pointer;
+  font:
+    bold 15px Arial,
+    sans-serif;
+  padding: 10px 14px;
+  background: #efecff;
+  color: #49319d;
+  border: none;
+  border-radius: 13px;
+}
+.pilot-listen {
+  display: inline-grid;
+  gap: 5px;
+  justify-items: start;
+}
+.pilot-listen small {
+  color: #843520;
+  background: #fff5d0;
+  padding: 5px;
+}
+.pilot-note {
+  display: inline-grid;
+  place-content: center;
+  color: #12466b;
+  background: #c7e8ff;
+  border: 2px dashed #4677b5;
+  min-width: 78px;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+html[data-pilot~="still"] *,
+html[data-pilot~="still"] *::before,
+html[data-pilot~="still"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-pilot~="large"]
+  :is(.main-content, .vida-app)
+  :is(p, button, select, summary, label, small, strong) {
+  font-size: max(1.2rem, 19px) !important;
+  line-height: 1.45 !important;
+}
+html[data-pilot~="contrast"] :is(.main-content, .vida-app) {
+  color: #0f1131 !important;
+  background: #fff !important;
+}
+html[data-pilot~="contrast"]
+  :is(
+    .pilot-access,
+    .vida-dialogue,
+    .vida-stage-card,
+    .vida-intro-copy,
+    .section-block article,
+    [data-testing],
+    .page-heading
+  )
+  :is(p, label, small, h1, h2, h3, th, td) {
+  color: #0f1131 !important;
+  text-shadow: none !important;
+}
+html[data-pilot~="contrast"]
+  :is(.main-content, .vida-app)
+  :is(button, summary, select) {
+  color: white !important;
+  background: #101232 !important;
+  border: 2px solid #101232 !important;
+  padding: 10px;
+  border-radius: 12px;
+}
+html[data-pilot~="contrast"]
+  :is(.main-content, .vida-app)
+  button:is([aria-pressed="true"], .is-correct) {
+  background: #ffda4f !important;
+  color: #11142e !important;
+  outline: 2px solid #101232;
+}
+html[data-pilot~="contrast"]
+  :is(
+    .vida-dialogue,
+    .vida-stage-card,
+    .section-block article,
+    [data-testing] > div:not(:first-child)
+  ) {
+  border: 2px solid #101232;
+}
+html[data-pilot~="contrast"]
+  :is(.main-content, .vida-app)
+  :is(button, input, select):focus-visible {
+  outline: 4px solid #c44800;
+  outline-offset: 3px;
+}
+html[data-pilot] :focus-visible {
+  outline: 3px solid #b95000;
+  outline-offset: 3px;
+}
