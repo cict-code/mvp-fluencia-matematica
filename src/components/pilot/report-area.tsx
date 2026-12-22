@@ -1,3 +1,4 @@
+import { MunicipalBrand } from "../municipal-brand";
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -25,7 +26,7 @@ async function Authorized({ role }: Props) {
   return role === "SECRETARIAT" ? (
     <main className={s.network}>
       <header>
-        <strong>Fluência Matemática · Secretaria</strong>
+        <MunicipalBrand/><strong>Secretaria</strong>
         <LogoutButton className={s.logout} />
       </header>
       {panel}

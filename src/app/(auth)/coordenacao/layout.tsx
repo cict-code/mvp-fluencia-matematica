@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { requireRole } from "@/lib/auth";
 
 export default function CoordinationLayout({ children }: { children: React.ReactNode }) {
-  return <Suspense fallback={<p>Carregando...</p>}><CoordinationArea>{children}</CoordinationArea></Suspense>;
+  return <Suspense fallback={<p role="status">Carregando...</p>}><CoordinationArea>{children}</CoordinationArea></Suspense>;
 }
 
 async function CoordinationArea({ children }: { children: React.ReactNode }) {

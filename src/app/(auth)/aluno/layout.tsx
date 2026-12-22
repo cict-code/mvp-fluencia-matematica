@@ -7,7 +7,7 @@ import { AvatarProvider } from "@/components/avatar";
 import { parseAvatar } from "@/lib/avatar-options";
 
 export default function AlunoLayout({ children }: { children: React.ReactNode }) {
-  return <Suspense fallback={<p>Carregando...</p>}><StudentArea>{children}</StudentArea></Suspense>;
+  return <Suspense fallback={<p role="status">Carregando...</p>}><StudentArea>{children}</StudentArea></Suspense>;
 }
 
 async function StudentArea({ children }: { children: React.ReactNode }) {

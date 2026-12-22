@@ -11,3 +11,27 @@
 @media(max-width:720px){.ct-game{padding:12px 12px 28px}.ct-content{margin-top:18px}.ct-intro{grid-template-columns:1fr;padding:14px 23px 30px;min-height:0}.ct-intro-art img{width:min(55vw,210px)}.ct-intro-copy{text-align:center}.ct-intro-copy p{margin-inline:auto}.ct-intro-copy h1{font-size:35px}.ct-rules{text-align:left}.ct-primary{width:100%}.ct-question-panel{padding:22px 17px;border-radius:24px}.ct-question-panel h1{font-size:25px}.ct-options{grid-template-columns:1fr;gap:11px}.ct-option{min-height:66px;padding:12px;font-size:16px}.ct-hud-top{font-size:12px}.ct-clock{font-size:23px}.ct-question-footer{display:block}.ct-feedback-text{display:block;margin-top:8px}.ct-outro{padding:20px 17px 30px}}
 @media(max-width:380px){.ct-rules{grid-template-columns:1fr}.ct-brand{font-size:11px}.ct-result-grid strong{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.ct-intro-art img,.ct-danger .ct-time-fill,.ct-feedback-incorrect{animation:none}.ct-option,.ct-primary,.ct-icon-button,.ct-time-fill{transition:none}}
+
+.ct-game {font-family:var(--font);background:var(--active)}
+.ct-game::before,.ct-game .ct-orb {display:none}
+.ct-header {padding-bottom:12px;border-bottom:1px solid #ffffff38}
+.ct-header .ct-icon-button {background:var(--primary);border-radius:var(--radius);backdrop-filter:none}
+.ct-content .ct-panel {border-radius:var(--panel-radius);box-shadow:none}
+.ct-intro .ct-intro-copy h1 {font-size:clamp(26px,3.4vw,40px);line-height:1.15}
+.ct-intro .ct-intro-copy p {color:var(--muted)}
+.ct-game .ct-primary {background:var(--primary);color:white;border-radius:var(--radius);box-shadow:none;min-height:48px}
+.ct-game .ct-primary:hover {background:var(--hover);transform:none}
+.ct-game .ct-option {min-height:48px;border-radius:var(--radius)}
+.ct-game .ct-loading {font-size:16px;line-height:1.5}
+
+.ct-game .ct-panel {background:var(--paper);color:var(--ink)}
+.ct-game .ct-kicker {color:var(--primary);letter-spacing:.1em;font-size:12px}
+.ct-game :is(.ct-intro-copy,.ct-outro) h1 {color:var(--ink)}
+.ct-game .ct-rules span {background:var(--info);border:none;color:var(--active);font-weight:600;border-radius:var(--radius)}
+.ct-game .ct-intro-art::before {background:var(--info);filter:none}
+.ct-game .ct-intro-art img {animation:none;filter:none}
+@media (max-width: 720px) {
+  .ct-game .ct-intro {row-gap:16px}
+  .ct-game .ct-intro-art img,
+  .ct-game .ct-intro-art::before {width:min(48vw,170px)}
+}

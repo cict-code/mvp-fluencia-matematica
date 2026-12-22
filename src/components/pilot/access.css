@@ -1,11 +1,8 @@
 .pilot-access {
   position: relative;
   z-index: 5;
-  color: #46338c;
+  color: var(--hover);
   margin: 0 0 12px;
-  font:
-    600 14px/1.5 Arial,
-    sans-serif;
 }
 .vida-app > .pilot-access {
   margin: 0 auto;
@@ -16,13 +13,13 @@
   cursor: pointer;
   width: fit-content;
   padding: 8px 12px;
-  background: #efecff;
-  border-radius: 13px;
+  background: var(--bg);
+  border-radius: var(--radius);
   list-style: none;
 }
 .pilot-access[open] {
   background: white;
-  border-radius: 16px;
+  border-radius: var(--panel-radius);
   padding: 12px;
 }
 .pilot-access div,
@@ -40,19 +37,18 @@
 .pilot-access input {
   height: 20px;
   width: 20px;
-  accent-color: #6340cd;
+  accent-color: var(--primary);
 }
 .pilot-access button,
 .pilot-listen button {
   cursor: pointer;
   font:
-    bold 15px Arial,
-    sans-serif;
+    bold 15px var(--font);
   padding: 10px 14px;
-  background: #efecff;
-  color: #49319d;
+  background: var(--bg);
+  color: var(--primary);
   border: none;
-  border-radius: 13px;
+  border-radius: var(--radius);
 }
 .pilot-listen {
   display: inline-grid;
@@ -61,15 +57,15 @@
 }
 .pilot-listen small {
   color: #843520;
-  background: #fff5d0;
+  background: var(--warning-soft);
   padding: 5px;
 }
 .pilot-note {
   display: inline-grid;
   place-content: center;
-  color: #12466b;
-  background: #c7e8ff;
-  border: 2px dashed #4677b5;
+  color: var(--hover);
+  background: var(--info);
+  border: 2px dashed var(--primary);
   min-width: 78px;
   padding: 8px;
   border-radius: 6px;
@@ -141,3 +137,10 @@ html[data-pilot] :focus-visible {
   outline: 3px solid #b95000;
   outline-offset: 3px;
 }
+.pilot-access summary {
+  display:flex;align-items:center;gap:12px;min-height:44px;background:var(--info);
+  font-size:14px;font-weight:600;color:var(--primary)
+}
+.pilot-access summary::after {content:"";border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);width:6px;height:6px}
+.pilot-access[open] summary::after {transform:rotate(225deg)}
+.pilot-access label,.pilot-access button {min-height:44px}

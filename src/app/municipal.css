@@ -1,0 +1,1179 @@
+:root {
+  --primary: #1a5493;
+  --secondary: #086943;
+  --accent: #ffc933;
+  --info: #ddf0fa;
+  --bg: #f3f6f9;
+  --paper: #fff;
+  --raised: #fff;
+  --ink: #152d45;
+  --muted: #50647a;
+  --line: #d6e0e9;
+  --divider: #e3eaf0;
+  --control: #778b9f;
+  --success: var(--secondary);
+  --success-soft: #e2f5ed;
+  --warning: #804600;
+  --warning-soft: #fff4d4;
+  --danger: #a62739;
+  --danger-soft: #fff0f1;
+  --focus: #064981;
+  --hover: #123f76;
+  --active: #0f345c;
+  --disabled: #e6ebf0;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --radius: 8px;
+  --panel-radius: 12px;
+  --elevation: 0 12px 40px #102e4a26;
+  --gutter: clamp(20px, 2.6vw, 48px);
+  --section-gap: 20px;
+  --content-width: 1560px;
+  --nav-height: 72px;
+}
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+}
+html {
+  scroll-padding-block: 16px;
+}
+:where(input, select, textarea, button) {
+  font: inherit;
+  accent-color: var(--primary);
+}
+:where(button, a, summary, input, select, textarea) {
+  touch-action: manipulation;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+:where(button, summary, select):not(:disabled) {
+  cursor: pointer;
+}
+:where(a, button, label) svg {
+  flex-shrink: 0;
+}
+:where(h1, h2, h3, p) {
+  overflow-wrap: anywhere;
+}
+body :is(.municipal-content, .auth-form, .account-page) h1 {
+  color: var(--ink);
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+}
+body :is(.municipal-content, .auth-form) h2 {
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+body
+  :is(.municipal-content, .auth-form)
+  :is(
+    .eyebrow,
+    .coord-eyebrow,
+    .teacher-eyebrow,
+    .roulette-report-hero > div > span,
+    .hero-kicker
+  ) {
+  color: var(--primary);
+  letter-spacing: 0.09em;
+  font-size: 12px;
+  font-weight: 700;
+}
+body
+  :is(
+    .teacher-page-head,
+    .dash-hero,
+    .coord-page-intro,
+    .page-heading,
+    .sec-page-title,
+    .roulette-report-hero
+  )
+  p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+body
+  :is(
+    .teacher-page-head,
+    .dash-hero,
+    .coord-page-intro,
+    .page-heading,
+    .roulette-report-hero
+  )
+  h1 {
+  margin: 4px 0;
+}
+body :is(.teacher-page, .coord-page, .page-flow, .sec-page) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+}
+body :is(.teacher-page, .coord-page, .page-flow, .sec-page) > * {
+  min-width: 0;
+}
+body :is(.teacher-shell, .coord-shell, .sec-shell, .app-shell) {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+}
+.skip-main {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  transform: translateY(-160%);
+  padding: 12px;
+  background: white;
+  color: var(--primary);
+  z-index: 90;
+  border-radius: var(--radius);
+}
+.skip-main:focus {
+  transform: none;
+}
+.municipal-rail {
+  position: sticky;
+  inset-block-start: 0;
+  flex: 0 0 240px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 20px 14px 16px;
+  border-block-start: 4px solid transparent;
+  border-image: linear-gradient(
+    to right,
+    #dc2626 0 25%,
+    #ffc933 25% 50%,
+    var(--color-blue-500, oklch(62.3% 0.214 259.815)) 50% 75%,
+    #0b7a4d 75% 100%
+  ) 1;
+  color: white;
+  background: var(--primary);
+}
+.municipal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.07;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: white;
+}
+.municipal-brand img {
+  display: block;
+  width: 80px;
+  height: auto;
+  margin: -10px -10px -10px -4px;
+}
+.municipal-brand span span {
+  display: block;
+}
+.municipal-area {
+  border-top: 1px solid #ffffff42;
+  margin: 24px 8px 12px;
+  padding: 24px 6px 0;
+  color: var(--info);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.municipal-rail nav {
+  display: grid;
+  gap: 4px;
+}
+.municipal-rail nav a,
+body .municipal-exit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  min-height: 46px;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: white;
+  text-align: left;
+}
+.municipal-rail nav a:hover,
+.municipal-exit:hover {
+  background: var(--hover);
+}
+.municipal-rail nav a[aria-current] {
+  color: var(--active);
+  background: white;
+  box-shadow: inset 5px 0 var(--accent);
+  font-weight: 700;
+}
+.municipal-rail nav a[aria-current] svg {
+  color: var(--primary);
+}
+.municipal-foot {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.municipal-foot::before {
+  content: "";
+  display: block;
+  margin: 0 8px 12px;
+  height: 1px;
+  background: #ffffff42;
+}
+.municipal-foot .municipal-exit {
+  width: 100%;
+}
+.municipal-frame {
+  flex: 1;
+  min-width: 0;
+}
+.municipal-bar,
+.municipal-unit,
+.municipal-account,
+.staff,
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.municipal-bar {
+  background: white;
+  border-bottom: 1px solid var(--line);
+  min-height: 64px;
+  justify-content: space-between;
+  padding: 8px
+    max(var(--gutter), calc((100% - var(--content-width)) / 2 + var(--gutter)));
+}
+.municipal-unit,
+.staff,
+.topbar-user {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.municipal-unit svg {
+  color: var(--primary);
+}
+.staff small {
+  color: var(--muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+.staff > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  background: var(--info);
+  color: var(--active);
+  border-radius: 50%;
+  font-size: 13px;
+}
+.municipal-content {
+  max-width: var(--content-width);
+  margin: auto;
+  padding: 24px var(--gutter) 72px;
+}
+.municipal-account .municipal-exit,
+.compact-brand,
+.municipal-frame + nav {
+  display: none;
+}
+.sec-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  padding: 8px;
+}
+.sec-sidebar-footer small {
+  display: block;
+  margin-top: 4px;
+  color: var(--info);
+  font-size: 12px;
+}
+.sec-nav-compact {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .municipal-rail {
+    flex-basis: 212px;
+    padding-inline: 8px;
+  }
+  .municipal-rail nav a {
+    padding-inline: 10px;
+    gap: 8px;
+  }
+  .municipal-brand {
+    font-size: 18px;
+  }
+}
+@media (max-width: 940px) {
+  html {
+    scroll-padding-bottom: calc(
+      var(--nav-height) + 16px + env(safe-area-inset-bottom)
+    );
+  }
+  .municipal-rail,
+  .municipal-unit,
+  .staff > span:last-child {
+    display: none;
+  }
+  .municipal-bar {
+    background: var(--primary);
+    border: 0;
+    color: white;
+    min-height: 60px;
+  }
+  .compact-brand,
+  .municipal-account .municipal-exit {
+    display: flex;
+  }
+  .municipal-account .municipal-exit {
+    padding: 6px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .municipal-brand {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .municipal-brand img {
+    width: 62px;
+    margin: -8px -6px -8px -10px;
+  }
+  .municipal-content {
+    padding-block: 20px
+      calc(var(--nav-height) + 28px + env(safe-area-inset-bottom));
+  }
+  .municipal-frame + nav {
+    display: grid;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    background: white;
+    border-top: 1px solid var(--line);
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+  }
+  .municipal-frame + nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 56px;
+    line-height: 1.25;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+  .municipal-frame + nav a[aria-current] {
+    background: var(--info);
+    color: var(--active);
+    box-shadow: inset 0 3px var(--primary);
+  }
+  .sec-nav-compact {
+    display: block;
+  }
+  .sec-mobile-nav .sec-nav-full {
+    display: none;
+  }
+  .municipal-bar .sec-profile {
+    display: none;
+  }
+  .municipal-bar .sec-demo {
+    background: transparent;
+    color: white;
+    padding: 0;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --gutter: 16px;
+    --section-gap: 16px;
+  }
+  .municipal-account {
+    gap: 6px;
+  }
+  .municipal-account .topbar-user span {
+    display: none;
+  }
+  .municipal-frame + nav a {
+    font-size: 11px;
+  }
+  .municipal-frame + nav:has(a:nth-child(6)),
+  .municipal-frame + nav:not(.bottom-nav) {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: row;
+  }
+  .municipal-frame + nav:not(.bottom-nav) a {
+    flex-direction: row;
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .municipal-frame + nav:not(.bottom-nav) svg {
+    width: 16px;
+  }
+  html:has(.municipal-frame + nav:not(.bottom-nav)) {
+    --nav-height: 98px;
+  }
+}
+@media (max-width: 380px) {
+  .municipal-frame + nav:not(.bottom-nav) a {
+    font-size: 11px;
+  }
+  .municipal-account .staff {
+    display: none;
+  }
+}
+
+/* Ações e campos compartilhados pelos módulos. */
+body :is(.teacher-button, .coord-button, .sec-button, .button, .ui-action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font: 600 14px/1.35 var(--font);
+  border-radius: var(--radius);
+  white-space: normal;
+  text-align: center;
+  box-shadow: none;
+  transform: none;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s;
+}
+body
+  :is(
+    .button-primary,
+    .teacher-button-primary,
+    .coord-button.primary,
+    .sec-button.primary,
+    .ui-action.primary
+  ) {
+  background: var(--primary);
+  color: white;
+}
+body
+  :is(
+    .button-primary,
+    .teacher-button-primary,
+    .coord-button.primary,
+    .sec-button.primary,
+    .ui-action.primary
+  ):hover {
+  background: var(--hover);
+}
+body
+  :is(
+    .button-primary,
+    .teacher-button-primary,
+    .coord-button.primary,
+    .sec-button.primary,
+    .ui-action.primary
+  ):active {
+  background: var(--active);
+}
+body
+  :is(
+    .teacher-button-secondary,
+    .coord-button.secondary,
+    .sec-button.secondary,
+    .ui-action.outline,
+    .button-white
+  ) {
+  background: white;
+  color: var(--primary);
+  border: 1px solid var(--control);
+}
+body
+  :is(
+    .teacher-button-secondary,
+    .coord-button.secondary,
+    .sec-button.secondary,
+    .ui-action.outline,
+    .button-white
+  ):hover {
+  background: var(--info);
+  border-color: var(--primary);
+}
+body
+  :is(
+    .ui-action.secondary,
+    .ui-action.ghost,
+    .ui-action.icon,
+    .teacher-icon-link,
+    .coord-icon-button,
+    .sec-icon-button
+  ) {
+  background: var(--info);
+  color: var(--primary);
+  border: 0;
+}
+body
+  :is(
+    .ui-action.ghost,
+    .ui-action.icon,
+    .teacher-icon-link,
+    .coord-icon-button
+  ) {
+  background: transparent;
+}
+body
+  :is(
+    .ui-action.icon,
+    .teacher-icon-link,
+    .coord-icon-button,
+    .sec-icon-button,
+    .coord-row-actions button,
+    .teacher-question-actions button,
+    .teacher-modal-head button,
+    .teacher-drawer-head button,
+    .dash-close
+  ) {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 6px;
+  border-radius: var(--radius);
+}
+body
+  :is(
+    .ui-action.icon,
+    .ui-action.ghost,
+    .teacher-icon-link,
+    .coord-icon-button,
+    .sec-icon-button,
+    .coord-row-actions button
+  ):hover {
+  background: var(--info);
+}
+body
+  :is(
+    .teacher-text-button,
+    .coord-text-link,
+    .text-link,
+    .sec-text-link,
+    .ui-action.link
+  ) {
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+body
+  :is(
+    .teacher-text-button,
+    .coord-text-link,
+    .text-link,
+    .sec-text-link,
+    .ui-action.link,
+    .teacher-table-title,
+    .sec-school-link
+  ):hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body :is(.ui-action.destructive, .coord-button.danger, .teacher-button.danger) {
+  background: var(--danger);
+  color: white;
+}
+body
+  :is(
+    .ui-action.destructive,
+    .coord-button.danger,
+    .teacher-button.danger
+  ):hover {
+  background: #82192b;
+}
+body
+  :is(
+    .teacher-button,
+    .coord-button,
+    .sec-button,
+    .button,
+    .ui-action
+  ):disabled {
+  cursor: not-allowed;
+  background: var(--disabled);
+  color: var(--muted);
+  opacity: 1;
+  border-color: transparent;
+}
+body
+  :is(.teacher-shell, .coord-shell, .sec-shell)
+  :is(
+    input:not([type="radio"], [type="checkbox"], [type="range"]),
+    textarea,
+    select
+  ) {
+  font-size: 14px;
+  line-height: 1.4;
+  min-width: 0;
+  max-width: 100%;
+  letter-spacing: normal;
+  color: var(--ink);
+  border-color: var(--control);
+  border-radius: var(--radius);
+}
+body
+  :is(.teacher-shell, .coord-shell)
+  :is(input:not([type="radio"], [type="checkbox"], [type="range"]), select) {
+  min-height: 42px;
+}
+body :is(.coord-search, .coord-select-wrap, .teacher-search, .sec-select) {
+  border-color: var(--control);
+  border-radius: var(--radius);
+  min-height: 44px;
+}
+body
+  :is(
+    .coord-search,
+    .coord-select-wrap,
+    .teacher-search,
+    .sec-select
+  ):focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+body
+  :is(.coord-search, .coord-select-wrap, .teacher-search, .sec-select)
+  :is(input, select):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+body
+  :is(
+    .teacher-form-panel,
+    .teacher-modal,
+    .teacher-student-dialog,
+    .coord-form,
+    .teacher-question-editor,
+    .dash-toolbar,
+    .coord-analytics-filters,
+    .roulette-report-filters
+  )
+  label {
+  font-size: 14px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+  font-weight: 600;
+  min-width: 0;
+}
+body :is(.teacher-field-row, .coord-form-grid, .teacher-filter-row) > * {
+  min-width: 0;
+}
+body :is(.teacher-form-footer, .coord-dialog-actions) {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+body :is(.teacher-form-error, .coord-form-error, .form-error, .dash-error) {
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 0;
+  border-left: 4px solid var(--danger);
+  font-size: 14px;
+  margin: 8px 0;
+}
+body
+  :is(
+    .teacher-empty,
+    .coord-empty,
+    .sec-empty,
+    .dash-empty,
+    .student-empty,
+    .coord-analytics-empty
+  ) {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 14px;
+  padding: 24px 16px;
+  background: var(--bg);
+  border: 0;
+  border-radius: var(--radius);
+  text-align: center;
+}
+body
+  :is(
+    .teacher-panel,
+    .coord-panel,
+    .coord-directory,
+    .coord-analytics-panel,
+    .sec-panel,
+    .roulette-report-panel,
+    .card-surface,
+    .activity-card,
+    .rank-progress-card
+  ) {
+  background: white;
+  box-shadow: none;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  min-width: 0;
+}
+body
+  :is(
+    .teacher-section-head,
+    .coord-directory-head,
+    .coord-panel-heading,
+    .sec-panel-head,
+    .section-heading,
+    .roulette-report-panel
+  )
+  h2 {
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+body
+  :is(
+    .teacher-filter-row,
+    .coord-filters,
+    .sec-list-toolbar,
+    .dash-student-filters
+  ) {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+body
+  :is(
+    .teacher-table-wrap,
+    .coord-table-scroll,
+    .coord-analytics-scroll,
+    .sec-table-scroll,
+    .roulette-report-scroll
+  ) {
+  max-width: 100%;
+  overflow: auto;
+  overscroll-behavior-inline: contain;
+}
+body
+  :is(
+    .teacher-table,
+    .coord-table,
+    .coord-analytics-table,
+    .sec-table,
+    .roulette-report-scroll table
+  ) {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+body
+  :is(
+    .teacher-table,
+    .coord-table,
+    .coord-analytics-table,
+    .sec-table,
+    .roulette-report-scroll table
+  )
+  thead
+  th {
+  padding-block: 12px;
+  background: #edf3f8;
+  color: #344f67;
+  font: 600 13px/1.4 var(--font);
+  letter-spacing: normal;
+  text-transform: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+}
+body
+  :is(
+    .teacher-table,
+    .coord-table,
+    .coord-analytics-table,
+    .sec-table,
+    .roulette-report-scroll table
+  )
+  tbody
+  :is(td, th) {
+  padding-block: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  border-color: var(--divider);
+}
+body
+  :is(
+    .teacher-table,
+    .coord-table,
+    .coord-analytics-table,
+    .sec-table,
+    .roulette-report-scroll table
+  )
+  tbody
+  tr:hover {
+  background: #f1f8fd;
+}
+body :is(.teacher-pagination, .coord-pagination) {
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+}
+body :is(.teacher-tabs, .coord-tabs, .dash-tabs) {
+  max-width: 100%;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+body :is(.teacher-tabs, .coord-tabs, .dash-tabs) button {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 14px;
+  white-space: nowrap;
+  color: var(--muted);
+  border-radius: 0;
+}
+body
+  :is(.teacher-tabs, .coord-tabs, .dash-tabs)
+  button:is(.active, [aria-selected="true"]) {
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary);
+  background: transparent;
+}
+body
+  :is(
+    .teacher-student-dialog,
+    .coord-dialog,
+    .sec-dialog,
+    .dash-dialog,
+    .teacher-modal
+  ) {
+  border-radius: 14px;
+  box-shadow: var(--elevation);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+body dialog::backdrop {
+  background: #0a234375;
+}
+body :focus-visible {
+  outline: 3px solid var(--focus) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px white !important;
+}
+body
+  :is(
+    .municipal-bar,
+    .municipal-rail,
+    .municipal-frame + nav,
+    .teacher-tabs,
+    .coord-tabs,
+    .dash-tabs
+  )
+  :focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--focus) !important;
+}
+body .municipal-rail a:not([aria-current]):focus-visible,
+body .municipal-rail button:focus-visible {
+  outline-color: var(--accent) !important;
+}
+body > p[role="status"],
+.municipal-content > p[role="status"],
+.dash-loading {
+  padding: 24px;
+  color: var(--primary);
+  font-size: 15px;
+  background: white;
+  border-left: 4px solid var(--primary);
+}
+@media (max-width: 940px) {
+  body
+    :is(
+      .coord-row-actions button,
+      .teacher-icon-link,
+      .coord-icon-button,
+      .sec-icon-button,
+      .teacher-question-actions button,
+      .teacher-modal-head button,
+      .teacher-drawer-head button,
+      .dash-close,
+      .teacher-pagination button,
+      .coord-pagination button
+    ) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  body
+    :is(.teacher-shell, .coord-shell, .sec-shell)
+    :is(
+      input:not([type="radio"], [type="checkbox"], [type="range"]),
+      textarea,
+      select
+    ) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 680px) {
+  body
+    :is(
+      .teacher-page-head,
+      .coord-page-intro,
+      .sec-page-title,
+      .dash-hero,
+      .teacher-section-head,
+      .coord-directory-head,
+      .sec-panel-head,
+      .section-heading
+    ) {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  body
+    :is(
+      .teacher-filter-row,
+      .coord-filters,
+      .sec-list-toolbar,
+      .dash-student-filters
+    )
+    > :is(label, select) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 100%;
+  }
+  body .coord-select-wrap select {
+    width: 100%;
+    max-width: none;
+  }
+  body :is(.teacher-button, .coord-button, .sec-button, .button) {
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Indicadores comparáveis na mesma faixa, sem depender de cartões por cor. */
+body
+  :is(
+    .dash-kpi-grid,
+    .teacher-stat-grid,
+    .sec-kpis,
+    .coord-analytics-kpis,
+    .coord-summary-strip,
+    .roulette-report-kpis,
+    .stats-grid
+  ) {
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+body
+  :is(
+    .dash-kpi-grid,
+    .teacher-stat-grid,
+    .sec-kpis,
+    .coord-analytics-kpis,
+    .coord-summary-strip,
+    .roulette-report-kpis,
+    .stats-grid
+  )
+  > :is(div, article) {
+  padding: 16px 18px;
+  min-height: auto;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  background: white;
+  color: var(--ink);
+}
+body
+  :is(
+    .dash-kpi-grid,
+    .teacher-stat-grid,
+    .sec-kpis,
+    .coord-analytics-kpis,
+    .roulette-report-kpis,
+    .stats-grid
+  )
+  > :is(div, article)
+  > strong {
+  font-size: clamp(22px, 2vw, 30px);
+  margin: 6px 0;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--active);
+}
+body :is(.teacher-stat-grid, .stats-grid) > div > strong:last-child {
+  margin-bottom: 0;
+}
+body .teacher-stat-grid > div > strong.teacher-stat-word {
+  font-size: 18px;
+}
+body
+  :is(
+    .dash-kpi,
+    .teacher-stat-grid > div,
+    .coord-analytics-kpi,
+    .roulette-report-kpis article
+  )
+  > span,
+body .sec-kpi-label,
+body .stat-caption {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+body .dash-kpi.primary small {
+  color: var(--muted);
+}
+body .dash-kpi-grid .dash-kpi.primary {
+  background: var(--info);
+}
+body .coord-analytics-kpi .coord-analytics-icon,
+body .coord-summary-strip .coord-summary-icon {
+  display: none;
+}
+body .sec-kpi-top {
+  margin: 0;
+}
+body .sec-kpi-top .sec-delta {
+  padding: 2px 4px;
+}
+@media (max-width: 680px) {
+  body
+    :is(
+      .dash-kpi-grid,
+      .teacher-stat-grid,
+      .sec-kpis,
+      .coord-analytics-kpis,
+      .coord-summary-strip,
+      .roulette-report-kpis,
+      .stats-grid
+    )
+    > :is(div, article) {
+    padding: 12px;
+  }
+  body
+    :is(.teacher-stat-grid, .stats-grid, .coord-summary-strip)
+    > div:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+dialog.modal-layer {
+  color: var(--ink);
+  inset: 0;
+  margin: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  background: transparent;
+}
+dialog.modal-layer:not([open]) {
+  display: none;
+}
+dialog.modal-layer.teacher-drawer-backdrop {
+  padding: 0;
+}
+body:has(.modal-layer[open]) {
+  overflow: hidden;
+}
+@media (max-width: 940px) {
+  body .municipal-bar :focus-visible {
+    outline-color: var(--accent) !important;
+  }
+}
+
+/* Mantém os cabeçalhos acessíveis dentro da região com rolagem. */
+:is(
+  .teacher-table-wrap,
+  .coord-table-scroll,
+  .sec-table-scroll,
+  .coord-analytics-scroll,
+  .roulette-report-scroll
+) {
+  position: relative;
+}
+body
+  :is(.municipal-content, .modal-layer)
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  font-weight: 400;
+}
+body
+  :is(.teacher-panel, .coord-panel, .sec-panel)
+  :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+body .dash-page .dash-hero-actions {
+  align-items: stretch;
+}
+body .sec-panel .sec-table tr :is(th, td):not(:first-child) {
+  font-variant-numeric: tabular-nums;
+}
+body .municipal-content .podium-intro .eyebrow {
+  color: white;
+}
+@media (max-width: 680px) {
+  .teacher-page-head,
+  .teacher-page-head > div {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .municipal-content .teacher-stat-grid,
+  .municipal-content .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.filter-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  align-content: end;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.filter-field.filter-query {
+  flex: 1 1 240px;
+}
+.filter-field :is(.teacher-search, .coord-search, .coord-select-wrap) {
+  width: 100%;
+  min-width: 0;
+}
+.filter-field:has(> select) select {
+  min-height: 44px;
+}
+@media (max-width: 680px) {
+  body .filter-field {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+}

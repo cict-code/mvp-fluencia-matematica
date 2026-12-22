@@ -244,7 +244,7 @@ export function RouletteGame({ studentId }: { studentId: string }) {
   return <main className="roulette-game">
     <header className="roulette-top">
       <Link href="/aluno/vitrine" className="roulette-back" onNavigate={stopSound}><Icon name="arrow" size={16}/> <span>Vitrine de jogos</span></Link>
-      <span className="roulette-brand"><span aria-hidden="true">✦</span> Fluência Matemática</span>
+      <span className="roulette-brand">Fluência Matemática</span>
       <button className="roulette-sound" type="button" onClick={toggleSound} aria-pressed={!muted}>{muted ? "♪ Som desligado" : "♫ Som ligado"}</button>
     </header>
     <div className="roulette-wrap">

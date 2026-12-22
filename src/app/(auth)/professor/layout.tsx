@@ -5,7 +5,7 @@ import { TeacherShell } from "@/components/teacher-shell";
 import "./teacher.css";
 
 export default function TeacherLayout({ children }: { children: React.ReactNode }) {
-  return <Suspense fallback={<p>Carregando área do professor...</p>}><AuthenticatedTeacher>{children}</AuthenticatedTeacher></Suspense>;
+  return <Suspense fallback={<p role="status">Carregando área do professor...</p>}><AuthenticatedTeacher>{children}</AuthenticatedTeacher></Suspense>;
 }
 async function AuthenticatedTeacher({ children }: { children: React.ReactNode }) {
   const user = await requireRole("TEACHER");

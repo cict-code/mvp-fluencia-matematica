@@ -220,3 +220,23 @@
   100% { transform:none; opacity:1; filter:none; }
 }
 @media (prefers-reduced-motion:reduce) { .roulette-correction-result { animation:none; } }
+
+.roulette-game {
+  --rq-white: white;
+  --rq-pale: var(--info);
+  --rq-dark: var(--active);
+  --rq-gold: var(--accent);
+  background:var(--active);font-family:var(--font)
+}
+.roulette-game .roulette-title h1 {font-size:clamp(30px,3vw,44px);letter-spacing:-.04em;text-shadow:none}
+.roulette-game .roulette-title p {line-height:1.45}
+.roulette-game .roulette-top :is(a,button) {background:var(--primary);color:white;border:1px solid #ffffff78;min-height:44px;border-radius:var(--radius)}
+.roulette-game .roulette-arena {background:var(--primary);border:1px solid #ffffff30;border-radius:var(--panel-radius);box-shadow:none}
+.roulette-game :is(.roulette-deco,.roulette-orbit),.roulette-game .roulette-arena::before {display:none}
+.roulette-game :is(.roulette-console,.roulette-summary) {background:#102d4c;border-radius:var(--panel-radius);box-shadow:none}
+.roulette-game .roulette-primary {min-height:46px;border-radius:var(--radius);color:var(--ink);background:var(--accent);box-shadow:none}
+.roulette-game .roulette-primary:hover {background:var(--warning-soft)}
+.roulette-game .roulette-ready p {font-size:14px}
+.roulette-game .roulette-focus {background:var(--active);border:2px solid var(--info);border-radius:14px}
+.roulette-game .roulette-keypad button:not(.confirm) {background:var(--primary);color:white;border-color:var(--control)}
+@media(min-height:620px) { .roulette-game .roulette-keypad button {min-height:44px} }

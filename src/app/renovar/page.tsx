@@ -1,10 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense } from "react";
+import { MunicipalBrand } from "@/components/municipal-brand";
 
-export default function RenewPage() { return <Suspense fallback={<p>Renovando sessão...</p>}><Renew/></Suspense>; }
+export default function RenewPage() {
+  return (
+    <Suspense fallback={<p role="status">Renovando sessão...</p>}>
+      <Renew />
+    </Suspense>
+  );
+}
 
 function Renew() {
   const router = useRouter();
@@ -14,10 +20,28 @@ function Renew() {
     if (started.current) return;
     started.current = true;
     const requested = params.get("returnTo") ?? "/";
-    const target = requested.startsWith("/") && !requested.startsWith("//") ? requested : "/";
+    const target =
+      requested.startsWith("/") && !requested.startsWith("//")
+        ? requested
+        : "/";
     fetch("/api/auth/refresh", { method: "POST", credentials: "same-origin" })
-      .then(response => { router.replace(response.ok ? target : "/login"); router.refresh(); })
-      .catch(() => { router.replace("/login"); router.refresh(); });
+      .then((response) => {
+        router.replace(response.ok ? target : "/login");
+        router.refresh();
+      })
+      .catch(() => {
+        router.replace("/login");
+        router.refresh();
+      });
   }, [params, router]);
-  return <main style={{ padding: 40 }}><p>Renovando sessão...</p></main>;
+  return (
+    <main className="account-page">
+      <div>
+        <header>
+          <MunicipalBrand />
+        </header>
+        <p role="status">Renovando sessão...</p>
+      </div>
+    </main>
+  );
 }

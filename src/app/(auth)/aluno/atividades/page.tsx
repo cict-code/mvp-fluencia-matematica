@@ -24,7 +24,7 @@ function ActivityCard({ activity }: { activity: Activity }) {
 }
 
 export default function AtividadesPage() {
-  return <Suspense fallback={<p>Carregando atividades…</p>}><ActivityList /></Suspense>;
+  return <Suspense fallback={<p role="status">Carregando atividades…</p>}><ActivityList /></Suspense>;
 }
 
 async function ActivityList() {

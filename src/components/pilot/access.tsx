@@ -28,7 +28,7 @@ export function Access({ id, supports }: { id: string; supports: string[] }) {
   }, [settings]);
   return (
     <details className="pilot-access">
-      <summary>☰ &nbsp; Acessibilidade</summary>
+      <summary>Acessibilidade</summary>
       <div>
         {visible.map((k) => (
           <label key={k}>

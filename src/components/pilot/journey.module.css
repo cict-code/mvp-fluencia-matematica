@@ -2,11 +2,9 @@
   display: grid;
   gap: 16px;
   min-width: 0;
-  color: #292747;
+  color: var(--ink);
   font:
-    500 16px/1.55 "Segoe UI",
-    Arial,
-    sans-serif;
+    500 16px/1.55 var(--font);
 }
 .journey :is(h2, h3, p) {
   margin: 0;
@@ -22,8 +20,8 @@
 .journey small {
   font-size: 13px;
   letter-spacing: 0.4px;
-  color: #6044ba;
-  font-weight: 750;
+  color: var(--primary);
+  font-weight: 700;
 }
 .journey fieldset {
   display: grid;
@@ -49,44 +47,44 @@
 .journey a {
   font: inherit;
   font-weight: 650;
-  border: 1px solid #dcd8ef;
+  border: 1px solid var(--line);
   background: #fff;
-  border-radius: 13px;
-  color: #5336b6;
+  border-radius: var(--radius);
+  color: var(--primary);
   min-height: 45px;
   padding: 10px 16px;
   cursor: pointer;
 }
 .journey button:hover,
 .journey button[aria-pressed="true"] {
-  background: #f1edff;
-  border-color: #6c48e2;
-  box-shadow: 0 0 0 1px #6c48e2;
+  background: var(--bg);
+  border-color: var(--primary);
+  box-shadow: none;
 }
 .journey .action,
 .journey .terms button[aria-pressed="true"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #6444d4;
+  background: var(--primary);
   color: white;
   border-color: transparent;
   text-decoration: none;
   justify-self: start;
 }
 .journey .action:hover {
-  background: #4530a2;
+  background: var(--primary);
 }
 .journey button:disabled {
-  opacity: 0.55;
+  opacity: .78;
   cursor: not-allowed;
 }
 .story,
 .test {
-  border: 1px solid #e4e2ef;
+  border: 1px solid var(--line);
   background: #fff;
-  border-radius: 23px;
-  box-shadow: 0 6px 20px #372c6707;
+  border-radius: var(--panel-radius);
+  box-shadow: none;
   overflow: hidden;
   min-width: 0;
 }
@@ -118,19 +116,19 @@
 }
 .test .heading > span {
   background: #eaf7f3;
-  color: #14664d;
+  color: var(--success);
   padding: 6px 13px;
-  border-radius: 22px;
+  border-radius: var(--panel-radius);
   font-size: 14px;
   font-weight: bold;
 }
 .test summary {
   cursor: pointer;
-  color: #5134b6;
+  color: var(--primary);
   font-weight: 650;
 }
 .test progress {
-  accent-color: #6240ce;
+  accent-color: var(--primary);
   width: 100%;
   height: 12px;
 }
@@ -141,7 +139,7 @@
   cursor: pointer;
 }
 .test input[type="checkbox"] {
-  accent-color: #6748d6;
+  accent-color: var(--primary);
   width: 22px;
   height: 22px;
   min-height: 0;
@@ -160,19 +158,19 @@
   font-size: 19px;
   min-height: 68px;
   text-align: left;
-  color: #30294d;
+  color: var(--ink);
 }
 .options strong {
   border-radius: 50%;
-  background: #eeeaff;
-  color: #5943c8;
+  background: var(--info);
+  color: var(--primary);
   min-width: 34px;
   height: 34px;
   display: grid;
   place-items: center;
 }
 .options button[aria-pressed="true"] strong {
-  background: #6043c7;
+  background: var(--primary);
   color: white;
 }
 .fields {
@@ -189,16 +187,16 @@
 .fields :is(input, select) {
   min-width: 0;
   width: 100%;
-  color: #292745;
+  color: var(--ink);
 }
 .row {
   justify-content: center;
 }
 .row strong {
-  color: #4831a6;
+  color: var(--primary);
   padding: 9px 15px;
-  background: #efebff;
-  border-radius: 12px;
+  background: var(--bg);
+  border-radius: var(--radius);
 }
 .dots {
   display: flex;
@@ -211,25 +209,25 @@
   grid-template-columns: repeat(5, 18px);
   gap: 5px;
   padding: 12px;
-  border: 2px dashed #554acb;
-  border-radius: 16px;
+  border: 2px dashed var(--primary);
+  border-radius: var(--panel-radius);
 }
 .dots i {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #3753c7;
+  background: var(--primary);
 }
 .dots div + div {
-  border-color: #188864;
+  border-color: var(--success);
 }
 .dots div + div i {
-  background: #188864;
+  background: var(--success);
 }
 .visual {
   width: min(100%, 440px);
-  background: #f7f7fc;
-  border-radius: 15px;
+  background: var(--bg);
+  border-radius: var(--panel-radius);
   padding: 10px;
 }
 .visual td,
@@ -242,14 +240,14 @@
 }
 .visual span {
   display: block;
-  background: #6852cf;
+  background: var(--primary);
   height: 18px;
   border-radius: 4px;
 }
 .test [role="alert"] {
-  color: #8a3700;
+  color: var(--warning);
   background: #fff2da;
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 12px;
 }
 @media (max-width: 680px) {
@@ -280,3 +278,7 @@
 .journey fieldset h3 {
   scroll-margin-top: 125px;
 }
+.journey .terms button {min-width:46px}
+.journey .terms button[aria-pressed="true"] {box-shadow:inset 0 -4px var(--accent)}
+.journey .action:hover {background:var(--hover)}
+.journey .story {border-left:4px solid var(--primary)}

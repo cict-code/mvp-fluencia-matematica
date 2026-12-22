@@ -1,11 +1,11 @@
 .card {
   padding: clamp(15px, 3vw, 28px);
   background: white;
-  border: 1px solid #e5e2f3;
-  border-radius: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
   display: grid;
   gap: 18px;
-  color: #2b2850;
+  color: var(--ink);
   font-size: 16px;
   margin-bottom: 16px;
 }
@@ -19,7 +19,7 @@
   flex-wrap: wrap;
 }
 .head span {
-  color: #6141c3;
+  color: var(--primary);
   font-weight: 700;
   font-size: 13px;
 }
@@ -36,11 +36,11 @@
   align-items: center;
   justify-content: center;
   min-height: 46px;
-  background: #f5f3ff;
+  background: var(--bg);
   border: 2px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--panel-radius);
   padding: 8px 13px;
-  color: #5036b3;
+  color: var(--primary);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
@@ -51,14 +51,14 @@
 }
 .wallets button {
   padding: 20px 8px;
-  background: #fbfbff;
-  border-color: #e9e6f7;
+  background: var(--bg);
+  border-color: var(--line);
   flex: 1 1 220px;
 }
 .wallets button[aria-pressed="true"] {
-  border-color: #573cc6;
-  background: #efebff;
-  box-shadow: 0 0 0 2px #d5cdff;
+  border-color: var(--primary);
+  background: var(--info);
+  box-shadow: none;
 }
 .wallets strong {
   margin-right: 6px;
@@ -68,27 +68,27 @@
   border-radius: 7px;
   display: grid;
   place-items: center;
-  background: #c2eaf9;
-  color: #164873;
+  background: var(--info);
+  color: var(--hover);
   width: 58px;
   height: 38px;
-  border: 2px solid #84c5e1;
-  outline: 1px dashed #5a96bf;
+  border: 2px solid var(--control);
+  outline: 1px dashed var(--primary);
   outline-offset: -5px;
 }
 .wallets span[data-value="5"] {
-  background: #edcafa;
-  color: #592978;
-  border-color: #cd99dd;
-  outline-color: #aa72ba;
+  background: #f0e6fa;
+  color: var(--hover);
+  border-color: var(--control);
+  outline-color: var(--muted);
 }
 .wallets span[data-value="1"] {
   background: #f9f6ec;
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: #564213;
-  border: 4px solid #edc15f;
+  color: var(--warning);
+  border: 4px solid var(--accent);
   outline: none;
   font-size: 12px;
 }
@@ -96,10 +96,10 @@
   align-items: end;
 }
 .card .confirm {
-  background: #603dc5;
+  background: var(--primary);
   color: white;
 }
 .card button:disabled {
-  opacity: 0.55;
+  opacity: .78;
   cursor: default;
 }
