@@ -1,0 +1,209 @@
+.access-page {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  background: white;
+}
+.access-brand {
+  background: var(--primary);
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(28px, 6vh, 76px) 14% 0;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.access-brand .municipal-brand {
+  font-size: 24px;
+}
+.access-brand .municipal-brand img {
+  width: 96px;
+  margin-left: -20px;
+}
+.access-copy {
+  margin-top: clamp(36px, 8vh, 96px);
+  max-width: 450px;
+}
+.access-copy::before {
+  content: "";
+  display: block;
+  width: 52px;
+  height: 5px;
+  background: var(--accent);
+  margin-bottom: 20px;
+}
+.access-copy strong {
+  font-size: clamp(34px, 3.4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.access-copy p {
+  font-size: 17px;
+  color: var(--info);
+  margin: 16px 0 0;
+  max-width: 360px;
+}
+.access-art {
+  width: min(96%, 46vh, 480px);
+  margin: auto auto -12%;
+  height: auto;
+}
+.access-brand::after {
+  content: "";
+  position: absolute;
+  bottom: -34vh;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  width: 72vh;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff0d;
+  box-shadow: 0 0 0 56px #ffffff08;
+}
+.access-body {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  place-items: center;
+  padding: 36px 32px 24px;
+}
+.access-body > small {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 28px;
+}
+.auth-form {
+  width: min(100%, 408px);
+}
+.auth-form h1 {
+  margin: 8px 0;
+}
+.auth-form > p,
+.login-help p,
+.account-page p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+.login-form {
+  margin: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.login-form label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.login-form label:not(:first-child) {
+  margin-top: 12px;
+}
+.login-form input {
+  background: white;
+  color: var(--ink);
+  width: 100%;
+  height: 48px;
+  font-size: 16px;
+  border: 1px solid var(--control);
+  border-radius: var(--radius);
+  padding: 0 14px;
+}
+.login-form input::placeholder {
+  color: var(--muted);
+}
+.password-wrap {
+  position: relative;
+}
+.password-wrap input {
+  padding-right: 52px;
+}
+.password-wrap button {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: white;
+  color: var(--primary);
+  border-radius: 6px;
+}
+.password-wrap button:hover {
+  background: var(--info);
+}
+.login-form .login-submit {
+  margin-top: 16px;
+  min-height: 48px;
+  font-size: 16px;
+}
+.login-help {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  font-size: 14px;
+}
+.login-help svg {
+  color: var(--primary);
+}
+.login-help p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+.account-page {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  padding: 20px;
+}
+.account-page > div {
+  background: white;
+  border-radius: var(--panel-radius);
+  padding: 28px;
+  max-width: 480px;
+}
+.account-page header {
+  background: var(--primary);
+  margin: -28px -28px 28px;
+  padding: 20px;
+  border-radius: 12px 12px 0 0;
+}
+.account-page .button {
+  margin-top: 20px;
+}
+@media (max-width: 800px) {
+  .access-page {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr;
+  }
+  .access-copy,
+  .access-brand::after,
+  .access-art {
+    display: none;
+  }
+  .access-brand {
+    padding: 20px max(24px, calc(50% - 204px));
+    border-bottom: 4px solid var(--accent);
+  }
+  .access-brand .municipal-brand {
+    font-size: 20px;
+  }
+  .access-brand .municipal-brand img {
+    width: 80px;
+    margin-left: -14px;
+  }
+  .access-body {
+    padding: 32px 24px 20px;
+    align-items: start;
+  }
+  .login-form {
+    margin: 24px 0;
+  }
+}

@@ -160,3 +160,22 @@
 .vida-map-character strong{color:#203d42;font-size:15px;margin:2px 0}
 .vida-map-character button{padding:4px 0;border:0;background:none;color:#12634e;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:1050px){.vida-map-character{margin-top:0}}
+
+.vida-app {font-family:var(--font);background:var(--bg);color:var(--ink)}
+.vida-app .vida-header {background:white;box-shadow:none;border-bottom:1px solid var(--line)}
+.vida-app .vida-logo,.vida-app .vida-back {color:var(--primary)}
+.vida-app .vida-logo b {color:var(--secondary)}
+.vida-app .vida-back {display:inline-flex;align-items:center;min-height:44px}
+.vida-app .vida-intro {margin-block:20px;border:1px solid var(--line);border-radius:var(--panel-radius);box-shadow:none}
+.vida-intro .vida-intro-copy {padding:clamp(20px,3vw,44px)}
+.vida-intro .vida-intro-copy h1 {font-size:clamp(28px,3.2vw,44px);line-height:1.15;color:var(--ink)}
+.vida-intro .vida-intro-copy p {color:var(--muted)}
+.vida-intro .vida-intro-facts span {border-radius:6px;background:var(--success-soft);color:var(--secondary)}
+.vida-app .vida-primary {border-radius:var(--radius);background:var(--primary);box-shadow:none;min-height:46px}
+.vida-app .vida-primary:hover {background:var(--hover);transform:none}
+.vida-app .vida-stage-card {border-radius:var(--panel-radius)}
+
+.vida-app .vida-online:not(.offline),.vida-app .vida-pill {color:var(--secondary)}
+.vida-app .vida-pill {background:var(--success-soft);border-radius:6px;font-size:12px}
+.vida-app .vida-stage-status.is-complete {background:var(--success);border-color:var(--success)}
+.vida-app .vida-stage-meta {font-size:12px}

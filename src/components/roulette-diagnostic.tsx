@@ -43,7 +43,7 @@ export function RouletteDiagnostic() {
 
   return <div className="roulette-diagnostic">
     <header className="roulette-report-hero">
-      <div><span>✦ &nbsp; DIAGNÓSTICO DE FLUÊNCIA</span><h1>Roleta Matemática</h1><p>Acompanhe acertos, erros e tempo de resposta nas partidas livres.</p></div>
+      <div><span>DIAGNÓSTICO DE FLUÊNCIA</span><h1>Roleta Matemática</h1><p>Acompanhe acertos, erros e tempo de resposta nas partidas livres.</p></div>
       {data?.classId && <a href={`${rouletteReportApi}?${key}&format=csv`}><Icon name="activities" size={18}/> Baixar CSV</a>}
     </header>
     <div className="roulette-report-filters">

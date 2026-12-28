@@ -31,8 +31,8 @@ export function SecretaryDashboard({ view, school }: { view: View; school?: Scho
   return <div className="sec-page">
     <PageTitle {...title} back={view === "school"} actions={view !== "reports" && view !== "schools" && view !== "alerts" &&
       <ReportButton data={data} kind={view === "learning" || view === "usage" ? view : "executive"}/>}/>
-    {view === "overview" && <OverviewBanner data={data}/>}
     <FilterBar school={school}/>
+    {view === "overview" && <OverviewBanner data={data}/>}
     {view === "overview" && <Overview data={data}/>}
     {view === "schools" && <Schools data={data}/>}
     {view === "school" && <SchoolProfile data={data}/>}
@@ -48,16 +48,11 @@ function OverviewBanner({ data }: { data: Dashboard }) {
   const priority = new Set(data.alerts.filter(alert => alert.severity === "priority" && !reviewed.has(alert.id)).map(alert => alert.school.id)).size;
   return <section className="sec-hero" aria-label="Resumo do recorte">
     <div className="sec-hero-content">
-      <span className="sec-hero-eyebrow"><span className="sec-hero-mark">✦</span> {data.scope}</span>
+      <span className="sec-hero-eyebrow">{data.scope}</span>
       <h2>{priority ? `${priority} ${priority === 1 ? "escola precisa" : "escolas precisam"} de atenção prioritária` : "Nenhuma escola com prioridade em aberto"}</h2>
       <p>{number(data.current.active)} alunos ativos em {data.rows.length} {data.rows.length === 1 ? "escola" : "escolas"} no período selecionado.</p>
-      <Link className="sec-button sec-hero-button" href="/sec/alertas">Ver alertas <SecIcon name="arrow" size={16}/></Link>
     </div>
-    <div className="sec-hero-art" aria-hidden="true">
-      <span className="sec-hero-orbit outer"/><span className="sec-hero-orbit inner"/>
-      <span className="sec-hero-dots"/><span className="sec-hero-star one">✧</span><span className="sec-hero-star two">✦</span>
-      <div className="sec-hero-illustration"><div className="sec-hero-bars"><i/><i/><i/><i/><i/></div><span className="sec-hero-trend"><SecIcon name="trend" size={25}/></span></div>
-    </div>
+    <Link className="sec-button secondary" href="/sec/alertas">Ver alertas <SecIcon name="arrow" size={16}/></Link>
   </section>;
 }
 

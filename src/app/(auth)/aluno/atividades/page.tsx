@@ -1,3 +1,8 @@
+import {StudentArea} from "@/components/pilot/student-area";
+import { Suspense } from "react";
+import { pilotEnabled } from "@/lib/pilot/local";
+import { Payment } from "@/components/pilot/payment";
+import { savedPayment } from "@/lib/pilot/payment-server";
 import { Icon } from "@/components/icons";
 import { getStudentData } from "@/lib/student-data";
 import { gameTitle } from "@/lib/game-catalog";
@@ -18,13 +23,19 @@ function ActivityCard({ activity }: { activity: Activity }) {
   </article>;
 }
 
-export default async function AtividadesPage() {
+export default function AtividadesPage() {
+  return <Suspense fallback={<p role="status">Carregando atividades…</p>}><ActivityList /></Suspense>;
+}
+
+async function ActivityList() {
   const { activities, student } = await getStudentData();
+  const pilot = pilotEnabled() && student.gradeYear === 2;
   const open = activities.filter(item => item.state === "Aberta" && !item.submissionStatus);
   const scheduled = activities.filter(item => item.state === "Agendada" && !item.submissionStatus);
   const history = activities.filter(item => item.submissionStatus || item.state === "Fechada");
   return <div className="page-flow"><div className="page-heading"><div><span className="eyebrow">SUAS MISSÕES</span><h1>Atividades</h1><p>{student.className ? `Atividades da turma ${student.className}.` : "Você ainda não está vinculado a uma turma."}</p></div></div>
-    <section className="section-block"><div className="section-heading"><div><span className="eyebrow">DISPONÍVEL AGORA</span><h2>Atividades abertas</h2></div></div>{open.length ? <div className="student-activity-list">{open.map(item => <ActivityCard key={item.id} activity={item}/>)}</div> : <div className="card-surface student-empty">Nenhuma atividade aberta para sua turma no momento.</div>}</section>
+    {pilotEnabled() && student.classYear && (student.gradeYear===2||student.gradeYear===5) && <StudentArea grade={student.gradeYear} year={student.classYear}/>}
+    <section className="section-block"><div className="section-heading"><div><span className="eyebrow">DISPONÍVEL AGORA</span><h2>Atividades abertas</h2></div></div>{pilot && <Payment previous={await savedPayment(student.id)}/>} {open.length ? <div className="student-activity-list">{open.map(item => <ActivityCard key={item.id} activity={item}/>)}</div> : pilot ? null : <div className="card-surface student-empty">Nenhuma atividade aberta para sua turma no momento.</div>}</section>
     {scheduled.length > 0 && <section className="section-block"><div className="section-heading"><div><span className="eyebrow">EM BREVE</span><h2>Agendadas</h2></div></div><div className="student-activity-list">{scheduled.map(item => <ActivityCard key={item.id} activity={item}/>)}</div></section>}
     <section className="section-block"><div className="section-heading"><div><span className="eyebrow">SUA JORNADA</span><h2>Histórico</h2></div></div>{history.length ? <div className="student-activity-list">{history.map(item => <ActivityCard key={item.id} activity={item}/>)}</div> : <div className="card-surface student-empty">Seu histórico aparecerá aqui quando houver atividades concluídas ou encerradas.</div>}</section>
   </div>;

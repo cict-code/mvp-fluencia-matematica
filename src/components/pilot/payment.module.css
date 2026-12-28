@@ -1,0 +1,105 @@
+.card {
+  padding: clamp(15px, 3vw, 28px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  display: grid;
+  gap: 18px;
+  color: var(--ink);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.head,
+.bottom,
+.wallets {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.head span {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+}
+.card h3,
+.card p {
+  margin: 3px 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.card button,
+.card select {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: var(--panel-radius);
+  padding: 8px 13px;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.card select {
+  font-size: 15px;
+  margin-top: 5px;
+}
+.wallets button {
+  padding: 20px 8px;
+  background: var(--bg);
+  border-color: var(--line);
+  flex: 1 1 220px;
+}
+.wallets button[aria-pressed="true"] {
+  border-color: var(--primary);
+  background: var(--info);
+  box-shadow: none;
+}
+.wallets strong {
+  margin-right: 6px;
+}
+.wallets span {
+  font-size: 14px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  background: var(--info);
+  color: var(--hover);
+  width: 58px;
+  height: 38px;
+  border: 2px solid var(--control);
+  outline: 1px dashed var(--primary);
+  outline-offset: -5px;
+}
+.wallets span[data-value="5"] {
+  background: #f0e6fa;
+  color: var(--hover);
+  border-color: var(--control);
+  outline-color: var(--muted);
+}
+.wallets span[data-value="1"] {
+  background: #f9f6ec;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--warning);
+  border: 4px solid var(--accent);
+  outline: none;
+  font-size: 12px;
+}
+.bottom {
+  align-items: end;
+}
+.card .confirm {
+  background: var(--primary);
+  color: white;
+}
+.card button:disabled {
+  opacity: .78;
+  cursor: default;
+}

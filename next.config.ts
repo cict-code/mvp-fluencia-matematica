@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(process.env.PILOT_SOCKET ? { devIndicators: false as const } : {}),
   experimental: {
     agentFeedback: true,
     useTypeScriptCli: false,

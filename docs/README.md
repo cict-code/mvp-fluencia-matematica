@@ -1,5 +1,7 @@
 # Fluência Matemática — documentação do MVP
 
+**Próxima etapa · [Resumo do piloto curricular do 2º e 5º ano](planejamento/fluencia-bimestral/README.md).** O planejamento pós-reuniões reúne a análise dos documentos da rede, as trilhas e avaliações bimestrais, o 2AFM e os critérios de inclusão, segurança e validação. As propostas ainda não foram implementadas.
+
 Este diretório guarda as decisões do produto, as regras e o estado do MVP para apresentação à Secretaria Municipal de Educação. A autenticação, os cadastros da coordenação e a área do professor usam o banco; as telas do aluno consultam dados reais; os jogos implementados são Contra o Tempo, Tabuada Flash e as cinco primeiras fases de Vida Matemática.
 
 ## Leitura sugerida

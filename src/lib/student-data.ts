@@ -67,7 +67,7 @@ export async function getStudentData() {
   });
   return {
     student: { id: user.id, firstName: user.firstName, fullName: `${user.firstName} ${user.lastName}`, school: user.school?.name ?? "Escola", className: schoolClass?.name ?? null,
-      classYear: schoolClass?.academicYear ?? null, avatar: parseAvatar(user.avatar), xp: myXp,
+      gradeYear: schoolClass?.gradeYear ?? null, classYear: schoolClass?.academicYear ?? null, avatar: parseAvatar(user.avatar), xp: myXp,
       classXp: myClassXp,
       position: myPosition < 0 ? null : 1 + leaderboard.filter(person => person.xp > myClassXp).length,
       classSize: leaderboard.length },

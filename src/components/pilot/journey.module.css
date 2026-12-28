@@ -1,0 +1,284 @@
+.journey {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: var(--ink);
+  font:
+    500 16px/1.55 var(--font);
+}
+.journey :is(h2, h3, p) {
+  margin: 0;
+}
+.journey h2 {
+  letter-spacing: -0.8px;
+  font-size: 27px;
+}
+.journey h3 {
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.35;
+}
+.journey small {
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.journey fieldset {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+}
+.heading,
+.terms,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.terms {
+  gap: 6px;
+}
+.journey :is(button, select, input),
+.journey a {
+  font: inherit;
+  font-weight: 650;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--radius);
+  color: var(--primary);
+  min-height: 45px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.journey button:hover,
+.journey button[aria-pressed="true"] {
+  background: var(--bg);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.journey .action,
+.journey .terms button[aria-pressed="true"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: white;
+  border-color: transparent;
+  text-decoration: none;
+  justify-self: start;
+}
+.journey .action:hover {
+  background: var(--primary);
+}
+.journey button:disabled {
+  opacity: .78;
+  cursor: not-allowed;
+}
+.story,
+.test {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: var(--panel-radius);
+  box-shadow: none;
+  overflow: hidden;
+  min-width: 0;
+}
+.story {
+  display: grid;
+  grid-template-columns: minmax(240px, 33%) 1fr;
+}
+.cover {
+  position: relative;
+  overflow: hidden;
+  min-height: 174px;
+}
+.cover img:first-child {
+  object-fit: cover;
+}
+.cover img:last-child {
+  position: absolute;
+  bottom: -30px;
+  right: 7%;
+  object-fit: contain;
+  filter: drop-shadow(2px 3px 7px #35132d44);
+}
+.story > div + div,
+.test {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: clamp(16px, 3vw, 28px);
+}
+.test .heading > span {
+  background: #eaf7f3;
+  color: var(--success);
+  padding: 6px 13px;
+  border-radius: var(--panel-radius);
+  font-size: 14px;
+  font-weight: bold;
+}
+.test summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-weight: 650;
+}
+.test progress {
+  accent-color: var(--primary);
+  width: 100%;
+  height: 12px;
+}
+.test label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+}
+.test input[type="checkbox"] {
+  accent-color: var(--primary);
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  flex: none;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+  gap: 12px;
+}
+.options button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: start;
+  font-size: 19px;
+  min-height: 68px;
+  text-align: left;
+  color: var(--ink);
+}
+.options strong {
+  border-radius: 50%;
+  background: var(--info);
+  color: var(--primary);
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+.options button[aria-pressed="true"] strong {
+  background: var(--primary);
+  color: white;
+}
+.fields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr 1fr;
+  margin: 16px 0;
+}
+.fields label {
+  display: grid;
+  min-width: 0;
+  font-weight: bold;
+}
+.fields :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  color: var(--ink);
+}
+.row {
+  justify-content: center;
+}
+.row strong {
+  color: var(--primary);
+  padding: 9px 15px;
+  background: var(--bg);
+  border-radius: var(--radius);
+}
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+.dots div {
+  display: grid;
+  grid-template-columns: repeat(5, 18px);
+  gap: 5px;
+  padding: 12px;
+  border: 2px dashed var(--primary);
+  border-radius: var(--panel-radius);
+}
+.dots i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.dots div + div {
+  border-color: var(--success);
+}
+.dots div + div i {
+  background: var(--success);
+}
+.visual {
+  width: min(100%, 440px);
+  background: var(--bg);
+  border-radius: var(--panel-radius);
+  padding: 10px;
+}
+.visual td,
+.visual th {
+  text-align: left;
+  padding: 6px;
+}
+.visual td[aria-hidden] {
+  width: 60%;
+}
+.visual span {
+  display: block;
+  background: var(--primary);
+  height: 18px;
+  border-radius: 4px;
+}
+.test [role="alert"] {
+  color: var(--warning);
+  background: #fff2da;
+  border-radius: var(--radius);
+  padding: 12px;
+}
+@media (max-width: 680px) {
+  .story,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .terms button {
+    padding: 7px 13px;
+  }
+  .journey .action {
+    width: 100%;
+  }
+  .options button {
+    min-height: 55px;
+  }
+  .test {
+    gap: 10px;
+  }
+  .heading {
+    gap: 9px;
+  }
+}
+
+.journey[data-testing="true"] ~ :global(.section-block) {
+  display: none;
+}
+.journey fieldset h3 {
+  scroll-margin-top: 125px;
+}
+.journey .terms button {min-width:46px}
+.journey .terms button[aria-pressed="true"] {box-shadow:inset 0 -4px var(--accent)}
+.journey .action:hover {background:var(--hover)}
+.journey .story {border-left:4px solid var(--primary)}

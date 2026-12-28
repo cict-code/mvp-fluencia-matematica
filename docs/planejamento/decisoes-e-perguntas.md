@@ -1,6 +1,12 @@
 # Decisões e perguntas de produto
 
-## Decisões confirmadas
+## Direcionamento após as reuniões com a rede
+
+O [plano do piloto curricular](fluencia-bimestral/README.md) delimita a próxima etapa ao **2º e 5º ano**. O escopo do 1º ao 5º registrado abaixo descreve a demonstração original. Os demais anos orientam pré-requisitos e expansão futura.
+
+O planejamento inclui conteúdos e avaliações por bimestre, fases distintas por série, acessibilidade e acompanhamento pelos três parâmetros do 2AFM. O catálogo curricular e a proteção dos dados passam a ser prioridades antes de um piloto com alunos identificados. Os [cortes e as regras de cálculo](fluencia-bimestral/05-2afm.md) são propostas de teste. A [pauta de validação](fluencia-bimestral/08-implantacao.md) reúne as escolhas que dependem da rede.
+
+## Decisões confirmadas para a demonstração original
 
 | Tema | Decisão |
 | --- | --- |

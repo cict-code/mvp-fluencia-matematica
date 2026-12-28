@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./municipal.css";
+import "./auth.css";
 
 export const metadata: Metadata = {
   title: "Fluência Matemática",

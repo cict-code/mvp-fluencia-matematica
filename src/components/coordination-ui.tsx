@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useModalRef } from "./modal-layer";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Icon } from "@/components/icons";
@@ -10,13 +11,7 @@ import {
 } from "@/lib/coordination-demo";
 
 export function CoordinationModal({ title, description, children, onClose, compact = false }: { title: string; description?: string; children: ReactNode; onClose: () => void; compact?: boolean }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    dialog.showModal();
-    return () => { if (dialog.open) dialog.close(); };
-  }, []);
+  const ref = useModalRef();
   return <dialog ref={ref} className={`coord-dialog ${compact ? "compact" : ""}`} onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }} aria-labelledby="coord-dialog-title">
     <div className="coord-dialog-header"><div><span className="coord-eyebrow">GESTÃO DA ESCOLA</span><h2 id="coord-dialog-title">{title}</h2>{description && <p>{description}</p>}</div><button type="button" className="coord-icon-button" onClick={onClose} aria-label="Fechar janela"><Icon name="close" size={18}/></button></div>
     {children}

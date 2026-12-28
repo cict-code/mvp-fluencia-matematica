@@ -56,13 +56,12 @@ export type KpiInfo = { title: string; value: string; note: string; icon: SecIco
 
 export function KpiGrid({ items }: { items: KpiInfo[] }) {
   return <section className="sec-kpis" aria-label="Indicadores do recorte">{items.map(item => <article className="sec-kpi" key={item.title}>
-    <div className="sec-kpi-top"><span className={`sec-tile-icon ${item.tone}`}><SecIcon name={item.icon} size={20}/></span>
+    <div className="sec-kpi-top"><span className="sec-kpi-label">{item.title}</span>
       {item.delta !== undefined && <span title="Comparação com o período anterior de mesma duração" className={`sec-delta ${item.delta > 0 ? "positive" : item.delta < 0 ? "negative" : "neutral"}`}>
         {item.delta !== 0 && <SecIcon name={item.delta > 0 ? "trend" : "down"} size={13}/>}
         {change(item.delta, item.unit)}
       </span>}
     </div>
-    <span className="sec-kpi-label">{item.title}</span>
     <strong>{item.value}</strong><small>{item.note}</small>
   </article>)}</section>;
 }
@@ -118,7 +117,7 @@ export function TrendChart({ data, metrics = ["adoption", "accuracy"] }: { data:
       <div className="sec-y-labels" aria-hidden="true">{ticks.map(tick => <span key={tick}>{format(tick)}</span>)}</div>
       <div className="sec-plot">
         <svg viewBox="0 0 600 132" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id={chartId} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#8558ef" stopOpacity=".23"/><stop offset="1" stopColor="#8558ef" stopOpacity=".02"/></linearGradient></defs>
+          <defs><linearGradient id={chartId} x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="var(--primary)" stopOpacity=".23"/><stop offset="1" stopColor="var(--primary)" stopOpacity=".02"/></linearGradient></defs>
           {ticks.map((tick, index) => <line key={tick} x1="0" x2="600" y1={index * 33} y2={index * 33} className="sec-grid-line" vectorEffect="non-scaling-stroke"/>)}
           <polygon points={`0,132 ${line} 600,132`} fill={`url(#${chartId})`}/>
           <line x1={x} x2={x} y1="0" y2="132" className="sec-focus-line" vectorEffect="non-scaling-stroke"/>
