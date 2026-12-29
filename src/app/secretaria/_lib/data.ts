@@ -93,6 +93,10 @@ const cohorts = schools.flatMap((school, schoolIndex) => {
   });
 });
 
+export function enrollmentFor(schoolId: School["id"], grade: Grade) {
+  return cohorts.find((cohort) => cohort.school.id === schoolId && cohort.grade === grade)?.students ?? 0;
+}
+
 function totals(group: typeof cohorts, start: number, length: number) {
   const total = {
     students: 0, classes: 0, teachers: 0, active: 0, activeTeachers: 0, sessions: 0, assignments: 0, submitted: 0,

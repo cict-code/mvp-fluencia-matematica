@@ -19,15 +19,15 @@ Acesse [o login](http://127.0.0.1:3102/login). Use um perfil de navegador por pa
 |---|---|---|
 | 1 | `coordenacao@piloto.test` → Matriz curricular → Apoios | Escolher o 2º ano, habilitar menos movimento e ajustar a validade. Rever o calendário em Planejamento. |
 | 2 | `professor@piloto.test` → Matriz curricular → Avaliações | Selecionar o primeiro bimestre. Conferir os dois cadernos, páginas do programa, cobertura e apoios. Confirmar a conferência e publicar. |
-| 3 | `ITA2026.0002` → Atividades | Abrir a missão A banca das frutas, escolher Mariana ou Souzinha, dar uma primeira resposta incorreta e concluir após a pista. Voltar às atividades. |
+| 3 | `ITA2026.0002` → Vida Matemática | No Módulo 1, abrir A banca das frutas, escolher Mariana ou Souzinha, dar uma primeira resposta incorreta e concluir após a pista. Em seguida, abrir Atividades. |
 | 4 | Mesma conta → Avaliação bimestral | Treinar os controles, iniciar, ouvir e confirmar a primeira resposta. Demonstrar uma conta, pausar, recarregar e retomar. Completar os blocos e entregar. |
 | 5 | Professor → Evidências e depois Avaliações | Comparar o registro do jogo com a prova. Abrir as sondagens, conferir os cálculos, registrar apenas as rubricas observadas e escolher a próxima ação. Salvar e liberar a orientação. |
 | 6 | Aluna → Atividades | Recarregar a tela e escolher o bimestre. O próximo passo aparece em linguagem simples, sem classificação pública. |
-| 7 | Professor e `ITA2026.0005` | Repetir no 5º ano, terceiro bimestre. Mostrar A horta e o desconto. Para ensaiar uma barreira de acesso, interromper a tentativa e abrir reposição com o motivo correspondente. |
+| 7 | Professor e `ITA2026.0005` | Repetir no 5º ano, terceiro bimestre. No mapa do jogo, mostrar A horta e o desconto no Módulo 3. Para ensaiar uma barreira de acesso, interromper a tentativa e abrir reposição com o motivo correspondente. |
 
 ## 04 · Experiência do aluno e acessibilidade
 
-A trilha abre um bimestre com tentativa em andamento ou disponível. Na ausência de tentativa ativa, mostra o último bimestre com avaliação ou usa o calendário. É possível mudar o bimestre fora da prova. O aluno controla contraste, tamanho da letra e movimento. A preferência local fica separada por conta no navegador. Restaurar volta às opções fornecidas pela escola.
+Na página Atividades, a área de avaliações abre um bimestre com tentativa em andamento ou disponível. Na ausência de tentativa ativa, mostra o último bimestre com avaliação ou usa o calendário. É possível mudar o bimestre fora da prova. No piloto de apresentação, Ctrl + Shift + L mostra ou oculta o menu de contraste, tamanho da letra e movimento. A preferência local fica separada por conta no navegador. Restaurar volta às opções fornecidas pela escola.
 
 A coordenação registra recursos e vigência por matrícula. O cadastro contém opções pedagógicas, sem diagnóstico clínico. As opções de leitura, pausas e demonstração oral orientam a equipe. A leitura e as pausas permanecem disponíveis para todos. Um plano expirado não configura automaticamente o dispositivo. O professor deve rever a validade e combinar demonstrações com a criança.
 
@@ -37,14 +37,14 @@ A leitura sob demanda procura uma voz local pt-BR. Na falta dela, o navegador so
 
 ## 05 · Vida Matemática
 
-| Bimestre | 2º ano | 5º ano |
+| Módulo no jogo | 2º ano | 5º ano |
 |---|---|---|
-| 1º | A banca das frutas | A feira e a entrega |
-| 2º | A lojinha da escola | A padaria e as embalagens |
-| 3º | O mural de coleções | A horta e o desconto |
-| 4º | As bandejas do lanche | A mostra de projetos |
+| Módulo 1 | A banca das frutas | A feira e a entrega |
+| Módulo 2 | A lojinha da escola | A padaria e as embalagens |
+| Módulo 3 | O mural de coleções | A horta e o desconto |
+| Módulo 4 | As bandejas do lanche | A mostra de projetos |
 
-Os [oito capítulos](../../../src/lib/pilot/chapters.ts) reutilizam os personagens e cenários do projeto. Os 33 desafios apontam para uma ocorrência por código, série, bimestre e, quando necessário, mês. O aluno pode praticar qualquer bimestre da sua série. Os registros antigos ficam separados pelos identificadores das fases. No 5º, Histórias anteriores dá acesso ao acervo clássico.
+Os [oito capítulos](../../../src/lib/pilot/chapters.ts) reutilizam os personagens e cenários do projeto. Os 33 desafios apontam para uma ocorrência por código, série, bimestre e, quando necessário, mês. O aluno pode praticar qualquer módulo da sua série durante o ensaio. Consulte a [liberação diária por habilidade prevista para as novas fases](../../produto/vida-matematica.md#liberação-diária-por-habilidade). Os registros antigos ficam separados pelos identificadores das fases. No 5º, use **Ctrl + Shift + L** para mostrar o botão **Histórias anteriores** e acessar o acervo clássico.
 
 Cada nova missão tem 50 XP provisórios na primeira conclusão. Repetir não duplica a recompensa. O servidor valida a série e a sequência das respostas, preserva a primeira escolha e registra novas tentativas por desafio. Após abrir uma fase, é possível continuar uma partida sem rede e enviar a conclusão ao reconectar. Usar o mesmo perfil e dispositivo até confirmar o envio. A abertura inicial exige acesso e o armazenamento do navegador precisa estar disponível.
 

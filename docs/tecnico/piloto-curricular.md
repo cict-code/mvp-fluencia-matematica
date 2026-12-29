@@ -19,10 +19,14 @@ O [importador](../../src/lib/pilot/catalog.ts) lê o [índice curricular](../pla
 
 | Papel | Páginas e capacidades |
 | --- | --- |
-| Aluno | `/aluno/atividades` apresenta a trilha, as avaliações e as orientações liberadas. O 2º ano também tem a prática de pagamento **Na papelaria**. Em `/aluno/jogos/vida-matematica`, a matrícula ativa no 2º ou 5º ano seleciona os capítulos da série. |
+| Aluno | `/aluno/atividades` apresenta as avaliações bimestrais e as orientações liberadas. O 2º ano também tem a prática de pagamento **Na papelaria**. Em `/aluno/jogos/vida-matematica`, a matrícula ativa no 2º ou 5º ano seleciona os quatro módulos da série. |
 | Professor | `/professor/matriz-curricular` expõe matriz, cobertura, registros formativos, laboratório, apoios e gerenciamento de avaliações das turmas atribuídas. `/professor/fluencia` permite investigar respostas, sondagens e revisões, simular cortes temporariamente, registrar acompanhamento e exportar PDF ou CSV. |
 | Coordenação | `/coordenacao/matriz-curricular` permite consultar e organizar o planejamento da escola. `/coordenacao/fluencia` apresenta indicadores agregados e protegidos. |
 | Secretaria | `/rede-piloto` apresenta agregados das escolas concedidas à conta, com exportação e registro de decisões. |
+
+Em `/aluno`, o atalho **Minha trilha e avaliações** aparece quando o aluno pode iniciar ou retomar pelo menos uma avaliação dentro do prazo.
+
+Na área do aluno, o menu **Acessibilidade** do piloto fica oculto por padrão. Use **Ctrl + Shift + L** para mostrá-lo ou ocultá-lo durante a apresentação. As preferências e os apoios já aplicados continuam ativos quando o menu é ocultado.
 
 ## Avaliações no painel do professor
 
@@ -34,7 +38,7 @@ O [importador](../../src/lib/pilot/catalog.ts) lê o [índice curricular](../pla
 
 ## Da atividade ao diagnóstico
 
-1. **Prática formativa.** A narrativa tem quatro capítulos por série. Registra a primeira escolha e as tentativas das missões. O XP premia a conclusão. A explicação da estratégia, a correção e o XP são sinais de natureza diferente da primeira resposta independente. O laboratório calcula exemplos e fica fora do perfil da prova.
+1. **Prática formativa.** O Vida Matemática tem quatro módulos por série, com uma história existente por módulo. A [liberação diária por habilidade](../produto/vida-matematica.md#liberação-diária-por-habilidade) é uma etapa futura. Registra a primeira escolha e as tentativas das missões. O XP premia a conclusão. A explicação da estratégia, a correção e o XP são sinais de natureza diferente da primeira resposta independente. O laboratório calcula exemplos e fica fora do perfil da prova.
 2. **Avaliação bimestral.** Há 16 cadernos, considerando dois anos escolares, quatro bimestres e as formas regular A e de reposição R. Cada caderno tem dois blocos, 10 itens no 2º ano ou 12 no 5º e quatro sondagens. O professor abre a aplicação por 1 a 15 dias. O aluno confirma um item por vez, pode pausar e retomar e precisa estar conectado para avançar. A reposição exige motivo, preserva a aplicação substituída e é oferecida uma vez ao aluno antes da liberação da devolutiva. Consulte [a jornada de aplicação](../planejamento/fluencia-bimestral/11-piloto-aluno-e-avaliacao.md).
 3. **Revisão docente.** A precisão usa as primeiras respostas elegíveis, sem pista matemática prévia, e exige ao menos oito respostas e 80% do caderno, todos os eixos e os dois blocos. A leitura do enunciado é um apoio de acesso. Eficiência e flexibilidade são registradas separadamente, com rubricas observadas pelo docente, pelo menos três sondagens, dois blocos e duas famílias. Quando as omissões podem alterar a classificação, a dimensão fica pendente.
 4. **Cálculo e devolutiva.** O [motor](../../src/lib/pilot/analysis.ts) usa 25% como sinal de atenção. Os níveis 2 e 3 começam em 50% e 75%. O nível 4 exige mais de 90% e na precisão exige confirmação docente da compreensão. Quando falta uma dimensão, o resultado é **Perfil parcial**. O perfil completo com os três níveis a partir de 3 recebe **Fluência demonstrada no recorte**. O aluno recebe a ação pedagógica liberada. A revisão registra autoria, versão, observações, cortes e resultado.
@@ -55,7 +59,9 @@ As APIs do piloto retornam indisponibilidade fora do ambiente local. Os contrato
 
 ## Painéis da Secretaria
 
-- **`/sec/`** é público e usa dados gerados para nove escolas fictícias. Tem filtros, páginas de escolas, aprendizagem, acessos e alertas, e relatórios CSV/PDF do recorte escolhido. A fonte é [src/app/sec/_lib/data.ts](../../src/app/sec/_lib/data.ts).
+A [regra da rede e a demonstração de autoria](../produto/avaliacoes-da-secretaria.md) preveem uma avaliação diagnóstica inicial e uma no fim de cada bimestre, sob responsabilidade da Secretaria. As aplicações experimentais publicadas pelo professor no piloto usam seu próprio fluxo de ensaio e revisão.
+
+- **`/secretaria`** é público e usa dados gerados para nove escolas fictícias. Tem filtros, páginas de escolas, aprendizagem, acessos e alertas, e relatórios CSV/PDF do recorte escolhido. A fonte é [src/app/secretaria/_lib/data.ts](../../src/app/secretaria/_lib/data.ts).
 - **`/rede-piloto`** exige o papel `SECRETARIAT` e a concessão `PilotGrant`. Usa agregados das avaliações do banco local, filtrados por ano letivo, série e bimestre, e registra acessos, exportações e decisões. O [servidor de relatório](../../src/lib/pilot/report-server.ts) aplica as permissões.
 
 ## Verificação e homologação

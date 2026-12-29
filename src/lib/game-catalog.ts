@@ -1,3 +1,5 @@
+export const vidaMatematicaPath = "/aluno/jogos/vida-matematica";
+
 /** Banners ficam em src/assets/minigame-banners; o nome é estável para consumo pela vitrine. */
 export const showcaseGames = [
   { id: "CONTRA_O_TEMPO", title: "Contra o Tempo", description: "Responda o máximo de questões possível antes que o tempo acabe.", bannerFileName: "contra-o-tempo.png" },

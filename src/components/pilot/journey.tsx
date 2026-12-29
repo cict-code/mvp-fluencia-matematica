@@ -1,8 +1,6 @@
 "use client";
 import { clearPending, getPending, storePending } from "./pending";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import Image from "next/image";
-import { chapters } from "@/lib/pilot/chapters";
 import type { Grade } from "@/lib/pilot/forms";
 import { methods, statusLabels, type Probe } from "@/lib/pilot/exam";
 import type { PupilExam } from "@/lib/pilot/exam-server";
@@ -14,19 +12,16 @@ import s from "./journey.module.css";
 export function Journey({
   grade,
   exams,
-  done,
   initial,
   now,
 }: {
   grade: Grade;
   exams: PupilExam[];
-  done: string[];
   initial: number;
   now: string;
 }) {
   const [term, choose] = useState(initial);
   const [records, set] = useState(exams);
-  const chapter = chapters[grade][term - 1];
   const exam = records.find((e) => e.term === term);
   const [busy, wait] = useState(false),
     [message, warn] = useState("");
@@ -124,7 +119,7 @@ export function Journey({
     <section className={s.journey} data-testing={active}>
       <div className={s.heading}>
         <div>
-          <small>MINHA TRILHA · {grade}º ANO</small>
+          <small>AVALIAÇÕES · {grade}º ANO</small>
           <h2>{term}º bimestre</h2>
         </div>
         {!active && (
@@ -146,42 +141,6 @@ export function Journey({
           </div>
         )}
       </div>
-      {!active && (
-        <div className={s.story}>
-          <div className={s.cover}>
-            <Image
-              src={"/games/vida-matematica/" + chapter.scenes[0].background}
-              fill
-              loading="eager"
-              sizes="360px"
-              alt=""
-              unoptimized
-            />
-            <Image
-              loading="eager"
-              src="/games/vida-matematica/sprites/fernanda-apontando.webp"
-              width={136}
-              height={204}
-              alt=""
-              unoptimized
-            />
-          </div>
-          <div>
-            <small>
-              VIDA MATEMÁTICA ·{" "}
-              {done.includes(chapter.id) ? "CONCLUÍDA" : "MISSÃO"}
-            </small>
-            <h3>{chapter.title}</h3>
-            <p>{chapter.description}</p>
-            <a
-              className={s.action}
-              href={"/aluno/jogos/vida-matematica#" + chapter.id}
-            >
-              {done.includes(chapter.id) ? "Rever missão" : "Jogar missão"} →
-            </a>
-          </div>
-        </div>
-      )}
       <div className={s.test}>
         <div className={s.heading}>
           <h3>

@@ -26,6 +26,21 @@ O azul identifica a plataforma e as ações principais. As páginas de gestão c
 | Interação | Foco visível, campos rotulados, botões com estados distintos, transições curtas e preferência de movimento reduzido. `ModalLayer` e `useModalRef` usam o diálogo nativo para conter e devolver o foco. |
 | Adaptação | Conteúdo limitado a 1.560 px na estrutura principal. Menu lateral dá lugar à navegação inferior em telas pequenas. Filtros podem se empilhar e tabelas grandes têm rolagem própria. |
 
+### Ajuda contextual
+
+Use **ajuda contextual** quando o significado de um filtro, a finalidade de uma área ou o efeito de uma ação puder gerar dúvida. Posicione o botão junto ao elemento explicado. Para explicar uma página, coloque-o ao lado do título. Para explicar um controle ou uma ação, coloque-o ao lado do campo ou do botão correspondente.
+
+- **Botão.** Use o ícone `circle-question-mark` do componente `Icon`, com fundo transparente, área de toque confortável e foco visível. O botão deve ter `type="button"`, `aria-haspopup="dialog"` e um nome acessível específico, como “Entender as situações da avaliação”.
+- **Diálogo.** Use `ModalLayer` com título claro, botão de fechar e suporte a Escape. Ao fechar, devolva o foco ao botão de ajuda e preserve os filtros, a navegação e os valores já preenchidos. O conteúdo deve caber em telas pequenas, com rolagem no diálogo quando necessário.
+- **Texto.** Explique primeiro para que serve a funcionalidade. Inclua o que acontece ao usá-la, quem tem acesso ou o que cada situação significa, conforme a dúvida. Prefira frases curtas e um exemplo concreto quando ajudar. Use um único diálogo para uma explicação breve. Guias com várias etapas, como o do Planejamento, podem usar slides com controles de navegação.
+- **Confirmações.** Quando uma ação exigir confirmação, descreva o efeito também no diálogo da própria ação. A ajuda contextual é consultada sob demanda e pode ser aberta sem executar a ação.
+
+| Exemplo no projeto | O que a ajuda explica |
+| --- | --- |
+| Planejamento da matriz curricular | Para que serve a lista de habilidades, o significado dos estados e por que manter os registros atualizados. |
+| Filtro **Situação da avaliação** | O significado de cada situação e do aviso de prazo encerrado. |
+| Ação **Criar questão global** | Como reutilizar questões, quem pode acessá-las e como o crédito aparece após a publicação. |
+
 ## 4. Cobertura por rota
 
 A coluna funcional registra o que foi exercitado. **Leitura** indica abertura com o perfil correspondente e conferência do conteúdo visível. **9 larguras** indica medição do documento nas nove larguras pedidas. **Inspecionada** indica revisão de capturas da área visível em computador e celular. A cobertura dos diálogos e estados condicionais é amostral. Nas rotas dinâmicas, os colchetes identificam o parâmetro da página.
@@ -68,13 +83,13 @@ A coluna funcional registra o que foi exercitado. **Leitura** indica abertura co
 | `/coordenacao/matriz-curricular` | Coordenação do piloto | Calendário, apoios e laboratório | Níveis de navegação pouco distintos. Abas e bimestres identificáveis | Aplicado | 9 larguras | Três abas | Inspecionada |
 | `/coordenacao/fluencia` | Coordenação do piloto | Analisar resultados protegidos por turma e período | Métricas fragmentadas. Resumo e seleção com estado explícito | Aplicado | 9 larguras | Leitura | Inspecionada |
 | `/rede-piloto` | Secretaria do piloto | Analisar escolas, níveis, decisões e relatórios | Identidade avulsa. Cabeçalho institucional e faixas de métricas por unidade | Aplicado | 9 larguras | Leitura | Inspecionada |
-| `/sec` | Público demonstrativo | Filtrar a rede, consultar indicadores, evolução e alertas | Resumo gráfico decorativo antes do recorte. Filtros primeiro, chamada compacta e métricas integradas | Aplicado | 9 larguras | Atalho, filtro e exportação aberta | Inspecionada |
-| `/sec/escolas` | Público demonstrativo | Buscar, ordenar, filtrar e abrir escolas | Números e estados compactados. Cabeçalhos, contraste e linhas maiores | Aplicado | 9 larguras | Leitura | Inspecionada |
-| `/sec/escolas/[escola]` | Público demonstrativo | Ver ficha da unidade, evolução, habilidades e alertas | Contexto disperso. Retorno e indicadores com hierarquia comum | Aplicado | 9 larguras | Uma das nove escolas | Inspecionada |
-| `/sec/aprendizagem` | Público demonstrativo | Comparar acertos, adesão, habilidades e anos | Curvas e legendas pequenas. Cores, seleção e números tabulares | Aplicado | 9 larguras | Leitura | Inspecionada |
-| `/sec/acessos` | Público demonstrativo | Examinar sessões, adesão, jogos, dispositivos e escolas | Barras e totais pouco destacados. Marcadores, leitura dos valores e seleção | Aplicado | 9 larguras | Leitura | Inspecionada |
-| `/sec/alertas` | Público demonstrativo | Filtrar alertas, consultar encaminhamentos e marcar revisão local | Prioridades pouco legíveis. Texto, cor de estado e ações agrupadas | Aplicado | 9 larguras | Leitura | Inspecionada |
-| `/sec/relatorios` | Público demonstrativo | Escolher relatório, conferir prévia e baixar arquivos | Ações com baixo contraste. Seleção, prévia e botões hierarquizados | Aplicado | 9 larguras | Downloads CSV e PDF | Inspecionada |
+| `/secretaria` | Público demonstrativo | Filtrar a rede, consultar indicadores, evolução e alertas | Resumo gráfico decorativo antes do recorte. Filtros primeiro, chamada compacta e métricas integradas | Aplicado | 9 larguras | Atalho, filtro e exportação aberta | Inspecionada |
+| `/secretaria/escolas` | Público demonstrativo | Buscar, ordenar, filtrar e abrir escolas | Números e estados compactados. Cabeçalhos, contraste e linhas maiores | Aplicado | 9 larguras | Leitura | Inspecionada |
+| `/secretaria/escolas/[escola]` | Público demonstrativo | Ver ficha da unidade, evolução, habilidades e alertas | Contexto disperso. Retorno e indicadores com hierarquia comum | Aplicado | 9 larguras | Uma das nove escolas | Inspecionada |
+| `/secretaria/aprendizagem` | Público demonstrativo | Comparar acertos, adesão, habilidades e anos | Curvas e legendas pequenas. Cores, seleção e números tabulares | Aplicado | 9 larguras | Leitura | Inspecionada |
+| `/secretaria/acessos` | Público demonstrativo | Examinar sessões, adesão, jogos, dispositivos e escolas | Barras e totais pouco destacados. Marcadores, leitura dos valores e seleção | Aplicado | 9 larguras | Leitura | Inspecionada |
+| `/secretaria/alertas` | Público demonstrativo | Filtrar alertas, consultar encaminhamentos e marcar revisão local | Prioridades pouco legíveis. Texto, cor de estado e ações agrupadas | Aplicado | 9 larguras | Leitura | Inspecionada |
+| `/secretaria/relatorios` | Público demonstrativo | Escolher relatório, conferir prévia e baixar arquivos | Ações com baixo contraste. Seleção, prévia e botões hierarquizados | Aplicado | 9 larguras | Downloads CSV e PDF | Inspecionada |
 
 ## 5. Melhorias de experiência
 
@@ -98,7 +113,7 @@ A coluna funcional registra o que foi exercitado. **Leitura** indica abertura co
 | `app/(auth)/professor/`, `components/teacher-*.tsx`, `components/roulette-diagnostic.tsx`, `components/tabuada-flash-report.tsx` | Painéis, relatórios, atividades, aulas, banco, gavetas e detalhes. |
 | `app/(auth)/coordenacao/`, `components/class-detail.tsx` | Painel escolar, filtros, cadastros e vínculos. |
 | `components/pilot/` | Estilos da matriz, jornada, pagamento, apoios e relatórios, além da apresentação da rede piloto. |
-| `app/sec/secretary.css`, `app/sec/_components/{shell,dashboard,ui}.tsx` | Navegação pública, filtros da rede, indicadores, visualizações e exportação. |
+| `app/secretaria/secretary.css`, `app/secretaria/_components/{shell,dashboard,ui}.tsx` | Navegação pública, filtros da rede, indicadores, visualizações e exportação. |
 
 ## 7. Preservação funcional
 

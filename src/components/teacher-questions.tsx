@@ -3,21 +3,68 @@
 import { ModalLayer } from "@/components/modal-layer";
 
 import { useMemo, useState } from "react";
+import { questionTopics } from "@/lib/question-topics";
 import { Icon } from "@/components/icons";
 import { cloneQuestion, difficultyLabel, questionTypeLabel, type GlobalQuestion, type Question, type QuestionType } from "@/lib/teacher-demo";
 
-export function QuestionEditor({ question, number, onChange, onRemove, onDuplicate, allowSubjective = true }: { question: Question; number: number; onChange: (question: Question) => void; onRemove?: () => void; onDuplicate?: () => void; allowSubjective?: boolean }) {
+export function QuestionEditor({ question, number, onChange, onRemove, onDuplicate, allowSubjective = true, curricularTopics = false }: { question: Question; number: number; onChange: (question: Question) => void; onRemove?: () => void; onDuplicate?: () => void; allowSubjective?: boolean; curricularTopics?: boolean }) {
   const change = (patch: Partial<Question>) => onChange({ ...question, ...patch });
   const setOption = (index: number, value: string) => change({ options: question.options.map((item, position) => position === index ? value : item) });
   const setType = (type: QuestionType) => change({ type, options: type === "OBJECTIVE" && question.options.length < 2 ? ["", "", "", ""] : question.options, correctOption: type === "OBJECTIVE" && question.type !== "OBJECTIVE" ? -1 : question.correctOption, correctBoolean: type === "TRUE_FALSE" && question.type !== "TRUE_FALSE" ? null : question.correctBoolean });
   return <section className="teacher-question-editor"><div className="teacher-question-top"><div><span className="teacher-question-number">QUESTÃO {number}</span>{question.sourceGlobalId && <span className="teacher-source-pill">Cópia do banco global</span>}</div><div className="teacher-question-actions">{onDuplicate && <button type="button" onClick={onDuplicate} title="Duplicar questão" aria-label={`Duplicar questão ${number}`}><Icon name="plus" size={17}/></button>}{onRemove && <button type="button" onClick={onRemove} title="Remover questão" aria-label={`Remover questão ${number}`}><Icon name="trash" size={17}/></button>}</div></div>
     <div className="teacher-field-row"><label>Tipo de questão<select value={question.type} onChange={event => setType(event.target.value as QuestionType)}><option value="OBJECTIVE">Objetiva</option>{allowSubjective && <option value="SUBJECTIVE">Subjetiva</option>}<option value="TRUE_FALSE">Verdadeiro ou falso</option></select></label><label>Dificuldade<select value={question.difficulty} onChange={event => change({ difficulty: event.target.value as Question["difficulty"] })}><option value="EASY">Fácil</option><option value="MEDIUM">Médio</option><option value="HARD">Difícil</option></select></label></div>
+    {curricularTopics ? <CurricularFields question={question} onChange={change}/> : (
     <div className="teacher-field-row"><label>Assunto<input value={question.topic} onChange={event => change({ topic: event.target.value })} placeholder="Ex.: multiplicação" maxLength={80}/></label><label>Série<select value={question.gradeYear} onChange={event => change({ gradeYear: Number(event.target.value) })}>{[1,2,3,4,5].map(year => <option key={year} value={year}>{year}º ano</option>)}</select></label></div>
+    )}
     <label>Enunciado<textarea value={question.prompt} onChange={event => change({ prompt: event.target.value })} placeholder="Digite a pergunta aqui" rows={3} maxLength={1000}/></label>
     {question.type === "OBJECTIVE" && <div className="teacher-options"><span className="teacher-field-caption">Alternativas <small>Marque a resposta correta</small></span>{question.options.map((option, index) => <div className="teacher-option-row" key={index}><label className="teacher-correct-radio" title={`Marcar alternativa ${index + 1} como correta`}><input type="radio" name={`correct-${question.id}`} aria-label={`Alternativa ${index + 1} correta`} checked={question.correctOption === index} onChange={() => change({ correctOption: index })}/></label><span className="teacher-option-letter">{String.fromCharCode(65 + index)}</span><input aria-label={`Alternativa ${index + 1}`} value={option} onChange={event => setOption(index, event.target.value)} placeholder={`Alternativa ${index + 1}`}/><button type="button" title="Remover alternativa" aria-label={`Remover alternativa ${index + 1}`} disabled={question.options.length <= 2} onClick={() => change({ options: question.options.filter((_, position) => position !== index), correctOption: question.correctOption === index ? -1 : question.correctOption < 0 ? -1 : question.correctOption - (question.correctOption > index ? 1 : 0) })}><Icon name="close" size={15}/></button></div>)}<button type="button" className="teacher-text-button" disabled={question.options.length >= 6} onClick={() => change({ options: [...question.options, ""] })}><Icon name="plus" size={16}/> Adicionar alternativa</button></div>}
     {question.type === "TRUE_FALSE" && <fieldset className="teacher-true-false"><legend>Resposta correta</legend><label><input type="radio" name={`tf-${question.id}`} checked={question.correctBoolean === true} onChange={() => change({ correctBoolean: true })}/>Verdadeiro</label><label><input type="radio" name={`tf-${question.id}`} checked={question.correctBoolean === false} onChange={() => change({ correctBoolean: false })}/>Falso</label></fieldset>}
     {question.type === "SUBJECTIVE" && <label>Resposta esperada <small>(opcional)</small><small className="teacher-field-help">Se o texto do aluno corresponder após normalizar acentos, maiúsculas e pontuação, a correção será automática. Outras respostas aguardam revisão.</small><textarea value={question.expectedAnswer} onChange={event => change({ expectedAnswer: event.target.value })} placeholder="Escreva uma resposta curta e objetiva" rows={2} maxLength={1000}/></label>}
   </section>;
+}
+
+function CurricularFields({ question, onChange }: {
+  question: Question;
+  onChange: (patch: Partial<Question>) => void;
+}) {
+  const topics = questionTopics(question.gradeYear);
+  const [custom, setCustom] = useState(() => !!question.topic && !topics.includes(question.topic));
+  const other = "__other__";
+
+  return (
+    <>
+      <div className="teacher-field-row">
+        <label>
+          Série
+          <select value={question.gradeYear} onChange={(event) => {
+            const gradeYear = Number(event.target.value);
+            const keepTopic = custom || questionTopics(gradeYear).includes(question.topic);
+            onChange({ gradeYear, topic: keepTopic ? question.topic : "" });
+          }}>
+            {[1, 2, 3, 4, 5].map((year) => <option key={year} value={year}>{year}º ano</option>)}
+          </select>
+        </label>
+        <label>
+          Assunto
+          <select aria-label="Assunto" value={custom ? other : question.topic} onChange={(event) => {
+            const topic = event.target.value;
+            setCustom(topic === other);
+            onChange({ topic: topic === other ? "" : topic });
+          }}>
+            <option value="">Selecione um assunto</option>
+            {topics.map((topic) => <option key={topic}>{topic}</option>)}
+            <option value={other}>Outro</option>
+          </select>
+        </label>
+      </div>
+      {custom && (
+        <label>
+          Assunto personalizado
+          <input value={question.topic} onChange={(event) => onChange({ topic: event.target.value })} maxLength={80}/>
+        </label>
+      )}
+    </>
+  );
 }
 
 export function QuestionPreview({ question, showAnswer = true }: { question: Question; showAnswer?: boolean }) {
@@ -28,9 +75,9 @@ export function QuestionLibraryDrawer({ open, onClose, questions, onAdd }: { ope
   const [search, setSearch] = useState("");
   const [grade, setGrade] = useState("all");
   const [limit, setLimit] = useState(30);
-  const published = useMemo(() => questions.filter(item => item.status === "PUBLISHED" && (grade === "all" || item.question.gradeYear === Number(grade)) && (!search.trim() || `${item.question.topic} ${item.question.prompt}`.toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR")))).sort((a,b) => b.createdAt.localeCompare(a.createdAt)), [questions, grade, search]);
+  const available = useMemo(() => questions.filter(item => (grade === "all" || item.question.gradeYear === Number(grade)) && (!search.trim() || `${item.question.topic} ${item.question.prompt}`.toLocaleLowerCase("pt-BR").includes(search.trim().toLocaleLowerCase("pt-BR")))).sort((a,b) => b.createdAt.localeCompare(a.createdAt)), [questions, grade, search]);
   if (!open) return null;
-  return <ModalLayer className="teacher-drawer-backdrop" label="Banco global de questões" dismiss={onClose}><aside className="teacher-library-drawer" aria-label="Banco global de questões"><div className="teacher-drawer-head"><div><span className="teacher-eyebrow">BANCO GLOBAL</span><h2>Escolher questões</h2><p>Adicione uma cópia e edite-a livremente na atividade.</p></div><button type="button" onClick={onClose} aria-label="Fechar banco de questões"><Icon name="close" size={19}/></button></div><div className="teacher-library-filters"><label className="filter-field">Pesquisar assunto da questão<span className="teacher-search"><Icon name="search" size={17}/><input value={search} onChange={event => { setSearch(event.target.value); setLimit(30); }} placeholder="Pesquisar assunto ou enunciado" aria-label="Pesquisar assunto da questão"/></span></label><label className="filter-field">Filtrar série<select value={grade} onChange={event => { setGrade(event.target.value); setLimit(30); }} aria-label="Filtrar série"><option value="all">Todas as séries</option>{[1,2,3,4,5].map(year => <option key={year} value={year}>{year}º ano</option>)}</select></label></div><div className="teacher-drawer-list">{published.slice(0, limit).map(item => <article key={item.id} className="teacher-library-item"><QuestionPreview question={item.question}/><small>Por {item.authorName} · {item.schoolName}</small><button type="button" className="teacher-button teacher-button-primary" onClick={() => onAdd(cloneQuestion(item.question, item.id))}><Icon name="plus" size={16}/> Adicionar à atividade</button></article>)}{published.length === 0 && <div className="teacher-empty">Nenhuma questão publicada corresponde à busca.</div>}{published.length > limit && <button type="button" className="teacher-button teacher-button-secondary teacher-load-more" onClick={() => setLimit(value => value + 30)}>Ver mais 30 questões</button>}</div></aside></ModalLayer>;
+  return <ModalLayer className="teacher-drawer-backdrop" label="Banco global de questões" dismiss={onClose}><aside className="teacher-library-drawer" aria-label="Banco global de questões"><div className="teacher-drawer-head"><div><span className="teacher-eyebrow">BANCO GLOBAL</span><h2>Escolher questões</h2><p>Adicione uma cópia e edite-a livremente na atividade.</p></div><button type="button" onClick={onClose} aria-label="Fechar banco de questões"><Icon name="close" size={19}/></button></div><div className="teacher-library-filters"><label className="filter-field">Pesquisar assunto da questão<span className="teacher-search"><Icon name="search" size={17}/><input value={search} onChange={event => { setSearch(event.target.value); setLimit(30); }} placeholder="Pesquisar assunto ou enunciado" aria-label="Pesquisar assunto da questão"/></span></label><label className="filter-field">Filtrar série<select value={grade} onChange={event => { setGrade(event.target.value); setLimit(30); }} aria-label="Filtrar série"><option value="all">Todas as séries</option>{[1,2,3,4,5].map(year => <option key={year} value={year}>{year}º ano</option>)}</select></label></div><div className="teacher-drawer-list">{available.slice(0, limit).map(item => <article key={item.id} className="teacher-library-item"><QuestionPreview question={item.question}/><small>Por {item.authorName} · {item.schoolName}{item.status === "DRAFT" && " · Rascunho próprio"}</small><button type="button" className="teacher-button teacher-button-primary" onClick={() => onAdd(cloneQuestion(item.question, item.id))}><Icon name="plus" size={16}/> Adicionar à atividade</button></article>)}{available.length === 0 && <div className="teacher-empty">Nenhuma questão corresponde à busca.</div>}{available.length > limit && <button type="button" className="teacher-button teacher-button-secondary teacher-load-more" onClick={() => setLimit(value => value + 30)}>Ver mais 30 questões</button>}</div></aside></ModalLayer>;
 }
 
 export function TeacherPagination({ page, pageSize, total, onPage }: { page: number; pageSize: number; total: number; onPage: (page: number) => void }) {

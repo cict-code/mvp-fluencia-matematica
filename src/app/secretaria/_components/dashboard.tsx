@@ -52,7 +52,7 @@ function OverviewBanner({ data }: { data: Dashboard }) {
       <h2>{priority ? `${priority} ${priority === 1 ? "escola precisa" : "escolas precisam"} de atenção prioritária` : "Nenhuma escola com prioridade em aberto"}</h2>
       <p>{number(data.current.active)} alunos ativos em {data.rows.length} {data.rows.length === 1 ? "escola" : "escolas"} no período selecionado.</p>
     </div>
-    <Link className="sec-button secondary" href="/sec/alertas">Ver alertas <SecIcon name="arrow" size={16}/></Link>
+    <Link className="sec-button secondary" href="/secretaria/alertas">Ver alertas <SecIcon name="arrow" size={16}/></Link>
   </section>;
 }
 
@@ -78,7 +78,7 @@ function Overview({ data }: { data: Dashboard }) {
     <div className="sec-dashboard-grid"><TrendChart data={data}/><AlertPreview alerts={data.alerts}/></div>
     <section className="sec-panel sec-table-panel">
       <PanelHead title="Panorama das escolas" subtitle="Unidades ordenadas por adesão à plataforma."
-        actions={<Link href="/sec/escolas" className="sec-text-link">Todas as escolas <SecIcon name="arrow" size={16}/></Link>}/>
+        actions={<Link href="/secretaria/escolas" className="sec-text-link">Todas as escolas <SecIcon name="arrow" size={16}/></Link>}/>
       <SchoolTable rows={sorted.slice(0, 5)}/>
     </section>
     <ContextNote data={data}/>
@@ -197,7 +197,7 @@ function Usage({ data }: { data: Dashboard }) {
       <Distribution title="Recursos mais usados" list={current.resources} total={current.sessions} type="resource"/>
       <section className="sec-panel sec-table-panel">
         <PanelHead title="Adesão por escola" subtitle="Alunos ativos no período em relação aos cadastrados."/>
-        <div className="sec-usage-schools">{[...data.rows].sort((a, b) => b.adoption - a.adoption).map(row => <Link href={`/sec/escolas/${row.school.id}`} key={row.school.id}>
+        <div className="sec-usage-schools">{[...data.rows].sort((a, b) => b.adoption - a.adoption).map(row => <Link href={`/secretaria/escolas/${row.school.id}`} key={row.school.id}>
           <span>{row.school.name}</span><Meter value={row.adoption}/><strong>{percent(row.adoption)}</strong><SecIcon name="chevron" size={14}/>
         </Link>)}</div>
       </section>

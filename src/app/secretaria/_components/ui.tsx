@@ -9,7 +9,7 @@ import { SecIcon, type SecIconName } from "./ui-icons";
 
 export function PageTitle({ title, description, actions, back }: { title: string; description: string; actions?: ReactNode; back?: boolean }) {
   return <div className="sec-page-title">
-    <div>{back && <Link className="sec-text-link sec-back" href="/sec/escolas"><SecIcon name="back" size={16}/> Todas as escolas</Link>}
+    <div>{back && <Link className="sec-text-link sec-back" href="/secretaria/escolas"><SecIcon name="back" size={16}/> Todas as escolas</Link>}
       <h1>{title}</h1><p>{description}</p>
     </div>{actions}
   </div>;
@@ -73,7 +73,7 @@ export function SchoolTable({ rows }: { rows: SchoolRow[] }) {
       <th scope="col">Escola</th><th scope="col">Alunos ativos</th><th scope="col">Adesão</th>
       <th scope="col">Acertos</th><th scope="col">Situação</th>
     </tr></thead><tbody>{rows.map(row => <tr key={row.school.id}>
-      <th scope="row"><Link href={`/sec/escolas/${row.school.id}`} className="sec-school-link">
+      <th scope="row"><Link href={`/secretaria/escolas/${row.school.id}`} className="sec-school-link">
         <span className="sec-school-icon"><SecIcon name="school" size={17}/></span>
         <span><strong>{row.school.name}</strong><small>Zona {row.school.area.toLowerCase()}</small></span>
       </Link></th>

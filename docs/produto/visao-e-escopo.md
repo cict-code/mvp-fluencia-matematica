@@ -10,7 +10,7 @@ O cadastro de turmas e o banco de questões da aplicação cobrem do 1º ao 5º 
 2. O professor atribui Contra o Tempo ou Tabuada Flash a uma turma sob sua responsabilidade. No Contra o Tempo, escolhe questões do banco global ou cria questões na atividade. Na Tabuada Flash, configura o gerador.
 3. O aluno consulta atividades e vitrine. Vida Matemática e Roleta Matemática são acessadas diretamente. O suporte offline depende [da experiência e da preparação no aparelho](../tecnico/offline-e-sincronizacao.md).
 4. O servidor valida a entrega. O professor consulta respostas, corrige subjetivas quando houver e exporta diagnósticos. As regras de cada jogo determinam o XP e os indicadores produzidos.
-5. A Secretaria pode conhecer a interface municipal pelo `/sec/` com dados fictícios. O `/rede-piloto` exige conta do piloto e concessões, com indicadores agregados por escola.
+5. A Secretaria pode conhecer a interface municipal e o [fluxo de autoria das avaliações de rede](avaliacoes-da-secretaria.md) em `/secretaria`, com dados fictícios. O `/rede-piloto` exige conta do piloto e concessões, com indicadores agregados por escola.
 
 ## Validação para uso escolar
 

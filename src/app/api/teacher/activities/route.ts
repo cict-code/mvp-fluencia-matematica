@@ -9,8 +9,8 @@ export async function POST(request: Request) {
     await assignedClass(actor, input.classId, true);
     const sourceIds = [...new Set(input.questions.map(item => item.sourceGlobalId).filter((id): id is string => !!id))];
     if (sourceIds.length) {
-      const visible = await prisma.globalQuestion.count({ where: { id: { in: sourceIds }, status: "PUBLISHED", deletedAt: null } });
-      if (visible !== sourceIds.length) throw new ApiError(400, "Uma questão do banco global não está publicada.");
+      const visible = await prisma.globalQuestion.count({ where: { id: { in: sourceIds }, deletedAt: null, OR: [{ status: "PUBLISHED" }, { authorId: actor.id, schoolId: actor.schoolId! }] } });
+      if (visible !== sourceIds.length) throw new ApiError(400, "Uma questão do banco global está indisponível para este professor.");
     }
     const item = await prisma.$transaction(async tx => {
       const created = await tx.activity.create({ data: {

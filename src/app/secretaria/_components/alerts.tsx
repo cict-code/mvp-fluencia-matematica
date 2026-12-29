@@ -14,11 +14,11 @@ export function AlertPreview({ alerts, schoolId }: { alerts: Alert[]; schoolId?:
   const open = alerts.filter(alert => !reviewed.has(alert.id));
   return <section className="sec-panel sec-alert-preview">
     <PanelHead title="Alertas prioritários" subtitle="Ocorrências em aberto no recorte" actions={<span className="sec-alert-tally">{open.length}</span>}/>
-    {open.length ? <div className="sec-alert-brief-list">{open.slice(0, 3).map(alert => <Link href={`/sec/escolas/${alert.school.id}`} key={alert.id} className="sec-alert-brief">
+    {open.length ? <div className="sec-alert-brief-list">{open.slice(0, 3).map(alert => <Link href={`/secretaria/escolas/${alert.school.id}`} key={alert.id} className="sec-alert-brief">
       <span className={`sec-tile-icon ${alert.severity === "priority" ? "rose" : "amber"}`}><SecIcon name={alert.severity === "priority" ? "warning" : "bell"} size={17}/></span>
       <span><strong>{alert.title}</strong><small>{alert.school.name}</small></span><SecIcon name="chevron" size={16}/>
     </Link>)}</div> : <Empty message="Nenhum alerta aberto neste recorte." icon="check"/>}
-    <Link href="/sec/alertas" className="sec-text-link sec-alert-link"
+    <Link href="/secretaria/alertas" className="sec-text-link sec-alert-link"
       onNavigate={schoolId ? () => setFilters({ ...filters, school: schoolId }) : undefined}>
       Abrir central de alertas <SecIcon name="arrow" size={16}/>
     </Link>
@@ -63,7 +63,7 @@ export function Alerts({ data }: { data: Dashboard }) {
           <div className="sec-alert-meta"><Status status={alert.severity}/><span>{alert.category} · {alert.school.name}</span></div>
           <h3>{alert.title}</h3><p>{alert.summary}</p>
           <p className="sec-encaminhamento"><strong>Encaminhamento sugerido</strong> {alert.action}</p>
-          <Link href={`/sec/escolas/${alert.school.id}`} className="sec-text-link">Ver escola <SecIcon name="arrow" size={15}/></Link>
+          <Link href={`/secretaria/escolas/${alert.school.id}`} className="sec-text-link">Ver escola <SecIcon name="arrow" size={15}/></Link>
         </div>
         <button type="button" className="sec-button secondary" onClick={() => toggle(alert.id)}>
           <SecIcon name={reviewed.has(alert.id) ? "back" : "check"} size={16}/>{reviewed.has(alert.id) ? "Reabrir alerta" : "Marcar acompanhado"}

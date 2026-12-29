@@ -79,7 +79,6 @@
   opacity: .78;
   cursor: not-allowed;
 }
-.story,
 .test {
   border: 1px solid var(--line);
   background: #fff;
@@ -87,28 +86,6 @@
   box-shadow: none;
   overflow: hidden;
   min-width: 0;
-}
-.story {
-  display: grid;
-  grid-template-columns: minmax(240px, 33%) 1fr;
-}
-.cover {
-  position: relative;
-  overflow: hidden;
-  min-height: 174px;
-}
-.cover img:first-child {
-  object-fit: cover;
-}
-.cover img:last-child {
-  position: absolute;
-  bottom: -30px;
-  right: 7%;
-  object-fit: contain;
-  filter: drop-shadow(2px 3px 7px #35132d44);
-}
-.story > div + div,
-.test {
   display: grid;
   align-content: center;
   gap: 12px;
@@ -251,7 +228,6 @@
   padding: 12px;
 }
 @media (max-width: 680px) {
-  .story,
   .fields {
     grid-template-columns: 1fr;
   }
@@ -281,4 +257,3 @@
 .journey .terms button {min-width:46px}
 .journey .terms button[aria-pressed="true"] {box-shadow:inset 0 -4px var(--accent)}
 .journey .action:hover {background:var(--hover)}
-.journey .story {border-left:4px solid var(--primary)}

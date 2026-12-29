@@ -1,9 +1,10 @@
 "use client";
 
+import { vidaMatematicaPath as gamePath } from "@/lib/game-catalog";
 import {beatText} from "@/lib/pilot/speech";
 import {Visual} from "./pilot/visual";
 import { chapters, taskVisuals } from "@/lib/pilot/chapters";
-import { Listen, Access } from "./pilot/access";
+import { Listen, Access, usePresentationControls } from "./pilot/access";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,7 +12,6 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react"
 import { vidaSprite, vidaSpriteFiles, vidaStages as original, type VidaAnswer, type VidaBeat, type VidaCharacter, type VidaScene, type VidaSpeaker } from "@/lib/vida-matematica";
 
 const art = "/games/vida-matematica/";
-const gamePath = "/aluno/jogos/vida-matematica";
 type Completion = { stageId: string; completedAt: string; character: VidaCharacter };
 type Pending = { stageId: string; character: VidaCharacter; answers: VidaAnswer[] };
 type Run = { beatIndex: number; answers: VidaAnswer[] };
@@ -117,7 +117,10 @@ const allAssets = ["feira-cenario.webp", "keven-lista.webp", "fernanda-lista.web
 
 export function VidaMatematicaGame({ pupil,studentId, firstName }: {pupil:{grade:2|5,supports:string[]}|null; studentId: string; firstName: string }) {
   const [classic,showClassic]=useState(false)
-  const vidaStages=pupil&&!classic?chapters[pupil.grade]:original
+  const showHistory = usePresentationControls(pupil?.grade === 5);
+  const curriculum = pupil && !classic ? chapters[pupil.grade] : null;
+  const vidaStages = curriculum ?? original;
+  const [chosenModule, chooseModule] = useState<number | null>(null);
   const key = `vida-matematica:v1:${studentId}`;
   const [save, setSave] = useState<Save>(empty);
   const [ready, setReady] = useState(false);
@@ -147,7 +150,16 @@ export function VidaMatematicaGame({ pupil,studentId, firstName }: {pupil:{grade
   const pose = feedback === "correct" ? "comemorando" : feedback === "wrong" ? "confuso" : beat.pose;
   const completion = save.completed.find(item => item.stageId === stage.id);
   const stagePending = save.pending.find(item => item.stageId === stage.id);
-  const completedCount = vidaStages.filter(item => save.completed.some(completion => completion.stageId === item.id)).length;
+  const completedIds = new Set(save.completed.map((item) => item.stageId));
+  const completedCount = vidaStages.filter((item) => completedIds.has(item.id)).length;
+  const modules = curriculum ? [...new Set(curriculum.map((item) => item.term))] : [];
+  const selectedModule = chosenModule ??
+    curriculum?.find((item) => !completedIds.has(item.id))?.term ??
+    modules.at(-1);
+  const displayedStages = curriculum?.filter((item) => item.term === selectedModule) ?? original;
+  const stageModule = curriculum?.find((item) => item.id === stage.id)?.term;
+  const stageLabel = stageModule ? `Módulo ${stageModule}` : `Fase ${vidaStages.indexOf(stage) + 1}`;
+  const stageLayout = displayedStages.length > 1 ? mapLayout : "list";
 
   useEffect(() => {
     const loadTimer = window.setTimeout(() => { setSave(load(key)); setReady(true); setOnline(navigator.onLine); }, 0);
@@ -289,14 +301,14 @@ export function VidaMatematicaGame({ pupil,studentId, firstName }: {pupil:{grade
     if (!completed) { tone(620); if (save.sound) resumeMusic(true); }
     setView(completed ? "complete" : save.character ? "intro" : "select");
   }
-  const openFromTrail=useEffectEvent((id:string)=>openStage(id))
-  const fromTrail=useRef(false)
+  const openLinkedStage = useEffectEvent((id: string) => openStage(id));
+  const openedHash = useRef(false);
   useEffect(()=>{
-    if(!ready||!pupil||fromTrail.current)return
-    fromTrail.current=true
+    if(!ready||!pupil||openedHash.current)return
+    openedHash.current = true;
     const id=location.hash.slice(1)
     if(!chapters[pupil.grade].some(item=>item.id===id))return
-    const timer=setTimeout(()=>openFromTrail(id),0)
+    const timer=setTimeout(()=>openLinkedStage(id),0)
     return ()=>clearTimeout(timer)
   },[ready,pupil])
   function choose(character: VidaCharacter) {
@@ -354,39 +366,73 @@ export function VidaMatematicaGame({ pupil,studentId, firstName }: {pupil:{grade
     <header className="vida-header"><Link href="/aluno" className="vida-back" onNavigate={() => { stopPlayers(music.current, victory.current); closeEffects(); }}>← Voltar</Link><span className="vida-logo">Vida <b>Matemática</b></span><div className="vida-controls"><span className={`vida-online ${online ? "" : "offline"}`}>{online ? "● Online" : "● Offline"}</span><button type="button" onClick={soundToggle} aria-label={missionAudioEnded ? save.sound ? "Silenciar efeito de conclusão" : "Ativar som para a próxima missão" : save.sound ? musicPlaying ? "Desligar música e efeitos" : "Tocar música" : "Ligar música e efeitos"}>{missionAudioEnded ? save.sound ? "♫ Silenciar" : "♪ Som desligado" : save.sound ? musicPlaying ? "♫ Som ligado" : "♪ Tocar música" : "♪ Ligar som"}</button></div></header>
     {view === "map" && <section className="vida-map vida-map-redesign">
       <div className="vida-map-head">
-        <span className="vida-pill">AVENTURA DO COTIDIANO</span>
         <h1>Olá, {firstName}! Escolha sua missão.</h1>
-        {pupil?<><p>{pupil.grade}º ano · {classic?"Histórias anteriores":"Uma missão para cada bimestre"}</p>{pupil.grade===5&&<button className="vida-sync" onClick={()=>showClassic(!classic)}>{classic?"Voltar à trilha":"Histórias anteriores"}</button>}</>:<p>As fases estão disponíveis para sua apresentação. Jogue na ordem que preferir.</p>}
+        {pupil && <p>{pupil.grade}º ano{classic && " · Histórias anteriores"}</p>}
+        {pupil?.grade === 5 && (showHistory || classic) && (
+          <button className="vida-sync" type="button" onClick={() => showClassic(!classic)}>
+            {classic ? "Voltar aos módulos" : "Histórias anteriores"}
+          </button>
+        )}
         <span className="vida-map-headline" aria-hidden="true"/>
       </div>
       <div className="vida-map-layout">
         <aside className="vida-journey" aria-label="Sua jornada no Vida Matemática">
           <span className="vida-journey-trophy" aria-hidden="true">🏆</span>
           <h2>Sua jornada</h2>
-          <div className="vida-journey-progress"><span aria-hidden="true">▥</span><strong>{completedCount} de {vidaStages.length} fases<br/>concluídas</strong></div>
+          <div className="vida-journey-progress"><span aria-hidden="true">▥</span><strong>{completedCount} de {vidaStages.length} fases concluídas</strong></div>
           <div className="vida-map-character">
             {save.character && <Image unoptimized src={art + save.character + "-lista.webp"} alt="" width={36} height={48}/>}
             <div><span>Personagem</span><strong>{save.character ? nameOf(save.character) : "Souzinha ou Mariana"}</strong>
               <button type="button" onClick={() => setView("edit-character")}>{save.character ? "Trocar personagem" : "Escolher personagem"}</button>
             </div>
           </div>
-          <ul>
-            <li><span aria-hidden="true">⭐</span>Pratique a matemática no dia a dia</li>
-            <li><span aria-hidden="true">🎯</span>Resolva desafios reais e divertidos</li>
-            <li><span aria-hidden="true">🎮</span>Avance pelas fases no seu ritmo</li>
-          </ul>
         </aside>
         <div className="vida-missions">
-          <div className="vida-missions-heading"><h2><span aria-hidden="true">🗺️</span> Fases da Aventura</h2><div className="vida-layout-switch" role="group" aria-label="Visualização das fases"><button type="button" aria-label="Exibir em grade" aria-pressed={mapLayout === "grid"} className={mapLayout === "grid" ? "active" : ""} onClick={() => setMapLayout("grid")}>▦</button><button type="button" aria-label="Exibir em lista" aria-pressed={mapLayout === "list"} className={mapLayout === "list" ? "active" : ""} onClick={() => setMapLayout("list")}>☷</button></div></div>
-          <div className={`vida-stage-list vida-stage-list-${mapLayout}`}>{vidaStages.map((item, index) => {
-            const completed = save.completed.some(completion => completion.stageId === item.id);
-            const inProgress = (save.runs[item.id]?.beatIndex ?? 0) > 0 && !completed;
-            return <article className="vida-stage-card" key={item.id}>
-              <div className={`vida-stage-thumb ${completed ? "" : "is-pending"}`}><Image unoptimized src={art + item.scenes[0].background} alt={`Cenário de ${item.title}`} fill sizes="(max-width: 700px) 100vw, 300px"/></div>
-              <div className="vida-stage-info"><span className="vida-pill">{pupil&&!classic?(index+1)+"º BIMESTRE":"FASE "+(index+1)} · {item.location.toUpperCase()}</span><h3>{item.title}</h3><p>{item.description}</p><div className="vida-stage-meta"><span>◷ &nbsp;Cerca de 3 a 5 minutos</span><span>🏅 &nbsp;{item.badge}</span></div></div>
-              <div className="vida-stage-action"><span role="img" className={`vida-stage-status ${completed ? "is-complete" : inProgress ? "in-progress" : ""}`} aria-label={completed ? "Concluída" : inProgress ? "Em andamento" : "Disponível"}>{completed ? "✓" : ""}</span><button className="vida-primary" type="button" onClick={() => openStage(item.id)}><span aria-hidden="true">▶</span> {completed ? "Rever" : inProgress ? "Continuar" : "Jogar"}</button></div>
-            </article>;
-          })}</div>
+          <div className="vida-missions-heading">
+            <h2>{curriculum ? "Módulos da aventura" : "Fases da aventura"}</h2>
+            {displayedStages.length > 1 && (
+              <div className="vida-layout-switch" role="group" aria-label="Visualização das fases">
+                <button type="button" aria-label="Exibir em grade" aria-pressed={mapLayout === "grid"} className={mapLayout === "grid" ? "active" : ""} onClick={() => setMapLayout("grid")}>▦</button>
+                <button type="button" aria-label="Exibir em lista" aria-pressed={mapLayout === "list"} className={mapLayout === "list" ? "active" : ""} onClick={() => setMapLayout("list")}>☷</button>
+              </div>
+            )}
+          </div>
+          {curriculum && (
+            <div className="vida-modules" role="group" aria-label="Escolher módulo">
+              {modules.map((number) => (
+                <button key={number} type="button" aria-pressed={number === selectedModule} onClick={() => chooseModule(number)}>
+                  Módulo {number}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className={`vida-stage-list vida-stage-list-${stageLayout}`}>
+            {displayedStages.map((item, index) => {
+              const completed = completedIds.has(item.id);
+              const inProgress = (save.runs[item.id]?.beatIndex ?? 0) > 0 && !completed;
+              return (
+                <article className="vida-stage-card" key={item.id}>
+                  <div className={`vida-stage-thumb ${completed ? "" : "is-pending"}`}>
+                    <Image unoptimized src={art + item.scenes[0].background} alt={`Cenário de ${item.title}`} fill sizes="(max-width: 700px) 100vw, 300px" />
+                  </div>
+                  <div className="vida-stage-info">
+                    <span className="vida-pill">{curriculum ? `Módulo ${selectedModule}` : `Fase ${index + 1}`} · {item.location}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <div className="vida-stage-meta"><span>◷ &nbsp;Cerca de 3 a 5 minutos</span><span>🏅 &nbsp;{item.badge}</span></div>
+                  </div>
+                  <div className="vida-stage-action">
+                    <span role="img" className={`vida-stage-status ${completed ? "is-complete" : inProgress ? "in-progress" : ""}`} aria-label={completed ? "Concluída" : inProgress ? "Em andamento" : "Disponível"}>
+                      {completed ? "✓" : ""}
+                    </span>
+                    <button className="vida-primary" type="button" onClick={() => openStage(item.id)}>
+                      <span aria-hidden="true">▶</span> {completed ? "Rever" : inProgress ? "Continuar" : "Jogar"}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
           {save.pending.length > 0 && <button className="vida-sync" disabled={busy || !online} onClick={() => void sync(save.pending[0])}>{busy ? "Enviando..." : `Enviar ${save.pending.length} missão(ões) pendente(s)`}</button>}
         </div>
       </div>
@@ -402,8 +448,8 @@ export function VidaMatematicaGame({ pupil,studentId, firstName }: {pupil:{grade
         </button>)}</div>
       <button className="vida-sync" type="button" onClick={() => setView("map")}>Voltar ao mapa</button>
     </section>}
-    {view === "intro" && <section className="vida-intro"><div className="vida-intro-art"><Image unoptimized src={art+stage.scenes[0].background} alt={`Cenário inicial de ${stage.title}`} fill sizes="100vw"/></div><div className="vida-intro-copy"><span className="vida-pill">DESAFIO DE HOJE · FASE {vidaStages.indexOf(stage) + 1}</span><h1>{stage.title}</h1><p>{stage.description}</p><div className="vida-intro-facts"><span>📍 {stage.location}</span><span>🎒 {nameOf(save.character)}</span><span>🏅 {stage.badge}</span></div><button className="vida-primary" onClick={startStage}>Entrar na história →</button></div></section>}
-    {view === "play" && <section className="vida-play"><div className="vida-progress"><span>FASE {vidaStages.indexOf(stage) + 1} · {scene.title}</span><span>{Math.round((run.beatIndex + 1) / stage.beats.length * 100)}%</span></div><div className="vida-progress-track"><span style={{ width: `${(run.beatIndex + 1) / stage.beats.length * 100}%` }}/></div><div key={`${stage.id}-${run.beatIndex}-${reactionTick}`} className={`vida-scene ${feedback === "wrong" ? "vida-scene-error" : ""}`}><Image unoptimized className="vida-bg" src={art+scene.background} alt={`Cenário: ${scene.title}`} fill priority sizes="100vw"/><Image unoptimized key={pose} className="vida-hero-sprite" src={vidaSprite(save.character ?? "keven", pose)} alt={`${nameOf(save.character)} ${pose}`} width={350} height={525}/>{stage.id === "pizzaria-05" && <><Image unoptimized className="vida-pizza-friend vida-pizza-lia" src={art + `lia-${feedback === "correct" || beat.speaker === "lia" && beat.pose === "feliz" ? "feliz" : "falando"}.webp`} alt="Lia" width={300} height={450}/><Image unoptimized className="vida-pizza-friend vida-pizza-ravi" src={art + `ravi-${feedback === "correct" || beat.speaker === "ravi" && beat.pose === "feliz" ? "feliz" : "falando"}.webp`} alt="Ravi" width={300} height={450}/></>}{npc && <Image unoptimized className="vida-npc-sprite" src={art+npc} alt={speakerName(beat.speaker, save.character)} width={300} height={450}/>}<div className="vida-scene-label">{scene.title}</div>{feedback === "correct" && <div className="vida-confetti-burst" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * .055}s`, backgroundColor: ["#ffd55a", "#f57f55", "#61cf93", "#80b8ff", "#e28dff"][i % 5] }}/>)}</div>}</div><div key={`${stage.id}-${run.beatIndex}`} className="vida-dialogue"><div className="vida-speaker">{speakerName(beat.speaker, save.character)}</div>{pupil&&<Listen text={beatText(beat,feedback,nameOf(save.character))}/>}<p>{beat.text.replaceAll("{personagem}", nameOf(save.character))}</p>{beat.type === "challenge" && <BreadGroups challengeId={beat.id} complete={feedback === "correct"}/>}{beat.type === "challenge" && <GardenVisual id={beat.id} complete={feedback === "correct"}/>}{beat.type === "challenge" && <ShoppingVisual id={beat.id} complete={feedback === "correct"}/>}{beat.type === "challenge" && <PizzaVisual id={beat.id} complete={feedback === "correct"}/>}{beat.facts && <div className="vida-facts" aria-label="Informações da cena">{beat.facts.map(fact => <span key={fact}>{fact}</span>)}</div>}{visual&&<Visual visual={visual}/>}{beat.type === "challenge" && <div className="vida-challenge"><div className="vida-challenge-title">{object && <Image unoptimized src={art+object} alt="" width={70} height={70}/>}<strong>{beat.prompt}</strong></div><div className="vida-choices">{beat.options.map((option, index) => <button key={index} type="button" onClick={event => answer(index, event.timeStamp)} disabled={feedback === "correct"} className={feedback === "correct" && index === beat.correct ? "is-correct" : ""}>{pupil&&/^R\$ [0-9]+$/.test(option)?<span className="pilot-note">{option}</span>:option}</button>)}</div>{feedback === "wrong" && <p className="vida-hint" role="status">💡 {beat.hint} Tente novamente.</p>}{feedback === "correct" && <p className="vida-correct" role="status">✓ {beat.explanation}</p>}</div>}{(beat.type === "dialogue" || feedback === "correct") && <button className="vida-primary vida-next" onClick={next}>{run.beatIndex === stage.beats.length - 1 ? "Concluir missão" : "Continuar"} →</button>}</div></section>}
+    {view === "intro" && <section className="vida-intro"><div className="vida-intro-art"><Image unoptimized src={art+stage.scenes[0].background} alt={`Cenário inicial de ${stage.title}`} fill sizes="100vw"/></div><div className="vida-intro-copy"><span className="vida-pill">{stageLabel}</span><h1>{stage.title}</h1><p>{stage.description}</p><div className="vida-intro-facts"><span>📍 {stage.location}</span><span>🎒 {nameOf(save.character)}</span><span>🏅 {stage.badge}</span></div><button className="vida-primary" onClick={startStage}>Entrar na história →</button></div></section>}
+    {view === "play" && <section className="vida-play"><div className="vida-progress"><span>{stageLabel} · {scene.title}</span><span>{Math.round((run.beatIndex + 1) / stage.beats.length * 100)}%</span></div><div className="vida-progress-track"><span style={{ width: `${(run.beatIndex + 1) / stage.beats.length * 100}%` }}/></div><div key={`${stage.id}-${run.beatIndex}-${reactionTick}`} className={`vida-scene ${feedback === "wrong" ? "vida-scene-error" : ""}`}><Image unoptimized className="vida-bg" src={art+scene.background} alt={`Cenário: ${scene.title}`} fill priority sizes="100vw"/><Image unoptimized key={pose} className="vida-hero-sprite" src={vidaSprite(save.character ?? "keven", pose)} alt={`${nameOf(save.character)} ${pose}`} width={350} height={525}/>{stage.id === "pizzaria-05" && <><Image unoptimized className="vida-pizza-friend vida-pizza-lia" src={art + `lia-${feedback === "correct" || beat.speaker === "lia" && beat.pose === "feliz" ? "feliz" : "falando"}.webp`} alt="Lia" width={300} height={450}/><Image unoptimized className="vida-pizza-friend vida-pizza-ravi" src={art + `ravi-${feedback === "correct" || beat.speaker === "ravi" && beat.pose === "feliz" ? "feliz" : "falando"}.webp`} alt="Ravi" width={300} height={450}/></>}{npc && <Image unoptimized className="vida-npc-sprite" src={art+npc} alt={speakerName(beat.speaker, save.character)} width={300} height={450}/>}<div className="vida-scene-label">{scene.title}</div>{feedback === "correct" && <div className="vida-confetti-burst" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `${(i % 7) * .055}s`, backgroundColor: ["#ffd55a", "#f57f55", "#61cf93", "#80b8ff", "#e28dff"][i % 5] }}/>)}</div>}</div><div key={`${stage.id}-${run.beatIndex}`} className="vida-dialogue"><div className="vida-speaker">{speakerName(beat.speaker, save.character)}</div>{pupil&&<Listen text={beatText(beat,feedback,nameOf(save.character))}/>}<p>{beat.text.replaceAll("{personagem}", nameOf(save.character))}</p>{beat.type === "challenge" && <BreadGroups challengeId={beat.id} complete={feedback === "correct"}/>}{beat.type === "challenge" && <GardenVisual id={beat.id} complete={feedback === "correct"}/>}{beat.type === "challenge" && <ShoppingVisual id={beat.id} complete={feedback === "correct"}/>}{beat.type === "challenge" && <PizzaVisual id={beat.id} complete={feedback === "correct"}/>}{beat.facts && <div className="vida-facts" aria-label="Informações da cena">{beat.facts.map(fact => <span key={fact}>{fact}</span>)}</div>}{visual&&<Visual visual={visual}/>}{beat.type === "challenge" && <div className="vida-challenge"><div className="vida-challenge-title">{object && <Image unoptimized src={art+object} alt="" width={70} height={70}/>}<strong>{beat.prompt}</strong></div><div className="vida-choices">{beat.options.map((option, index) => <button key={index} type="button" onClick={event => answer(index, event.timeStamp)} disabled={feedback === "correct"} className={feedback === "correct" && index === beat.correct ? "is-correct" : ""}>{pupil&&/^R\$ [0-9]+$/.test(option)?<span className="pilot-note">{option}</span>:option}</button>)}</div>{feedback === "wrong" && <p className="vida-hint" role="status">💡 {beat.hint} Tente novamente.</p>}{feedback === "correct" && <p className="vida-correct" role="status">✓ {beat.explanation}</p>}</div>}{(beat.type === "dialogue" || feedback === "correct") && <button className="vida-primary vida-next" onClick={next}>{run.beatIndex === stage.beats.length - 1 ? "Concluir missão" : "Continuar"} →</button>}</div></section>}
     {view === "complete" && <section className="vida-finish"><div className="vida-confetti" aria-hidden="true">✦ ✧ ✦ ✧ ✦</div><span className="vida-medal">🏅</span><span className="vida-pill">FASE CONCLUÍDA</span><h1>Missão cumprida, {nameOf(finishCharacter ?? save.character)}!</h1><p>{stage.summary}</p><strong>{stage.badge}</strong><p className="vida-save-state">{stagePending ? "Seu progresso está guardado neste aparelho e aguarda envio." : `Progresso confirmado. +${stage.xp} XP!`}</p>{stagePending && <button className="vida-sync" disabled={busy || !online} onClick={() => void sync(stagePending)}>{busy ? "Enviando..." : online ? "Enviar agora" : "Conecte-se para enviar"}</button>}<button className="vida-primary" onClick={() => setView("map")}>Voltar ao mapa →</button>{!stagePending && <button className="vida-sync" onClick={replay}>Jogar novamente</button>}</section>}
     {transition && <div className="vida-travel" role="status" aria-live="polite"><div className="vida-travel-curtain"/><div className="vida-travel-card"><span>✦ PRÓXIMA CENA ✦</span><h2>{transition.title}</h2><p>{transition.subtitle}</p><div className="vida-travel-line"/></div></div>}
     {notice && <div className="vida-toast" role="status" onClick={() => setNotice("")}>{notice} ×</div>}

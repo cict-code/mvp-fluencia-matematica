@@ -11,12 +11,8 @@ export async function StudentArea({
   year: number;
 }) {
   const user = await requireRole("STUDENT");
-  const [exams, done, periods] = await Promise.all([
+  const [exams, periods] = await Promise.all([
     myExams(user),
-    prisma.vidaStageCompletion.findMany({
-      where: { studentId: user.id },
-      select: { stageId: true },
-    }),
     prisma.pilotPeriod.findMany({
       where: { schoolId: user.schoolId!, academicYear: year },
       orderBy: { term: "asc" },
@@ -39,7 +35,6 @@ export async function StudentArea({
     <Journey
       grade={grade}
       exams={exams}
-      done={done.map((d) => d.stageId)}
       initial={initial}
       now={now.toISOString()}
     />

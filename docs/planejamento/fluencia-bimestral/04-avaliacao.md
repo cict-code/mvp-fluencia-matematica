@@ -1,5 +1,7 @@
 # Avaliação geral ao fim de cada bimestre
 
+A Secretaria é responsável pelo calendário da rede, com uma aplicação diagnóstica no início do ano e uma ao fim de cada bimestre. Veja as [regras e o protótipo de autoria](../../produto/avaliacoes-da-secretaria.md). Neste documento, os cadernos bimestrais descrevem o recorte do piloto e sua revisão pedagógica.
+
 [Resumo](README.md) · [Trilhas](02-bimestres.md) · [2AFM](05-2afm.md) · [Acessibilidade](06-inclusao-e-dados.md)
 
 **Produto a entregar.** Quatro avaliações por série em cada ano letivo. Para o piloto, produzir primeiro o par do B1. A rede aprova uma forma comum por série, uma forma de reposição com tarefas equivalentes e as adaptações necessárias. A prova serve ao planejamento da próxima intervenção. Não usá-la para promoção, retenção, ranking ou seleção de alunos.

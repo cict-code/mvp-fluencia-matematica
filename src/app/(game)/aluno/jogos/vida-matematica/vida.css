@@ -81,13 +81,13 @@
 .vida-journey h2{font-size:25px;color:#17283d;margin:12px 0 20px;text-align:center}
 .vida-journey-progress{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;background:#dff4e9;color:#203d42;font-size:14px;line-height:1.35}
 .vida-journey-progress>span{color:#0c9b78;font-size:34px;font-weight:900;line-height:1}
-.vida-journey ul{list-style:none;padding:21px 0 0;margin:25px 0 0;border-top:1px solid #e4e6e2;display:grid;gap:20px}
-.vida-journey li{display:flex;align-items:center;gap:12px;color:#354558;font-size:13px;line-height:1.35}
-.vida-journey li span{font-size:27px;flex:none}
+
+
+
 .vida-missions{min-width:0}
 .vida-missions-heading{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 16px}
 .vida-missions-heading h2{font-size:26px;color:#17283d;margin:0}
-.vida-missions-heading h2 span{font-size:29px;vertical-align:-3px;margin-right:8px}
+
 .vida-layout-switch{display:flex;gap:3px;padding:4px;border:2px solid #d8e8e0;border-radius:15px;background:#f8fbf8}
 .vida-layout-switch button{border:0;border-radius:10px;background:transparent;color:#487b75;font-size:22px;line-height:1;width:38px;height:34px}
 .vida-layout-switch button.active{background:#cceee0;color:#087a63}
@@ -118,8 +118,8 @@
 .vida-stage-list-grid .vida-stage-thumb{height:160px;min-height:160px}
 .vida-stage-list-grid .vida-stage-info{padding:4px 18px 14px}
 .vida-stage-list-grid .vida-stage-card>.vida-stage-action{justify-content:space-between;border-top:1px solid #ecf0e9;padding:13px 18px 17px}
-@media(max-width:1050px){.vida-map-layout{grid-template-columns:1fr}.vida-journey{display:grid;grid-template-columns:100px 1fr 1.2fr;align-items:center;gap:15px;padding:14px 20px}.vida-journey-trophy{height:90px;font-size:54px}.vida-journey h2{margin:0;text-align:left}.vida-journey-progress{min-width:170px}.vida-journey ul{grid-column:1/-1;grid-template-columns:repeat(3,1fr);margin:2px 0 0;padding:12px 0 0;gap:12px}.vida-journey li{font-size:12px}.vida-journey li span{font-size:20px}}
-@media(max-width:700px){.vida-map-redesign{padding:24px 14px 55px}.vida-map-redesign .vida-map-head h1{font-size:clamp(29px,7vw,43px)}.vida-map-layout{gap:22px;margin-top:24px}.vida-journey{grid-template-columns:70px 1fr;padding:14px}.vida-journey-trophy{height:70px;font-size:44px}.vida-journey h2{font-size:21px}.vida-journey-progress{grid-column:1/-1}.vida-journey ul{grid-template-columns:1fr;gap:9px}.vida-missions-heading h2{font-size:20px}.vida-missions-heading h2 span{font-size:22px}.vida-map-redesign .vida-stage-list-grid{grid-template-columns:1fr}.vida-map-redesign .vida-stage-card{grid-template-columns:minmax(105px,37%) minmax(0,1fr);grid-template-areas:"image info" "action action";min-height:0}.vida-map-redesign .vida-stage-thumb{grid-area:image;height:150px;min-height:150px;margin:8px}.vida-stage-info{grid-area:info;padding:13px 12px 8px 2px}.vida-stage-info h3{font-size:20px}.vida-stage-info p{-webkit-line-clamp:2;font-size:12px;margin-bottom:9px}.vida-stage-meta{font-size:10px;gap:5px}.vida-stage-meta span+span{border:0;padding:0}.vida-map-redesign .vida-stage-card>.vida-stage-action{grid-area:action;justify-content:space-between;border-top:1px solid #eef0e9;padding:10px 15px 15px}.vida-stage-list-grid .vida-stage-info{padding:13px 12px 8px 2px}}
+@media(max-width:1050px){.vida-map-layout{grid-template-columns:1fr}.vida-journey{display:grid;grid-template-columns:100px 1fr 1.2fr;align-items:center;gap:15px;padding:14px 20px}.vida-journey-trophy{height:90px;font-size:54px}.vida-journey h2{margin:0;text-align:left}.vida-journey-progress{min-width:170px}}
+@media(max-width:700px){.vida-map-redesign{padding:24px 14px 55px}.vida-map-redesign .vida-map-head h1{font-size:clamp(29px,7vw,43px)}.vida-map-layout{gap:22px;margin-top:24px}.vida-journey{grid-template-columns:70px 1fr;padding:14px}.vida-journey-trophy{height:70px;font-size:44px}.vida-journey h2{font-size:21px}.vida-journey-progress{grid-column:1/-1}.vida-missions-heading h2{font-size:20px}.vida-map-redesign .vida-stage-list-grid{grid-template-columns:1fr}.vida-map-redesign .vida-stage-card{grid-template-columns:minmax(105px,37%) minmax(0,1fr);grid-template-areas:"image info" "action action";min-height:0}.vida-map-redesign .vida-stage-thumb{grid-area:image;height:150px;min-height:150px;margin:8px}.vida-stage-info{grid-area:info;padding:13px 12px 8px 2px}.vida-stage-info h3{font-size:20px}.vida-stage-info p{-webkit-line-clamp:2;font-size:12px;margin-bottom:9px}.vida-stage-meta{font-size:10px;gap:5px}.vida-stage-meta span+span{border:0;padding:0}.vida-map-redesign .vida-stage-card>.vida-stage-action{grid-area:action;justify-content:space-between;border-top:1px solid #eef0e9;padding:10px 15px 15px}.vida-stage-list-grid .vida-stage-info{padding:13px 12px 8px 2px}}
 @media(max-width:430px){.vida-missions-heading{align-items:center}.vida-missions-heading h2{font-size:18px}.vida-layout-switch button{width:33px;height:31px;font-size:19px}.vida-map-redesign .vida-stage-card{grid-template-columns:1fr;grid-template-areas:"image" "info" "action"}.vida-map-redesign .vida-stage-thumb{height:150px;min-height:150px}.vida-stage-info,.vida-stage-list-grid .vida-stage-info{padding:9px 16px 14px}.vida-stage-info p{-webkit-line-clamp:3}}
 @media(max-width:700px){.vida-map-redesign .vida-stage-list-grid .vida-stage-card{grid-template-columns:1fr;grid-template-areas:"image" "info" "action"}.vida-map-redesign .vida-stage-list-grid .vida-stage-thumb{height:140px;min-height:140px}.vida-map-redesign .vida-stage-list-grid .vida-stage-info{padding:10px 16px 14px}}
 @media(max-width:430px){.vida-map-redesign .vida-stage-list-list .vida-stage-card{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"image info" "action action"}.vida-map-redesign .vida-stage-list-list .vida-stage-thumb{height:128px;min-height:128px;margin:7px}.vida-map-redesign .vida-stage-list-list .vida-stage-info{padding:10px 9px 7px 0}.vida-stage-info .vida-pill{font-size:9px}.vida-stage-info h3{font-size:18px}.vida-stage-meta{font-size:9px}}
@@ -179,3 +179,74 @@
 .vida-app .vida-pill {background:var(--success-soft);border-radius:6px;font-size:12px}
 .vida-app .vida-stage-status.is-complete {background:var(--success);border-color:var(--success)}
 .vida-app .vida-stage-meta {font-size:12px}
+
+.vida-modules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.vida-modules button {
+  min-height: 44px;
+  padding: 7px 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--primary);
+  background: var(--paper);
+  font-size: clamp(12px, 2.6vw, 14px);
+  font-weight: 700;
+}
+.vida-modules button[aria-pressed="true"] {
+  color: white;
+  border-color: var(--primary);
+  background: var(--primary);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.vida-modules button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .vida-map-layout {
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .vida-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding: 12px;
+    border-radius: var(--panel-radius);
+  }
+  .vida-journey-trophy {
+    display: none;
+  }
+  .vida-journey h2 {
+    font-size: 16px;
+    align-self: end;
+  }
+  .vida-journey-progress {
+    grid-column: 1;
+    align-self: start;
+    gap: 6px;
+    min-width: 0;
+    padding: 8px;
+    font-size: 12px;
+  }
+  .vida-journey-progress > span {
+    font-size: 20px;
+  }
+  .vida-map-character {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 8px;
+  }
+  .vida-map-character button {
+    min-height: 44px;
+    text-align: start;
+  }
+  .vida-missions-heading {
+    min-height: 0;
+    margin-bottom: 10px;
+  }
+}

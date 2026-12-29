@@ -48,3 +48,58 @@
 .teacher-library-filters .filter-field {display:grid;gap:6px;padding:0;border:0;color:var(--ink);font-size:13px;flex:1 1 160px}
 .teacher-library-filters .filter-field:first-child {flex-grow:2}
 .teacher-library-filters .filter-field select {min-height:44px}
+
+.teacher-bank-filters {
+  flex-wrap: wrap;
+  align-items: end;
+}
+.teacher-bank-filters > label {
+  max-width: 100%;
+}
+.teacher-bank-filters select {
+  max-width: 100%;
+}
+.teacher-bank-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.teacher-bank-help {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+}
+.teacher-bank-help:hover {
+  color: var(--ink);
+}
+.teacher-editor-modal .teacher-question-editor {
+  border-inline-start: 1px solid var(--line);
+  border-bottom: 4px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(to right, #dc2626 20%, #ffc933 20% 40%, var(--color-blue-500, #3b82f6) 40% 60%, #0b7a4d 60% 80%, #f97316 80%) border-box;
+}
+.teacher-bank-info {
+  width: min(500px, 100%);
+}
+.teacher-bank-info h2 {
+  margin: 0;
+  font-size: 23px;
+}
+.teacher-bank-info :is(p, dd) {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.teacher-bank-info dt {
+  font-weight: 700;
+}
+.teacher-bank-info dd {
+  margin: 4px 0 12px;
+}

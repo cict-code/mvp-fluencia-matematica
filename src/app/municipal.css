@@ -390,6 +390,32 @@ body .municipal-exit {
     color: var(--active);
     box-shadow: inset 0 3px var(--primary);
   }
+  html:has(.municipal-frame + .bottom-nav) {
+    --nav-height: 84px;
+  }
+  .municipal-frame + .bottom-nav {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+  }
+  .bottom-nav .bottom-link-vida {
+    gap: 3px;
+    padding: 0 3px;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .bottom-vida-play {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .bottom-link-vida:hover .bottom-vida-play {
+    background: #ffda66;
+  }
   .sec-nav-compact {
     display: block;
   }

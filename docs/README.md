@@ -5,6 +5,7 @@
 - [Executar a aplicação](../README.md) e [provisionar escola e contas](tecnico/autenticacao-e-provisionamento.md).
 - [Arquitetura e segurança](tecnico/arquitetura-e-seguranca.md), [modelo de dados](tecnico/modelo-de-dados.md) e [suporte offline por experiência](tecnico/offline-e-sincronizacao.md).
 - [Identidade visual municipal](tecnico/redesign-identidade-visual-municipal.md) e cobertura da revisão de interface.
+- [Padrão de ajuda contextual](tecnico/redesign-identidade-visual-municipal.md#ajuda-contextual) para explicar ações, filtros e funcionalidades na própria interface.
 
 ## Áreas da aplicação
 
@@ -13,12 +14,12 @@
 | Aluno | [Páginas e vitrine](tecnico/frontend-aluno.md), [persistência, XP e acesso](tecnico/backend-aluno.md) |
 | Professor | [Páginas](tecnico/frontend-professor.md), [APIs e correção](tecnico/backend-professor.md), [métricas e exportações](tecnico/dashboard-professor.md) |
 | Coordenação | [Cadastros, indicadores, alertas e exportações da escola](tecnico/frontend-coordenacao.md) |
-| Secretaria | [Portal público demonstrativo e painel local do piloto](tecnico/piloto-curricular.md#painéis-da-secretaria) |
+| Secretaria | [Avaliações, histórico e relatórios da rede](produto/avaliacoes-da-secretaria.md) e [painel autenticado do piloto](tecnico/piloto-curricular.md#painéis-da-secretaria) |
 
 ## Jogos e regras
 
 - [Contra o Tempo](produto/contra-o-tempo.md) e [Tabuada Flash](produto/tabuada-flash.md) são publicados pelo professor para uma turma por atividade.
-- [Vida Matemática](produto/vida-matematica.md) e [Roleta Matemática](produto/roleta-matematica.md) têm acesso direto pela vitrine. Vida Matemática inclui [personagens](produto/aventura-cotidiano/personagens.md), [sprites](produto/aventura-cotidiano/sprites.md) e documentação das fases.
+- [Vida Matemática](produto/vida-matematica.md) e [Roleta Matemática](produto/roleta-matematica.md) têm acesso direto pela vitrine. O guia do Vida Matemática reúne [regras de negócio e autoria](produto/vida-matematica.md#regras-de-negócio-para-novas-fases), [personagens](produto/aventura-cotidiano/personagens.md), [sprites](produto/aventura-cotidiano/sprites.md) e documentação das fases.
 - [Visão do produto](produto/visao-e-escopo.md), [permissões e regras](produto/regras-de-negocio.md) e [diagnóstico e XP](produto/diagnostico-e-gamificacao.md).
 
 ## Piloto curricular local

@@ -16,6 +16,12 @@ A área `/professor` usa o login JWT existente, exige o papel `TEACHER` e usa o 
 | `/professor/turmas` | Mostra as turmas atribuídas em cartões clicáveis. |
 | `/professor/turmas/[id]` | Lista alunos reais da turma com busca, filtro, paginação, criação, edição, inativação, exclusão lógica e redefinição de senha. |
 
+### Banco de questões globais
+
+Uma questão global é cadastrada uma vez e pode ser reutilizada em atividades. **Salvar rascunho** mantém a questão disponível só para o autor, inclusive na gaveta do banco durante a criação de uma atividade. **Publicar questão** disponibiliza a questão a professores de qualquer escola. O banco exibe o nome e a escola do autor. A publicação exige confirmação no formulário e nas ações das questões próprias. Voltar a rascunho retira a questão do banco compartilhado e preserva as cópias já usadas.
+
+No formulário, selecione **Série** antes de **Assunto**. O 2º e o 5º ano oferecem sugestões dos programas curriculares usados na matriz, com grafias equivalentes agrupadas. **Outro** permite digitar um assunto próprio e editar assuntos cadastrados anteriormente. As demais séries também aceitam assuntos personalizados. No banco, o filtro **Assunto** pode ser combinado com a série, o tipo e a pesquisa por texto.
+
 Na criação da atividade, o banco global abre em gaveta à direita, com busca por assunto/enunciado, filtro de série e “Ver mais” a cada 30 itens. Ao adicionar uma questão, o editor cria uma cópia independente, que pode ser alterada sem mudar o banco global. A gaveta de questões da atividade também abre pela direita. As duas entram com animação deslizante, desativada para quem prefere movimento reduzido. O rádio de gabarito objetivo tem nome acessível sem sobrepor a letra da alternativa.
 
 A resposta subjetiva pode ter texto esperado opcional em atividades legadas. O servidor normaliza acentos, maiúsculas, pontuação e espaços; correspondência exata é correta automaticamente. As demais respostas preenchidas aguardam correção manual, que tem prioridade. A comparação não entende sinônimos, unidades ou expressões equivalentes. O banco geral só envia gabaritos aos professores; o pacote de partida do Contra o Tempo envia o gabarito ao aluno autorizado para correção offline imediata, conforme o [contrato do jogo](../produto/contra-o-tempo.md).

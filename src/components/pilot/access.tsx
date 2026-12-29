@@ -4,8 +4,27 @@ import { useRef, useEffect, useState } from "react";
 import { supportLabels } from "@/lib/pilot/exam";
 import "./access.css";
 const visible = ["large", "contrast", "still"] as const;
+export function usePresentationControls(enabled = true) {
+  const [showControls, setShowControls] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    function toggleControls(event: KeyboardEvent) {
+      if (
+        !event.ctrlKey || !event.shiftKey || event.altKey || event.metaKey ||
+        event.key.toLowerCase() !== "l"
+      ) return;
+      event.preventDefault();
+      if (!event.repeat) setShowControls((shown) => !shown);
+    }
+    window.addEventListener("keydown", toggleControls);
+    return () => window.removeEventListener("keydown", toggleControls);
+  }, [enabled]);
+  return showControls;
+}
+
 export function Access({ id, supports }: { id: string; supports: string[] }) {
   const [settings, update] = useState(supports);
+  const showControls = usePresentationControls();
   const key = "apoios:v1:" + id;
   useEffect(() => {
     const handle = setTimeout(() => {
@@ -26,6 +45,7 @@ export function Access({ id, supports }: { id: string; supports: string[] }) {
       delete root.dataset.pilot;
     };
   }, [settings]);
+  if (!showControls) return null;
   return (
     <details className="pilot-access">
       <summary>Acessibilidade</summary>

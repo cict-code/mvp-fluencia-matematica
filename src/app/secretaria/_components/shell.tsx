@@ -21,28 +21,34 @@ const navigation: {
   compact: string;
   icon: SecIconName;
 }[] = [
-  { href: "/sec", name: "Visão geral", compact: "Início", icon: "overview" },
-  { href: "/sec/escolas", name: "Escolas", compact: "Escolas", icon: "school" },
+  { href: "/secretaria", name: "Visão geral", compact: "Início", icon: "overview" },
+  { href: "/secretaria/escolas", name: "Escolas", compact: "Escolas", icon: "school" },
   {
-    href: "/sec/aprendizagem",
+    href: "/secretaria/aprendizagem",
     name: "Aprendizagem",
     compact: "Aprender",
     icon: "chart",
   },
   {
-    href: "/sec/acessos",
+    href: "/secretaria/acessos",
     name: "Uso e acessos",
     compact: "Acessos",
     icon: "pulse",
   },
   {
-    href: "/sec/alertas",
+    href: "/secretaria/alertas",
     name: "Central de alertas",
     compact: "Alertas",
     icon: "bell",
   },
   {
-    href: "/sec/relatorios",
+    href: "/secretaria/avaliacoes",
+    name: "Avaliações de fluência",
+    compact: "Avaliações",
+    icon: "book",
+  },
+  {
+    href: "/secretaria/relatorios",
     name: "Relatórios",
     compact: "Relatórios",
     icon: "activities",
@@ -108,7 +114,7 @@ export function useReviewedAlerts() {
 function NavLinks({ path }: { path: string }) {
   return navigation.map((item) => {
     const active =
-      item.href === "/sec"
+      item.href === "/secretaria"
         ? path === item.href
         : path === item.href || path.startsWith(`${item.href}/`);
     return (
@@ -138,7 +144,7 @@ export function SecretaryShell({ children }: { children: ReactNode }) {
     <FilterContext.Provider value={{ filters, setFilters }}>
       <div className="sec-shell">
         <MunicipalFrame
-          home="/sec"
+          home="/secretaria"
           contentId="sec-content"
           area="Rede municipal"
           school="Secretaria de Educação"
@@ -165,7 +171,7 @@ export function SecretaryShell({ children }: { children: ReactNode }) {
               </span>
               <Link
                 className="sec-icon-button sec-top-bell"
-                href="/sec/alertas"
+                href="/secretaria/alertas"
                 aria-label="Abrir central de alertas"
               >
                 <SecIcon name="bell" size={19} />
@@ -175,8 +181,8 @@ export function SecretaryShell({ children }: { children: ReactNode }) {
                   SE
                 </span>
                 <span className="sec-profile-name">
-                  <strong>Secretário</strong>
-                  <small>Gestão municipal</small>
+                  <strong>Secretaria</strong>
+                  <small>Portal demonstrativo</small>
                 </span>
               </span>
             </div>

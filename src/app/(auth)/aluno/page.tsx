@@ -1,12 +1,14 @@
 import { Suspense } from "react";
-import {pilotEnabled} from "@/lib/pilot/local";
+import { pilotEnabled } from "@/lib/pilot/local";
+import { myExams } from "@/lib/pilot/exam-server";
+import { requireRole } from "@/lib/auth";
 import Image from "next/image";
 import Link from "next/link";
 import hero from "@/assets/hero-explorer.png";
 import mobileHero from "@/assets/hero-mobile.png";
 import { Icon } from "@/components/icons";
 import { getStudentData } from "@/lib/student-data";
-import { gameTitle } from "@/lib/game-catalog";
+import { gameTitle, vidaMatematicaPath } from "@/lib/game-catalog";
 import { getRank } from "@/lib/ranks";
 
 const formatDate = (value: string) => new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "America/Fortaleza" }).format(new Date(value));
@@ -14,17 +16,24 @@ const formatDate = (value: string) => new Intl.DateTimeFormat("pt-BR", { dateSty
 export default function AlunoHome(){return <Suspense fallback={<p role="status">Carregando sua trilha…</p>}><Home/></Suspense>}
 async function Home() {
   const { student, activities } = await getStudentData();
+  const exams = pilotEnabled() && student.classYear && (student.gradeYear === 2 || student.gradeYear === 5)
+    ? await myExams(await requireRole("STUDENT"))
+    : [];
+  const now = new Date().toISOString();
+  const hasOpenExam = exams.some(
+    (exam) => ["READY", "ACTIVE", "PAUSED"].includes(exam.status) && exam.deadline > now,
+  );
   const rank = getRank(student.xp);
   const next = activities.find(item => item.state === "Aberta" && !item.submissionStatus);
   const history = activities.filter(item => item.submissionStatus).slice(0, 4);
   return <div className="page-flow">
     <div className="page-heading">
       <div><span className="eyebrow">SEU ESPAÇO DE APRENDIZADO</span><h1>Olá, {student.firstName}!</h1></div>
-      {pilotEnabled() && <Link className="button button-primary" href="/aluno/atividades">Minha trilha e avaliações · {student.gradeYear}º ano <Icon name="arrow" size={17}/></Link>}
+      {hasOpenExam && <Link className="button button-primary" href="/aluno/atividades">Minha trilha e avaliações · {student.gradeYear}º ano <Icon name="arrow" size={17}/></Link>}
     </div>
     <div className="student-highlights">
     <section className="hero-card"><div className="hero-copy"><span className="hero-kicker">SUA JORNADA</span><h2>Aprenda matemática jogando</h2><p>{next ? "Há uma atividade aberta para sua turma. Conheça sua próxima missão!" : "Quando seu professor abrir uma atividade, ela aparecerá aqui."}</p><Link href="/aluno/atividades" className="button button-white">Ver minhas atividades <Icon name="arrow" size={17}/></Link></div><div className="hero-art-wrap"><Image src={hero} alt="Estudante segurando uma estrela dourada" className="hero-art" sizes="(max-width: 800px) 0px, 390px" priority /></div><Image src={mobileHero} alt="Estudante sorrindo e acenando" className="hero-art-mobile" sizes="(max-width: 600px) 180px, 0px"/></section>
-    <Link href="/aluno/jogos/vida-matematica" className="vida-home-banner"><Image src="/games/vida-matematica/feira-cenario.webp" alt="Barracas ilustradas da feira do bairro" fill sizes="(max-width: 800px) 100vw, 1100px"/><span className="vida-home-shade"/><span className="vida-home-copy"><small>NOVA AVENTURA · SEMPRE DISPONÍVEL</small><strong>Vida Matemática</strong><span>Escolha Souzinha ou Mariana e comece sua primeira missão na feira.</span><b>Jogar agora →</b></span></Link>
+    <Link href={vidaMatematicaPath} className="vida-home-banner"><Image src="/games/vida-matematica/feira-cenario.webp" alt="Barracas ilustradas da feira do bairro" fill sizes="(max-width: 800px) 100vw, 1100px"/><span className="vida-home-shade"/><span className="vida-home-copy"><strong>Vida Matemática</strong><span>Escolha Souzinha ou Mariana e comece sua primeira missão na feira.</span><b>Jogar agora →</b></span></Link>
     </div>
     <section className="stats-grid" aria-label="Seu progresso"><div className="stat-card"><span className="stat-caption">Posição na turma</span><strong>{student.position ? `${student.position}º` : "—"} <small>de {student.classSize}</small></strong><span className="stat-note">No ranking da sua turma</span></div><div className="stat-card"><span className="stat-caption">XP confirmado</span><strong>{student.xp.toLocaleString("pt-BR")}</strong><span className="stat-note">Pontos de experiência</span></div><div className="stat-card rank-stat"><Image src={rank.icon} alt="" width={52} height={52}/><span className="stat-caption">Sua patente</span><strong>{rank.title}</strong><span className="stat-note">Baseada no XP confirmado</span></div></section>
     <div className="home-columns"><section className="section-block"><div className="section-heading"><div><span className="eyebrow">SUA PRÓXIMA MISSÃO</span><h2>Atividade aberta</h2></div><Link href="/aluno/atividades" className="text-link">Ver atividades <Icon name="arrow" size={16}/></Link></div>{next ? <article className="activity-card"><div className="activity-header"><span className="game-symbol violet"><Icon name="activities" size={25}/></span><span className="status-pill"><span className="status-dot"/>Aberta</span></div><h3>{next.title}</h3><p className="activity-subtitle">{gameTitle(next.game)}</p><div className="activity-meta"><span><Icon name="profile" size={16}/>{next.teacher}</span><span><Icon name="clock" size={16}/>Até {formatDate(next.closesAt)}</span></div><p>{next.questionCount} questões</p><Link href="/aluno/atividades" className="button button-primary activity-button">Ver atividade <Icon name="arrow" size={18}/></Link></article> : <div className="card-surface student-empty">Nenhuma atividade aberta no momento.</div>}</section>

@@ -27,3 +27,7 @@ A senha inicial padrão das contas escolares é `12345678`. Primeiro acesso e re
 - A correção manual de subjetivas tem prioridade, com decisão, observação, autor e horário. As respostas inesperadas que aguardam revisão ficam pendentes. A [documentação de diagnóstico](diagnostico-e-gamificacao.md) descreve as bases dos indicadores.
 
 A [matriz offline](../tecnico/offline-e-sincronizacao.md) descreve o que pode ser retomado em cada jogo e quando o servidor confirma a entrega.
+
+## Vida Matemática
+
+O jogo oferece prática narrativa ligada às habilidades trabalhadas em sala. Consulte as [regras de oferta, autoria de fases, ambientação e arte do Vida Matemática](vida-matematica.md).

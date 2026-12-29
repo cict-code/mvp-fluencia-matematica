@@ -41,7 +41,7 @@ Defina uma senha descartável de pelo menos dez caracteres para as contas abaixo
 | 01 | Na matriz do 2º A, B1, buscar EF01MA19 | Conferir a retomada em F04, página 83, e localizar a ocorrência no mês |
 | 02 | Ajustar calendário com a coordenação e marcar o que foi trabalhado com o professor | Cobertura reaparece ao reabrir o planejamento e ao conferir a prova |
 | 03 | Experimentar a rubrica no laboratório da matriz | Simulação de exemplo separada da turma e dos resultados reais do ensaio |
-| 04 | Em Apoios, configurar uma preferência para o aluno. Em Atividades, executar uma missão da série | Observar narração, recursos de acesso e evidências da primeira resposta, inclusive quando a criança corrige |
+| 04 | Em Apoios, configurar uma preferência para o aluno. No mapa do Vida Matemática, executar uma missão da série | Observar narração, recursos de acesso e evidências da primeira resposta, inclusive quando a criança corrige |
 | 05 | Professor confere cadernos, objetivos e abrangência e publica em Avaliações. Aluno responde, pausa, retoma e entrega | 10 itens no 2º ou 12 no 5º, em dois blocos, com quatro sondagens. Sem etiqueta até a revisão |
 | 06 | Revisar as sondagens, deixar ausentes as observações sem evidência, confirmar a compreensão quando couber e liberar a devolutiva | A orientação chega ao aluno. O perfil revisado é consultado pelo docente. Para reposição, seguir a [regra da aplicação](11-piloto-aluno-e-avaliacao.md) antes da liberação |
 | 07 | Abrir Diagnóstico 2AFM na mesma turma, verificar ficha, planejar apoio e baixar PDF ou CSV | Prática e prova ficam separadas. A turma A permanece protegida nos agregados |

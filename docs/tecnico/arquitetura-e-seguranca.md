@@ -17,7 +17,7 @@ O [package.json](../../package.json) define Node.js 22, Next.js 16.4.6, React 19
 - O [proxy](../../src/proxy.ts) faz o redirecionamento inicial por sessão, papel e estado de primeiro acesso. Os layouts e serviços protegidos consultam a sessão e a conta no banco. Cada API aplica as verificações do recurso, como escola, autoria, turma ou concessão no piloto.
 - As [rotas de autenticação](autenticacao-e-provisionamento.md) usam JWT de acesso, refresh rotativo, bcrypt e cookies `HttpOnly`. Mutações das APIs autenticadas verificam origem e validam entradas. As respostas privadas das APIs usam `no-store`.
 - `AuditEvent` registra ações previstas no código, como gestão de cadastros, redefinição de senha e consultas, exportações e decisões do piloto. A correção manual também mantém revisor e horário na resposta.
-- O acesso à área pública `/sec/` é livre. Seus dados vêm do gerador fictício da própria área. A Secretaria com acesso a dados do piloto usa `/rede-piloto` e concessões por escola.
+- O acesso à área pública `/secretaria` é livre, com redirecionamento de `/sec/`. O painel usa dados fictícios. O [editor de avaliações](../produto/avaliacoes-da-secretaria.md) usa perfil demonstrativo e guarda suas alterações no navegador. A Secretaria com acesso a dados do piloto usa `/rede-piloto` e concessões por escola.
 - O gabarito dos jogos com correção imediata pode estar disponível no cliente. Em Contra o Tempo, ele integra o pacote offline. A avaliação do piloto entrega um item por vez ao aluno e mantém a correção oficial no servidor.
 
 ## PWA e armazenamento local
