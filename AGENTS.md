@@ -7,12 +7,14 @@
 - Mantenha `docs/bncc-docs/` intacta. É o acervo de fontes curriculares. O [importador](src/lib/pilot/catalog.ts) verifica a integridade das transcrições por hash e número de páginas. Use o [índice curricular](docs/planejamento/fluencia-bimestral/09-indice-curricular.md) para localizar a ocorrência de uma habilidade por série, bimestre e mês.
 - Preserve os blocos gerenciados pelo Next.js neste arquivo. Antes de alterar código do framework, leia os guias locais da versão instalada em `node_modules/next/dist/docs/`.
 
+- Para o backlog com marco de 11/01/2027, use o [guia de execução](docs/planejamento/entrega-11-01.md). Cada ticket descreve os arquivos sob sua responsabilidade, dependências, testes e build antes do push. O guia também especifica a migração autenticada de `/secretaria` e a autoria das fases do 2º ano.
+
 ## Ambiente, dados e permissões
 
 - Teste o currículo com `npm run dev:test`. Ele usa contas fictícias num cluster local novo, na porta 3102. A base de apresentação de `npm run pilot:local` é persistente. Use um ensaio novo para escrever dados de teste.
 - Na aplicação comum, use Neon de desenvolvimento. `DATABASE_URL` é a conexão da aplicação, e `DIRECT_URL` é o destino das migrações. Confirme o ambiente antes de executar migrações, cargas ou rotinas que alterem dados. Guarde credenciais em variáveis de ambiente e mantenha-as fora de arquivos versionados e saídas de ferramentas.
 - Faça valer permissões no servidor. Ao mexer em uma página protegida ou API, confira sessão, papel e escopo do recurso, como vínculo de turma, escola ou concessão da Secretaria. O `proxy.ts` participa da navegação, e a autorização do dado pertence à página ou API e à camada de servidor.
-- Preserve `/secretaria` como demonstração pública com dados fictícios e o redirecionamento de `/sec/`. O [fluxo de avaliações da rede](docs/produto/avaliacoes-da-secretaria.md) usa gestão simulada e grava apenas no navegador. Mantenha `/rede-piloto` no piloto, com autenticação, concessões e proteção dos agregados. Consulte [arquitetura e segurança](docs/tecnico/arquitetura-e-seguranca.md) e [o contrato do piloto](docs/tecnico/piloto-curricular.md).
+- Durante a migração planejada no guia de 11/01/2027, substitua o protótipo público de `/secretaria` nos tickets que assumem cada rota e preserve o redirecionamento de `/sec/`. O [fluxo de avaliações da rede](docs/produto/avaliacoes-da-secretaria.md) usa gestão simulada e grava apenas no navegador. Mantenha `/rede-piloto` no piloto, com autenticação, concessões e proteção dos agregados. Consulte [arquitetura e segurança](docs/tecnico/arquitetura-e-seguranca.md) e [o contrato do piloto](docs/tecnico/piloto-curricular.md).
 
 ## Regras de produto
 

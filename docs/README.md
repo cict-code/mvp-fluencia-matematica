@@ -1,5 +1,9 @@
 # Documentação da Fluência Matemática
 
+## Backlog de desenvolvimento
+
+- [Guia da entrega de 11/01/2027](planejamento/entrega-11-01.md) para desenvolver e testar as tarefas da Secretaria e do Vida Matemática.
+
 ## Operação e arquitetura
 
 - [Executar a aplicação](../README.md) e [provisionar escola e contas](tecnico/autenticacao-e-provisionamento.md).

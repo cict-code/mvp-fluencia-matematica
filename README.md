@@ -65,6 +65,8 @@ O **Vida Matemática** é uma prática do dia a dia. A área **Atividades** reú
 
 Leia as [orientações para contribuidores](AGENTS.md) antes de editar. Consulte a [arquitetura e os limites de acesso](docs/tecnico/arquitetura-e-seguranca.md) e o [padrão de ajuda contextual](docs/tecnico/redesign-identidade-visual-municipal.md#ajuda-contextual) quando a alteração envolver permissões ou interface.
 
+Para trabalhar nas tarefas da Secretaria e do Vida Matemática, consulte o [guia de execução do backlog de 11/01/2027](docs/planejamento/entrega-11-01.md). Ele reúne os links do Jira, a ordem de integração, as regras de autoria e os testes por tarefa.
+
 ## Verificar antes de entregar
 
 ```bash
