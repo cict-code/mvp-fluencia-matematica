@@ -17,7 +17,7 @@ export function practiceLines(grade: Grade) {
   for (const chapter of chapters[grade])
     for (const beat of chapter.beats) {
       for (const state of [null, "wrong", "correct"] as const)
-        lines.add(beatText(beat, state, "Fernanda"));
+        lines.add(beatText(beat, state, "Mariana"));
     }
   return lines;
 }

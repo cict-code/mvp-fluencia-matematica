@@ -49,6 +49,29 @@
   overflow-wrap: anywhere;
   padding-bottom: 38px;
 }
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.root a.back {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--brand);
+  color: white;
+}
+.back svg {
+  transform: rotate(180deg);
+}
+.root a.back:hover {
+  background: var(--brand);
+  filter: brightness(0.9);
+}
 .root h1,
 .root h2,
 .root h3,

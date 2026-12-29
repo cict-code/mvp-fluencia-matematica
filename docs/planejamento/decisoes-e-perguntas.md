@@ -2,11 +2,13 @@
 
 ## Direcionamento após as reuniões com a rede
 
-O [plano do piloto curricular](fluencia-bimestral/README.md) delimita a próxima etapa ao **2º e 5º ano**. O escopo do 1º ao 5º registrado abaixo descreve a demonstração original. Os demais anos orientam pré-requisitos e expansão futura.
+O [plano do piloto curricular](fluencia-bimestral/README.md) delimita o ensaio do **2º e 5º ano**. O escopo do 1º ao 5º registrado abaixo descreve a demonstração original. Os demais anos orientam pré-requisitos e expansão futura.
 
-O planejamento inclui conteúdos e avaliações por bimestre, fases distintas por série, acessibilidade e acompanhamento pelos três parâmetros do 2AFM. O catálogo curricular e a proteção dos dados passam a ser prioridades antes de um piloto com alunos identificados. Os [cortes e as regras de cálculo](fluencia-bimestral/05-2afm.md) são propostas de teste. A [pauta de validação](fluencia-bimestral/08-implantacao.md) reúne as escolhas que dependem da rede.
+O [piloto implementado](../tecnico/piloto-curricular.md) já oferece os quatro bimestres em ambiente local com dados fictícios, fases por série, acessibilidade, avaliação com reposição e acompanhamento dos três parâmetros do 2AFM. O catálogo curricular e a proteção dos dados passam a ser prioridades antes de um piloto com alunos identificados. Os [cortes e as regras de cálculo](fluencia-bimestral/05-2afm.md) são propostas de teste. A [pauta de validação](fluencia-bimestral/08-implantacao.md) reúne as escolhas que dependem da rede.
 
 ## Decisões confirmadas para a demonstração original
+
+O quadro registra o escopo aprovado à época. O comportamento atual está nas [regras de negócio](../produto/regras-de-negocio.md), no [diagnóstico e XP](../produto/diagnostico-e-gamificacao.md) e na [matriz de suporte offline](../tecnico/offline-e-sincronizacao.md).
 
 | Tema | Decisão |
 | --- | --- |
@@ -33,7 +35,9 @@ O planejamento inclui conteúdos e avaliações por bimestre, fases distintas po
 
 O idealizador informará as instruções de cada minigame individualmente. Para cada um, registrar antes de implementar: objetivo matemático, mecânica, público/ano, entradas do aluno, uso ou não do banco de questões, conclusão, eventos para o diagnóstico e fórmula de XP. Não presumir que todos usam o mesmo formato de questão ou pontuação.
 
-## Próximas escolhas sugeridas
+## Questões de evolução da política
+
+No Contra o Tempo já valem o prazo do ticket, a retomada com relógio em andamento e a primeira submissão confirmada. O ranking atual acumula XP da turma e dá a mesma posição aos empatados no indicador individual e na lista. As alternativas abaixo registram as questões da etapa inicial para eventual revisão ou extensão a outros fluxos.
 
 1. **Fechamento enquanto o aluno está offline:** A) aceitar até um prazo de sincronização anunciado ao professor; B) rejeitar ao sincronizar depois do fechamento; C) professor decide caso a caso. Sem conexão, o dispositivo não recebe o fechamento imediatamente.
 2. **Tentativa interrompida:** A) retomar de onde parou no mesmo dispositivo; B) considerar encerrada; C) professor pode liberar reinício excepcional.
@@ -42,7 +46,9 @@ O idealizador informará as instruções de cada minigame individualmente. Para 
 5. **Período do ranking:** A) acumular no ano letivo; B) por bimestre; C) por atividade. O desempate também precisa de regra.
 6. **Capacidade dos códigos:** se houver mais de 9.999 alunos novos no município em um ano, devemos ampliar o sufixo ou adotar outro padrão. Isso pode ser decidido antes da expansão.
 
-## Questões que podem esperar até depois das escolhas acima
+## Questões de expansão
+
+O banco atual compartilha questões publicadas entre escolas e a coordenação já tem indicadores da própria escola. Os pontos abaixo são o registro das questões levantadas para o MVP.
 
 - Catálogo de assuntos por ano escolar e alinhamento curricular desejado.
 - Se questões são reutilizáveis por todos os professores da escola ou somente pelo autor.
@@ -52,7 +58,7 @@ O idealizador informará as instruções de cada minigame individualmente. Para 
 - Prazo automático para atividades e reabertura.
 - Política institucional de retenção, consentimento/avisos e identificação dos alunos na apresentação.
 
-## Sequência de construção proposta
+## Sequência proposta para a demonstração original
 
 1. Fechar as escolhas principais desta página e o roteiro de demonstração.
 2. Implementar escola provisionada, contas, turmas, autenticação e permissões.

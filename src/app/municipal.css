@@ -171,6 +171,9 @@ body :is(.teacher-shell, .coord-shell, .sec-shell, .app-shell) {
   height: auto;
   margin: -10px -10px -10px -4px;
 }
+.municipal-rail .municipal-brand img {
+  width: 68px;
+}
 .municipal-brand span span {
   display: block;
 }

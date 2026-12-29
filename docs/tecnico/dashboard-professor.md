@@ -25,7 +25,8 @@ As métricas de turma usam alunos **ativos**. A ficha de um aluno inativo conser
 
 - **Contra o Tempo:** usa assunto e dificuldade da cópia da questão, resposta corrigida pelo servidor, envio e XP. Respostas não alcançadas pelo tempo não contam como erro na taxa de acerto.
 - **Tabuada Flash:** acrescenta operação, tabuada, nível e duração por questão. Uma questão pode contribuir para mais de uma dimensão específica, mas conta uma vez no total geral.
-- **Próximos jogos:** devem gravar `Activity.game`, questões com `topic` e `gradeYear`, `ActivitySubmission` e `ActivityAnswer` com `isCorrect` quando a correção é automática, `manualGrade` para subjetivas e `elapsedMs` apenas quando medido por questão. Dados próprios de jogo podem ficar em `flashData` ou em um novo campo versionado. Se um jogo não usar `ActivityQuestion`, deve fornecer um adaptador para o contrato de registros do painel. As regras de meta e status não devem mudar automaticamente quando novos jogos forem adicionados.
+- **Roleta Matemática e 2AFM:** têm diagnósticos em [relatório da Roleta](../produto/roleta-matematica.md) e [painel do piloto](piloto-curricular.md). Vida Matemática grava conclusões, e suas missões curriculares entram como prática formativa no piloto.
+- **Extensão do dashboard de atividades:** devem gravar `Activity.game`, questões com `topic` e `gradeYear`, `ActivitySubmission` e `ActivityAnswer` com `isCorrect` quando a correção é automática, `manualGrade` para subjetivas e `elapsedMs` apenas quando medido por questão. Dados próprios de jogo podem ficar em `flashData` ou em um novo campo versionado. Se um jogo não usar `ActivityQuestion`, deve fornecer um adaptador para o contrato de registros do painel. As regras de meta e status não devem mudar automaticamente quando novos jogos forem adicionados.
 
 ## API e persistência
 

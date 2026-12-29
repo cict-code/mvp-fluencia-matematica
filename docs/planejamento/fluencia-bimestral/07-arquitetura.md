@@ -1,5 +1,7 @@
 # Arquitetura e instrumentação do 2AFM
 
+> Esta página registra a proposta de evolução e seus contratos ilustrativos. Para os modelos, endpoints, modos offline e limites efetivamente implementados, consulte [o guia técnico do piloto](../../tecnico/piloto-curricular.md).
+
 [Resumo](README.md) · [Regras](05-2afm.md) · [Proteção de dados](06-inclusao-e-dados.md) · [Implantação](08-implantacao.md)
 
 **Decisão técnica proposta.** Evoluir o projeto em módulos no mesmo repositório. Next.js e TypeScript recebem e validam as respostas. PostgreSQL mantém o histórico e os vínculos. Uma função determinística aplica a regra versionada e explica cada saída. Reservar Python para estudos de calibração em lote quando houver observações suficientes. Nenhuma dependência ou migração é necessária para ler este plano.

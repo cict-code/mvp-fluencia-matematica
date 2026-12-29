@@ -1,52 +1,37 @@
 # Arquitetura, operação e segurança
 
-## Stack escolhida
+## Componentes da aplicação
 
-- Frontend e backend web: Next.js com App Router e TypeScript, conforme o projeto já criado.
-- Persistência: PostgreSQL na Neon, acessado por Prisma.
-- Deploy planejado: Vercel.
-- PWA instalável, com execução de atividades offline e sincronização posterior.
-- Prisma, o adapter Neon e a autenticação estão configurados no código. Ainda é necessário fornecer credenciais e aplicar a migração em cada ambiente.
+| Local | Responsabilidade |
+| --- | --- |
+| [src/app](../../src/app) | Páginas e layouts do Next.js App Router, manifesto e Route Handlers em `api/`. Os grupos `(auth)` e `(game)` organizam arquivos e ficam fora da URL. |
+| [src/components](../../src/components) | Interfaces por papel, jogos, relatórios e componentes da identidade municipal. |
+| [src/lib](../../src/lib) | Regras dos jogos, sessão, autorização, consultas, correção, agregação e exportação. |
+| [prisma](../../prisma) | Schema PostgreSQL e migrações, incluindo o piloto. |
+| [public](../../public) | Ícones do manifesto, mídia e service workers do Contra o Tempo e de Vida Matemática. |
 
-## Organização sugerida
+O [package.json](../../package.json) define Node.js 22, Next.js 16.4.6, React 19.3.0 e Prisma 7. A [configuração do Next.js](../../next.config.ts) ativa Cache Components e prefetch parcial. Os comandos de desenvolvimento e build usam Webpack. A aplicação usa Prisma com adapter Neon no ambiente comum. O [piloto local](piloto-curricular.md) usa PostgreSQL com PrismaPg e socket Unix privado.
 
-- `app/`: páginas, layouts e pontos de entrada web por papel.
-- `lib/` ou `server/`: autenticação, autorização, regras de atividade, avaliação e consultas de diagnóstico executadas no servidor.
-- `prisma/`: schema e migrações quando a implementação começar.
-- `docs/`: decisões de produto e operação.
+## Controle de acesso e dados
 
-O Next.js instalado é `16.4.6`; suas convenções devem ser conferidas nos guias locais antes de codificar. A autenticação atual verifica sessão e papel no servidor e usa `proxy.ts` como filtro inicial. As APIs de coordenação e professor confirmam escola e vínculo com a turma perto da fonte de dados; o fluxo de tentativas do aluno ainda não foi implementado. O projeto tem `cacheComponents` habilitado; os layouts privados usam Suspense e não compartilham cache de dados pessoais. Veja [Autenticação e provisionamento](autenticacao-e-provisionamento.md).
+- O [proxy](../../src/proxy.ts) faz o redirecionamento inicial por sessão, papel e estado de primeiro acesso. Os layouts e serviços protegidos consultam a sessão e a conta no banco. Cada API aplica as verificações do recurso, como escola, autoria, turma ou concessão no piloto.
+- As [rotas de autenticação](autenticacao-e-provisionamento.md) usam JWT de acesso, refresh rotativo, bcrypt e cookies `HttpOnly`. Mutações das APIs autenticadas verificam origem e validam entradas. As respostas privadas das APIs usam `no-store`.
+- `AuditEvent` registra ações previstas no código, como gestão de cadastros, redefinição de senha e consultas, exportações e decisões do piloto. A correção manual também mantém revisor e horário na resposta.
+- O acesso à área pública `/sec/` é livre. Seus dados vêm do gerador fictício da própria área. A Secretaria com acesso a dados do piloto usa `/rede-piloto` e concessões por escola.
+- O gabarito dos jogos com correção imediata pode estar disponível no cliente. Em Contra o Tempo, ele integra o pacote offline. A avaliação do piloto entrega um item por vez ao aluno e mantém a correção oficial no servidor.
 
-## PWA
+## PWA e armazenamento local
 
-- O MVP deve ter manifesto web, nome, ícones, cores e modo de exibição próprios, além de layout responsivo e experiência de instalação em navegadores/dispositivos compatíveis.
-- O guia local do Next.js prevê `app/manifest.ts` ou `app/manifest.json` para o manifesto. A implementação exata será escolhida quando houver identidade visual.
-- O usuário escolheu atividades offline. O desenho de pacote local, fila e validação está em [Atividades offline e sincronização](offline-e-sincronizacao.md). A implementação não deve presumir que um manifesto, sozinho, resolve o funcionamento offline.
-- Evitar cache compartilhado de páginas privadas e dados de alunos. Proteger o uso em dispositivo compartilhado, limpar os dados locais no logout e impedir que outra conta abra a tentativa pendente. Notificações push não fazem parte do escopo definido.
-- Verificar instalação, abertura e conclusão offline em dispositivos representativos da demonstração. Login inicial, validação final, correção e XP oficial dependem do servidor.
+O [manifesto](../../src/app/manifest.ts) define ícones, modo `standalone` e abertura em `/aluno`. Cada experiência tem seu próprio contrato de armazenamento e envio. Consulte [a matriz offline](offline-e-sincronizacao.md) antes de testar instalação ou retomar atividade em aparelhos compartilhados.
 
-## Fronteiras de segurança
+## Publicação e validação
 
-- Conferir permissões no servidor em cada leitura, alteração, abertura de atividade, envio de resposta e correção. Esconder um botão não basta.
-- Usar uma biblioteca de autenticação/sessão adequada à versão instalada em vez de improvisar cookies ou tokens. A escolha da biblioteca fica para a implementação.
-- Hash de senha com algoritmo adequado e verificação segura; nunca registrar senha ou hash em logs. A senha inicial `12345678` exige troca e deve ter uso restrito, tentativas limitadas e sessões anteriores revogadas ao redefinir.
-- Cookies de sessão seguros, inacessíveis ao JavaScript do navegador, com expiração e revogação.
-- Não enviar gabaritos ao aluno, hashes, dados de outras turmas ou relatórios completos de alunos não autorizados aos componentes do cliente. Professores autorizados recebem o gabarito das próprias atividades e questões publicadas.
-- Operações sensíveis (criar/inativar usuários, redefinir senha, corrigir subjetiva, abrir/fechar atividade) precisam de trilha de auditoria mínima: autor, alvo, ação e instante.
-- Dados de crianças: coletar apenas o necessário, restringir relatórios a pessoas autorizadas e usar dados fictícios na demonstração. Política de retenção e requisitos jurídicos/institucionais devem ser validados antes de uso real.
+[vercel.json](../../vercel.json) identifica o framework para hospedagem. Separar as credenciais de desenvolvimento e produção. O build gera o cliente Prisma. Aplicar as migrações é uma operação própria, com `DIRECT_URL` para o banco de destino. O piloto local é desabilitado em produção e na Vercel.
 
-## Dados e implantação
+Em uma cópia de desenvolvimento, `npm run lint`, `npm run build` e o comando abaixo verificam o código. O build também executa a checagem de tipos. O ensaio de migração, dados fictícios, restauração e reprodução usa `npm run pilot:verify` no ambiente descrito no [guia do piloto](piloto-curricular.md).
 
-- Usar conexão e variáveis de ambiente da Neon separadas por ambiente; credenciais não entram no Git nem em documentação preenchida.
-- Migrações Prisma versionadas e aplicadas de forma controlada; dados de demonstração são separados de dados reais.
-- Antes de publicar: testar fluxo de primeiro login, isolamento entre escolas/turmas, tentativa única, fechamento de atividade, correção subjetiva, recálculo de XP, leitura do dashboard, instalação PWA e sincronização após perda/reconexão de internet.
-- O endereço de produção, projeto Vercel, banco Neon e rotina de provisionamento inicial permanecem pendentes.
+```bash
+node --import tsx --test src/lib/*.test.ts src/lib/pilot/*.test.ts
+```
 
-## Referências locais consultadas
-
-- `node_modules/next/dist/docs/01-app/01-getting-started/02-project-structure.md`
-- `node_modules/next/dist/docs/01-app/02-guides/authentication.md`
-- `node_modules/next/dist/docs/01-app/02-guides/data-security.md`
-- `node_modules/next/dist/docs/01-app/02-guides/authentication-with-cache-components.md` (consultar em detalhe ao implementar autenticação)
-- `node_modules/next/dist/docs/01-app/02-guides/progressive-web-apps.md`
-- `node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/01-metadata/manifest.md`
+Para validar um ambiente publicado, conferir o status das migrações, o login por papel, as exportações, o isolamento entre escolas e turmas e o funcionamento offline nos aparelhos previstos. Para uso com alunos identificados, as regras de acesso, retenção e operação do piloto dependem de homologação.

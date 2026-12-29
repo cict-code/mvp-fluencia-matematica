@@ -28,7 +28,7 @@ O [catálogo atual](../../../src/lib/vida-matematica.ts) aceita a conclusão dep
 | O carrinho sem saldo | Edição revisada para problemas aditivos, B2 ou B3 | A pergunta sobre 20 − 36 exige resultado negativo. Na nova versão perguntar quanto falta para 36 e permitir conferir 20 + 16. Manter o original fora da trilha avaliada. |
 | Pizza para três | B3, EF05MA03/04 e operações de partilha | Diferenciar o inteiro “uma pizza” do inteiro “pedido inteiro”. Pedir que a criança mostre por que 2/6 e 1/3 indicam a mesma parte. |
 
-O 2º recebe as quatro histórias próprias descritas nas [trilhas](02-bimestres.md). Reutilizar Souzinha, Fernanda, poses e cenários compatíveis. Manter IDs de fases antigas, conquistas e progresso. Uma edição curricular com enunciados ou gabaritos alterados recebe versão identificável. Separar identidade da fase, versão jogada, oferta para a turma e chave de recompensa. Atualização de arte não concede XP de novo.
+O 2º recebe as quatro histórias próprias descritas nas [trilhas](02-bimestres.md). Reutilizar Souzinha, Mariana, poses e cenários compatíveis. Manter IDs de fases antigas, conquistas e progresso. Uma edição curricular com enunciados ou gabaritos alterados recebe versão identificável. Separar identidade da fase, versão jogada, oferta para a turma e chave de recompensa. Atualização de arte não concede XP de novo.
 
 ### Como criar uma fase
 

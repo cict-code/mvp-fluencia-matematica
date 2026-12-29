@@ -1,11 +1,13 @@
 "use client";
-import { useState, useRef, useTransition } from "react";
+import { useEffect, useId, useState, useRef, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Icon } from "@/components/icons";
+import { ModalLayer } from "@/components/modal-layer";
 import type { PilotData } from "@/lib/pilot/server";
 import { chapters, matchesChapter } from "@/lib/pilot/chapters";
 import { strategies } from "@/lib/pilot/analysis";
+import { PlanningHelp } from "./planning-help";
 import { Studio } from "./studio";
 import type { StaffGroup } from "@/lib/pilot/exam-server";
 import { Lab, RatingGuide } from "./lab";
@@ -13,7 +15,10 @@ import s from "./pilot.module.css";
 
 type Group = PilotData["classes"][number];
 type Item = PilotData["placements"][number];
-export type Save = (payload: Record<string, unknown>) => Promise<boolean>;
+export type Save = (
+  payload: Record<string, unknown>,
+  onError?: (message: string) => void,
+) => Promise<boolean>;
 type Actions = { save: Save; busy: boolean };
 const labels = { PLANNED: "Planejada", TAUGHT: "Trabalhada", OPEN: "Pendente" };
 const short = (day: string) => day.slice(5).split("-").reverse().join("/");
@@ -54,11 +59,24 @@ export function Matrix({
       ? "Avaliações"
       : "Planejamento",
   );
+  const [showLab, setShowLab] = useState(false);
+  useEffect(() => {
+    if (!data.teacher) return;
+    function toggleLab(event: KeyboardEvent) {
+      if (!event.ctrlKey || !event.shiftKey || event.altKey || event.metaKey || event.key.toLowerCase() !== "l") return;
+      event.preventDefault();
+      if (event.repeat) return;
+      setShowLab((visible) => !visible);
+      if (showLab) open((current) => current === "Laboratório 2AFM" ? "Planejamento" : current);
+    }
+    window.addEventListener("keydown", toggleLab);
+    return () => window.removeEventListener("keydown", toggleLab);
+  }, [data.teacher, showLab]);
   const [pending, start] = useTransition();
   const [sending, setSending] = useState(false);
   const lock = useRef(false);
   const busy = pending || sending;
-  const save: Save = async (payload) => {
+  const save: Save = async (payload, onError) => {
     if (lock.current || busy) return false;
     lock.current = true;
     setSending(true);
@@ -75,7 +93,9 @@ export function Matrix({
       toast.success("Salvo no piloto local.");
       return true;
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Falha ao salvar.");
+      const message = error instanceof Error ? error.message : "Falha ao salvar.";
+      if (onError) onError(message);
+      else toast.error(message);
       return false;
     } finally {
       lock.current = false;
@@ -85,6 +105,18 @@ export function Matrix({
   if (!group)
     return <p>Nenhuma turma de 2º ou 5º ano vinculada ao seu perfil.</p>;
   const roster = staff.find((s) => s.id === group.id);
+  function syncAssessmentUrl(tab: string, classId: string, bimestre: number) {
+    if (!data.teacher) return;
+    const url = new URL(window.location.href);
+    if (tab === "Avaliações") {
+      url.searchParams.set("aba", "avaliacoes");
+      url.searchParams.set("turma", classId);
+      url.searchParams.set("bimestre", String(bimestre));
+    } else if (url.searchParams.get("aba") === "avaliacoes") {
+      url.searchParams.delete("aba");
+    } else return;
+    window.history.replaceState(null, "", url);
+  }
   const grade = group.gradeYear === 2 ? 2 : 5;
   const items = data.placements.filter((i) => i.grade === grade);
   return (
@@ -92,7 +124,10 @@ export function Matrix({
       <div className={s.head}>
         <div>
           <span className={s.kicker}>Piloto local · Dados fictícios</span>
-          <h1>Matriz curricular</h1>
+          <div className={s.matrixTitle}>
+            <h1>Matriz curricular</h1>
+            {data.teacher && view === "Planejamento" && <PlanningHelp />}
+          </div>
           <p>
             {data.teacher
               ? "Planeje as aulas e acompanhe o que a turma já trabalhou."
@@ -105,7 +140,10 @@ export function Matrix({
             aria-label="Turma"
             disabled={busy}
             value={group.id}
-            onChange={(e) => select(e.target.value)}
+            onChange={(e) => {
+              select(e.target.value);
+              syncAssessmentUrl(view, e.target.value, term);
+            }}
           >
             {data.classes.map((c) => (
               <option key={c.id} value={c.id}>
@@ -120,13 +158,16 @@ export function Matrix({
           "Planejamento",
           ...(data.teacher ? ["Evidências"] : []),
           data.teacher ? "Avaliações" : "Apoios",
-          "Laboratório 2AFM",
+          ...(!data.teacher || showLab ? ["Laboratório 2AFM"] : []),
         ].map((tab, i) => (
           <button
             key={tab}
             disabled={busy}
             aria-pressed={view === tab}
-            onClick={() => open(tab)}
+            onClick={() => {
+              open(tab);
+              syncAssessmentUrl(tab, group.id, term);
+            }}
           >
             <Icon
               name={
@@ -168,7 +209,10 @@ export function Matrix({
         ) : (view === "Avaliações" || view === "Apoios") && roster ? (
           <Studio
             term={term}
-            choose={choose}
+            choose={(next) => {
+              choose(next);
+              syncAssessmentUrl(view, group.id, next);
+            }}
             coverage={group.coverage}
             group={roster}
             grade={grade}
@@ -179,9 +223,9 @@ export function Matrix({
           />
         ) : view === "Evidências" ? (
           <Evidence {...{ group, items }} />
-        ) : (
+        ) : view === "Laboratório 2AFM" && (!data.teacher || showLab) ? (
           <Lab {...{ grade, save, busy, runs: data.runs }} />
-        )}
+        ) : null}
       </div>
     </section>
   );
@@ -443,83 +487,184 @@ function Observation({
   save,
   busy,
 }: Actions & { group: Group; item: Item }) {
+  const [open, setOpen] = useState(false);
+  const [error, setError] = useState("");
   const id = useRef("");
+  const fieldId = useId();
+  const title = "Registrar observação formativa";
+
+  function close() {
+    id.current = "";
+    setError("");
+    setOpen(false);
+  }
+
   return (
-    <details className={s.observe}>
-      <summary>Registrar observação formativa</summary>
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault();
-          const form = e.currentTarget;
-          const fields = Object.fromEntries(new FormData(form));
-          id.current ||= crypto.randomUUID();
-          if (
-            await save({
-              kind: "observation",
-              placementId: item.id,
-              id: id.current,
-              ...fields,
-              strategy: fields.strategy || null,
-              efficiency: Number(fields.efficiency) || null,
-              flexibility: Number(fields.flexibility) || null,
-            })
-          ) {
-            id.current = "";
-            form.reset();
-            form.closest("details")!.open = false;
-          }
-        }}
+    <>
+      <button
+        type="button"
+        className={s.observe}
+        aria-haspopup="dialog"
+        disabled={busy}
+        onClick={() => setOpen(true)}
       >
-        <div className={s.tools}>
-          <label>
-            Estudante
-            <select name="studentId" required defaultValue="">
-              <option value="">Selecione</option>
-              {group.students.map((st) => (
-                <option key={st.id} value={st.id}>
-                  {st.firstName} {st.lastName}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Primeira resposta
-            <select name="answer" required defaultValue="">
-              <option value="">Selecione</option>
-              {["Acerto", "Erro", "Pista prévia", "Sem resposta"].map((a) => (
-                <option key={a}>{a}</option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Estratégia
-            <select name="strategy">
-              <option value="">Não observada</option>
-              {strategies.map((a) => (
-                <option key={a}>{a}</option>
-              ))}
-            </select>
-          </label>
-          {["efficiency", "flexibility"].map((k) => (
-            <label key={k}>
-              {k === "efficiency" ? "Eficiência" : "Flexibilidade"}
-              <select name={k}>
-                <option value="">Não observada</option>
-                {[1, 2, 3, 4].map((v) => (
-                  <option key={v} value={v}>
-                    Nível {v}
-                  </option>
+        {title}
+      </button>
+      {open && (
+        <ModalLayer
+          className={s.observationLayer}
+          label={title}
+          dismiss={() => {
+            if (!busy) close();
+          }}
+        >
+          <form
+            className={s.observationDialog}
+            onSubmit={async (e) => {
+              e.preventDefault();
+              const fields = Object.fromEntries(new FormData(e.currentTarget));
+              setError("");
+              id.current ||= crypto.randomUUID();
+              if (
+                await save(
+                  {
+                    kind: "observation",
+                    placementId: item.id,
+                    id: id.current,
+                    ...fields,
+                    strategy: fields.strategy || null,
+                    efficiency: Number(fields.efficiency) || null,
+                    flexibility: Number(fields.flexibility) || null,
+                  },
+                  setError,
+                )
+              ) {
+                close();
+              }
+            }}
+          >
+            <header className={s.observationHeader}>
+              <h2>{title}</h2>
+              <p>{group.name} · {item.term}º bimestre · {item.code} · {item.topic}</p>
+            </header>
+            <div className={s.observationBody}>
+              <div className={s.observationHelp}>
+                <p>
+                  Registre o que um estudante fez ao resolver uma atividade desta
+                  habilidade. Use o registro para escolher o que retomar ou qual
+                  desafio propor na próxima aula.
+                </p>
+                <p>
+                  Ele aparece na aba <strong>Evidências</strong> como prática
+                  formativa. No Algoritmo de Análise de Fluência Matemática
+                  (2AFM), o perfil bimestral é calculado com as respostas da prova
+                  e a revisão do professor.
+                </p>
+              </div>
+              <div className={s.observationFields}>
+                <div>
+                  <label htmlFor={fieldId + "-student"}>Estudante</label>
+                  <select
+                    id={fieldId + "-student"}
+                    name="studentId"
+                    required
+                    disabled={busy}
+                    defaultValue=""
+                  >
+                    <option value="">Selecione o estudante</option>
+                    {group.students.map((st) => (
+                      <option key={st.id} value={st.id}>
+                        {st.firstName} {st.lastName}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor={fieldId + "-answer"}>Primeira resposta</label>
+                  <select
+                    id={fieldId + "-answer"}
+                    aria-describedby={fieldId + "-answer-help"}
+                    name="answer"
+                    required
+                    disabled={busy}
+                    defaultValue=""
+                  >
+                    <option value="">Selecione o que aconteceu</option>
+                    <option>Acerto</option>
+                    <option>Erro</option>
+                    <option value="Pista prévia">
+                      Recebeu pista antes de responder
+                    </option>
+                    <option>Sem resposta</option>
+                  </select>
+                  <small id={fieldId + "-answer-help"}>
+                    Considere a resposta antes da correção. Marque pista se a ajuda
+                    indicou como resolver. Ler o enunciado em voz alta é um recurso de acesso.
+                  </small>
+                </div>
+                <div>
+                  <label htmlFor={fieldId + "-strategy"}>Estratégia</label>
+                  <select
+                    id={fieldId + "-strategy"}
+                    aria-describedby={fieldId + "-strategy-help"}
+                    name="strategy"
+                    disabled={busy}
+                  >
+                    <option value="">Não observada</option>
+                    {strategies.map((strategy) => (
+                      <option key={strategy}>{strategy}</option>
+                    ))}
+                  </select>
+                  <small id={fieldId + "-strategy-help"}>
+                    Escolha o caminho que o estudante mostrou, por exemplo, contar nos dedos ou fazer um desenho.
+                  </small>
+                </div>
+                {[
+                  [
+                    "efficiency",
+                    "Eficiência",
+                    "Como executou o caminho? Observe se precisou de ajuda e se usou passos adequados.",
+                  ],
+                  [
+                    "flexibility",
+                    "Flexibilidade",
+                    "Conseguiu mostrar outro caminho ou explicar quando usaria cada jeito?",
+                  ],
+                ].map(([name, label, help]) => (
+                  <div key={name}>
+                    <label htmlFor={fieldId + "-" + name}>{label}</label>
+                    <select
+                      id={fieldId + "-" + name}
+                      aria-describedby={fieldId + "-" + name + "-help"}
+                      name={name}
+                      disabled={busy}
+                    >
+                      <option value="">Não observada</option>
+                      {[1, 2, 3, 4].map((v) => (
+                        <option key={v} value={v}>Nível {v}</option>
+                      ))}
+                    </select>
+                    <small id={fieldId + "-" + name + "-help"}>{help}</small>
+                  </div>
                 ))}
-              </select>
-            </label>
-          ))}
-        </div>
-        <RatingGuide />
-        <button disabled={busy} className={s.primary}>
-          Salvar observação
-        </button>
-      </form>
-    </details>
+              </div>
+              <RatingGuide />
+              <p>
+                Se não houve chance de observar um campo, mantenha <strong>Não observada</strong>.
+                Ao escolher <strong>Sem resposta</strong>, registre uma estratégia ou um nível observado para salvar.
+              </p>
+            </div>
+            <footer className={s.observationFooter}>
+              {error && <p className={s.observationError} role="alert">{error}</p>}
+              <button type="button" disabled={busy} onClick={close}>Cancelar</button>
+              <button type="submit" disabled={busy} className={s.primary}>
+                {busy ? "Salvando…" : "Salvar observação"}
+              </button>
+            </footer>
+          </form>
+        </ModalLayer>
+      )}
+    </>
   );
 }
 function Evidence({ group, items }: { group: Group; items: Item[] }) {

@@ -36,7 +36,7 @@ function load(key: string): Save {
     return { character: value.character ?? null, sound: true, soundChoice: false, runs: { "feira-01": { beatIndex: value.beatIndex ?? 0, answers: value.answers ?? [] } }, completed: value.completed ?? [], pending: value.pending ? [value.pending] : [] };
   } catch { return empty; }
 }
-function nameOf(character: VidaCharacter | null) { return character === "fernanda" ? "Fernanda" : "Souzinha"; }
+function nameOf(character: VidaCharacter | null) { return character === "fernanda" ? "Mariana" : "Souzinha"; }
 function speakerName(speaker: VidaSpeaker, character: VidaCharacter | null) {
   return speaker === "protagonista" ? nameOf(character) : speaker === "feirante" ? "Dona Rosa" : speaker === "dona-bia" ? "Dona Bia" : speaker === "professora-joana" ? "Professora Joana" : speaker === "seu-mauro" ? "Seu Mauro" : speaker === "dona-lina" ? "Dona Lina" : speaker === "lia" ? "Lia" : speaker === "ravi" ? "Ravi" : "Narrador";
 }
@@ -366,7 +366,7 @@ export function VidaMatematicaGame({ pupil,studentId, firstName }: {pupil:{grade
           <div className="vida-journey-progress"><span aria-hidden="true">▥</span><strong>{completedCount} de {vidaStages.length} fases<br/>concluídas</strong></div>
           <div className="vida-map-character">
             {save.character && <Image unoptimized src={art + save.character + "-lista.webp"} alt="" width={36} height={48}/>}
-            <div><span>Personagem</span><strong>{save.character ? nameOf(save.character) : "Souzinha ou Fernanda"}</strong>
+            <div><span>Personagem</span><strong>{save.character ? nameOf(save.character) : "Souzinha ou Mariana"}</strong>
               <button type="button" onClick={() => setView("edit-character")}>{save.character ? "Trocar personagem" : "Escolher personagem"}</button>
             </div>
           </div>

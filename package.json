@@ -19,7 +19,8 @@
     "verify:flash-db": "node --env-file-if-exists=.env --import tsx scripts/verify-tabuada-flash-db.ts",
     "pilot:verify": "bash scripts/pilot-local.sh verify",
     "pilot:local": "bash scripts/pilot-local.sh",
-    "test:pilot": "node --import tsx --test src/lib/pilot/*.test.ts"
+    "test:pilot": "node --import tsx --test src/lib/pilot/*.test.ts",
+    "dev:test": "PILOT_TEST=fresh npm run pilot:local"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.1",

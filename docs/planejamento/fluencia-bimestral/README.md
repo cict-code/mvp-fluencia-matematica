@@ -1,10 +1,10 @@
 # Fluência Matemática · do MVP ao piloto curricular
 
-**Resumo para decisão · 19 de dezembro de 2026 · 2º e 5º ano do Ensino Fundamental**
+**Piloto local · 2º e 5º ano do Ensino Fundamental · quatro bimestres**
 
-A primeira entrega recomendada é **um bimestre completo nas duas séries**. A criança joga uma história adequada ao que estudou, faz uma avaliação geral e recebe uma devolutiva. O professor vê a aprendizagem observada, a evidência e uma sugestão de intervenção. A Secretaria consegue conferir de onde veio cada questão e por que o sistema sugeriu cada nível.
+O repositório já oferece **quatro bimestres para as duas séries** em um ensaio local com dados fictícios. A criança joga uma história adequada ao que estudou, faz uma avaliação geral e recebe uma devolutiva. O professor vê a aprendizagem observada, a evidência e uma sugestão de intervenção. A Secretaria consegue conferir de onde veio cada questão e por que o sistema sugeriu cada nível.
 
-O plano cobre o ano inteiro. Os exemplos, os cortes e a tecnologia sugerida ainda precisam de validação. Esta documentação não altera o sistema em uso.
+A implementação e suas condições de execução estão no [guia técnico](../../tecnico/piloto-curricular.md). Os conteúdos, cortes, critérios de acessibilidade e procedimentos para uso escolar ainda precisam de homologação.
 
 **Teste das oito etapas** · [Guia integrado, relatórios e ensaio](12-diagnostico-e-ensaio.md). A turma A permite publicar e responder. A B já tem quatro bimestres fictícios. O professor confere cada nível, simula os cortes e acompanha ações. Coordenação e Secretaria recebem indicadores protegidos.
 
@@ -39,14 +39,14 @@ A próxima ação para essa criança é pedir duas soluções para uma nova soma
 
 O protocolo define **Inicial, Em desenvolvimento, Consolidado e Avançado**. Não fixa percentuais. Para testar os valores sugeridos na reunião, a proposta usa 25% como sinal de atenção dentro do nível Inicial, 50% e 75% como entradas nos níveis seguintes e **mais de 90%** para Avançado. Para eficiência e flexibilidade, calcular a frequência com que a criança demonstra os comportamentos descritos na rubrica. Tempo isolado, XP e resposta após pista não comprovam fluência.
 
-Propor “fluência demonstrada nas tarefas do bimestre” quando os três PFMs atingirem pelo menos o nível 3 e houver evidência suficiente. Se faltar observação, mostrar **perfil parcial**. A síntese pode ficar desligada até a validação pelos especialistas.
+O motor exibe “Fluência demonstrada no recorte” quando os três PFMs atingem pelo menos o nível 3 e há evidência suficiente. Se faltar observação, mostrar **perfil parcial**. A síntese é experimental e deve passar pela validação dos especialistas.
 
 ## Como começar com segurança
 
 1. **Oficina com a rede.** Confirmar edição curricular, diferenças entre etapas e bimestres, pendências das fontes e critérios para corrigir exemplos de cada nível.
-2. **Ensaio com dados fictícios.** Construir uma missão por série, tarefa com duas estratégias, prova, revisão docente e painel. Testar 10 itens no 2º e 12 no 5º, com quatro sondagens integradas em dois momentos.
+2. **Ensaio com dados fictícios.** Percorrer uma missão por série, a sondagem de duas estratégias, a prova, a revisão docente e o painel no ambiente local. Testar 10 itens no 2º e 12 no 5º, com quatro sondagens integradas em dois momentos.
 3. **Inclusão e privacidade.** Oferecer recursos de acesso a todos. Separar apoios pedagógicos de eventual informação restrita sobre deficiência. Manter os alunos nos relatórios gerais e criar acompanhamento autorizado de barreiras e evolução, sem reduzir a pontuação pelo uso de apoio.
-4. **Tecnologia.** Manter Next.js, TypeScript, Prisma e PostgreSQL no Neon. Usar regras versionadas, correção no servidor e sincronização sem duplicação. Python pode apoiar a calibração posterior. O piloto dispensa aprendizado de máquina.
+4. **Tecnologia.** A aplicação comum usa Next.js, TypeScript, Prisma e Neon. O ensaio usa PostgreSQL local, com correção no servidor, regras versionadas e controle de reenvio. Python pode apoiar a calibração posterior. O piloto dispensa aprendizado de máquina.
 5. **Um bimestre acompanhado.** Comparar as sugestões com julgamentos docentes independentes. Medir acesso, cobertura, tempo de correção e utilidade das intervenções. Aprovar cada dimensão antes de ampliar a oferta.
 
 ## Onde aprofundar
@@ -59,6 +59,6 @@ Propor “fluência demonstrada nas tarefas do bimestre” quando os três PFMs 
 | Oito matrizes de prova e dois cadernos de referência de B1 | [04 · Avaliação bimestral](04-avaliacao.md) |
 | Critérios, percentuais, exemplos calculados e casos sem evidência | [05 · Especificação do 2AFM](05-2afm.md) |
 | Cadastro, acessibilidade, relatórios e proteção de crianças | [06 · Inclusão e dados](06-inclusao-e-dados.md) |
-| Bibliotecas, Python na Vercel, banco, eventos, escala e offline | [07 · Arquitetura](07-arquitetura.md) |
+| Bibliotecas, Python na Vercel, banco, eventos, escala e offline | [07 · Proposta de evolução da arquitetura](07-arquitetura.md) |
 | Etapas, testes, calibração e pauta para a próxima reunião | [08 · Implantação e validação](08-implantacao.md) |
 | Originais, páginas, 48 habilidades das séries e 61 descritores matemáticos do SEAMA | [09 · Índice curricular](09-indice-curricular.md) |

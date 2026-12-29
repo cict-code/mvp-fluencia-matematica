@@ -112,6 +112,7 @@ export async function staffExams(user: User) {
     where,
     select: {
       id: true,
+      name: true,
       gradeYear: true,
       academicYear: true,
       students: {
@@ -123,16 +124,32 @@ export async function staffExams(user: User) {
       },
       pilotExams: {
         where: teacher ? {} : { id: { in: [] } },
-        include: { attempts: { where: { status: { not: "INVALID" } } } },
+        include: {
+          attempts: {
+            where: { status: { not: "INVALID" } },
+            select: {
+              studentId: true,
+              submittedAt: true,
+              variant: true,
+              entries: true,
+              status: true,
+              deadline: true,
+            },
+          },
+        },
       },
     },
   });
   return groups.map((g) => ({
     id: g.id,
+    name: g.name,
     previews: teacher
       ? [1, 2, 3, 4].map((term) => {
           const saved = g.pilotExams.find(
-            (e) => e.term === term && e.academicYear === g.academicYear,
+            (e) =>
+              e.term === term &&
+              e.academicYear === g.academicYear &&
+              e.grade === g.gradeYear,
           );
           if (saved) return saved.forms as Forms;
           const grade = g.gradeYear as Grade;
@@ -152,32 +169,105 @@ export async function staffExams(user: User) {
       };
     }),
     exams: (g.pilotExams ?? [])
-      .filter((e) => e.academicYear === g.academicYear)
+      .filter(
+        (e) => e.academicYear === g.academicYear && e.grade === g.gradeYear,
+      )
       .map((exam) => ({
         term: exam.term,
         version: exam.version,
         attempts: exam.attempts
           .filter((a) => g.students.some((s) => s.id === a.studentId))
           .map((a) => {
-            const submitted = !!a.submittedAt;
+            const items = (exam.forms as Forms)[a.variant as Variant];
             return {
-              id: a.id,
               studentId: a.studentId,
-              revision: a.revision,
               variant: a.variant,
-              deadline: a.deadline.toISOString(),
               status: a.status,
-              count: (a.entries as Entry[]).length,
-              items: submitted ? itemsOf({ ...a, exam }) : [],
-              entries: submitted ? (a.entries as Entry[]) : [],
-              review: a.review as Review | null,
-              result: a.result as ReturnType<typeof score> | null,
+              expired: !a.submittedAt && a.deadline <= new Date(),
+              correct: a.submittedAt
+                ? correctCount(items, a.entries as Entry[])
+                : null,
+              total: items.length,
             };
           }),
       })),
   }));
 }
 export type StaffGroup = Awaited<ReturnType<typeof staffExams>>[number];
+function correctCount(items: Forms["A"], entries: Entry[]) {
+  const choices = new Map(entries.map((entry) => [entry.id, entry.choice]));
+  return items.filter((item) => choices.get(item.id) === item.correct).length;
+}
+
+export async function studentAssessment(
+  user: User,
+  classId: string,
+  term: number,
+  studentId: string,
+) {
+  if (user.role !== "TEACHER") return deny();
+  const group = await prisma.schoolClass.findFirst({
+    where: { ...scope(user), id: classId },
+    select: {
+      id: true,
+      name: true,
+      academicYear: true,
+      gradeYear: true,
+      students: {
+        where: { ...active, id: studentId, schoolId: user.schoolId },
+        select: { firstName: true, lastName: true },
+      },
+      accessPlans: {
+        where: { studentId },
+        select: { supports: true, validUntil: true },
+      },
+      pilotExams: {
+        where: { term },
+        include: {
+          attempts: { where: { studentId, status: { not: "INVALID" } } },
+        },
+      },
+    },
+  });
+  if (!group || !group.students[0]) return null;
+  const exam = group.pilotExams.find(
+    (e) => e.academicYear === group.academicYear && e.grade === group.gradeYear,
+  );
+  const a = exam?.attempts[0];
+  const plan = group.accessPlans[0];
+  const items = a && exam ? itemsOf({ ...a, exam }) : [];
+  const entries = a?.submittedAt ? (a.entries as Entry[]) : [];
+  return {
+    className: group.name,
+    student: {
+      id: studentId,
+      name: [group.students[0].firstName, group.students[0].lastName].join(" "),
+      supports: plan?.supports ?? [],
+      validUntil: plan?.validUntil.toISOString().slice(0, 10) ?? "",
+    },
+    published: !!exam,
+    attempt: a
+      ? {
+          id: a.id,
+          revision: a.revision,
+          variant: a.variant,
+          status: a.status,
+          deadline: a.deadline.toISOString(),
+          expired: !a.submittedAt && a.deadline <= new Date(),
+          count: (a.entries as Entry[]).length,
+          total: items.length,
+          correct: a.submittedAt ? correctCount(items, entries) : null,
+          entries,
+          items: a.submittedAt ? items : [],
+          review: a.review as Review | null,
+          result: a.result as ReturnType<typeof score> | null,
+        }
+      : null,
+  };
+}
+export type StudentAssessment = NonNullable<
+  Awaited<ReturnType<typeof studentAssessment>>
+>;
 export async function applyExam(user: User, raw: unknown) {
   if (
     !pilotEnabled() ||

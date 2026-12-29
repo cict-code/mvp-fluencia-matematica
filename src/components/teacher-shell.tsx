@@ -43,7 +43,7 @@ export function TeacherShell({
     pathname.startsWith("/professor/dashboard") ||
     pathname === rouletteReportPath ||
     pathname === "/professor/fluencia" ||
-    pathname === "/professor/matriz-curricular" ? (
+    pathname.startsWith("/professor/matriz-curricular") ? (
       children
     ) : (
       <TeacherProvider identity={identity}>{children}</TeacherProvider>

@@ -1,6 +1,7 @@
 "use client";
 import { Visual } from "./visual";
 import Link from "next/link";
+import { Icon } from "@/components/icons";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import type {
@@ -74,21 +75,31 @@ export function Reports({ options, role }: { options: Options; role: string }) {
     "/matriz-curricular?turma=" +
     group +
     "&bimestre=" +
-    term +
-    (teacher ? "&aba=avaliacoes" : "");
+    term;
   if (!year) return <p>Nenhuma turma autorizada para este piloto.</p>;
   return (
     <div className={s.root}>
       <header className={s.line}>
         <div>
           <small>PILOTO LOCAL · DADOS FICTÍCIOS</small>
-          <h1>
-            {teacher
-              ? "Diagnóstico de fluência"
-              : network
-                ? "Fluência na rede"
-                : "Fluência por turma"}
-          </h1>
+          <div className={s.title}>
+            {teacher && (
+              <Link
+                className={s.back}
+                href={matrix}
+                aria-label="Voltar à matriz curricular"
+              >
+                <Icon name="arrow" size={20} />
+              </Link>
+            )}
+            <h1>
+              {teacher
+                ? "Diagnóstico de fluência"
+                : network
+                  ? "Fluência na rede"
+                  : "Fluência por turma"}
+            </h1>
+          </div>
           <p>
             {teacher
               ? "Da prova bimestral ao próximo passo em sala."
@@ -97,7 +108,7 @@ export function Reports({ options, role }: { options: Options; role: string }) {
           </p>
         </div>
         {!network && (
-          <Link href={matrix}>
+          <Link href={teacher ? matrix + "&aba=avaliacoes" : matrix}>
             {teacher ? "Abrir avaliações" : "Abrir matriz"} →
           </Link>
         )}

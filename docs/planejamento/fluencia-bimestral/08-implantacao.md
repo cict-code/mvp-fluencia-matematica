@@ -1,5 +1,7 @@
 # Roteiro do piloto e critérios para ampliar
 
+> O ensaio local das oito etapas já está disponível. A sequência abaixo orienta a implantação acompanhada e a homologação com a rede. Para executar a versão do repositório, siga [o ensaio técnico](12-diagnostico-e-ensaio.md).
+
 [Resumo](README.md) · [Fontes](01-fontes.md) · [Avaliação](04-avaliacao.md) · [2AFM](05-2afm.md) · [Arquitetura](07-arquitetura.md)
 
 **Primeira entrega recomendada.** Fazer o percurso completo do B1 do 2º e do 5º em escala pequena. O mapa anual orienta os próximos bimestres. A expansão depende da qualidade das tarefas, da segurança e da utilidade para o professor. Os prazos abaixo são relativos, sujeitos ao calendário da rede e à capacidade da equipe.

@@ -4,7 +4,9 @@ A área `/professor` usa o login JWT existente, exige o papel `TEACHER` e usa o 
 
 | Rota | Comportamento |
 | --- | --- |
-| `/professor` | Redireciona para atividades; não há dashboard. |
+| `/professor` e `/professor/dashboard` | A entrada redireciona ao [dashboard](dashboard-professor.md), com turma, ficha dos alunos, metas, Tabuada Flash e exportações CSV/PDF. |
+| `/professor/roleta-matematica` | [Diagnóstico da Roleta](../produto/roleta-matematica.md), com recorte de turma, aluno e período e exportação CSV. |
+| `/professor/matriz-curricular` e `/professor/fluencia` | Planejamento, avaliação e diagnóstico do [piloto local](piloto-curricular.md). |
 | `/professor/atividades` | Lista atividades do professor, de todas as turmas, da mais recente à mais antiga, com busca, filtros e paginação de 8. |
 | `/professor/atividades/novo-quizz` | Salva e publica uma atividade Contra o Tempo para uma turma atribuída, com título, descrição, datas e tema opcional. Exige 10 a 30 questões objetivas ou verdadeiro/falso e mostra tempo estimado. Questões criadas na atividade começam com a série da turma selecionada. |
 | `/professor/atividades/novo-tabuada-flash` | Configura operações, tabuadas e níveis; mostra exemplos e distribuição; gera uma atividade Tabuada Flash com 10 a 30 questões fixas. Uma nova versão copia a configuração, sem editar as questões anteriores. |
@@ -18,6 +20,8 @@ Na criação da atividade, o banco global abre em gaveta à direita, com busca p
 
 A resposta subjetiva pode ter texto esperado opcional em atividades legadas. O servidor normaliza acentos, maiúsculas, pontuação e espaços; correspondência exata é correta automaticamente. As demais respostas preenchidas aguardam correção manual, que tem prioridade. A comparação não entende sinônimos, unidades ou expressões equivalentes. O banco geral só envia gabaritos aos professores; o pacote de partida do Contra o Tempo envia o gabarito ao aluno autorizado para correção offline imediata, conforme o [contrato do jogo](../produto/contra-o-tempo.md).
 
-Turmas, alunos, questões globais e atividades agora são registros do banco. O código criado para um novo aluno permite login com senha inicial `12345678` e exige troca no primeiro acesso. A exclusão lógica só é permitida sem respostas; com histórico, o aluno pode ser inativado. O professor vê apenas suas turmas e atividades. O banco global mostra publicadas de todas as escolas e rascunhos próprios.
+Turmas, alunos, questões globais e atividades agora são registros do banco. O código criado para um novo aluno permite login com senha inicial `12345678` e exige troca no primeiro acesso. A exclusão lógica só é permitida sem respostas; com histórico, o aluno pode ser inativado. Na gestão de turmas, o professor vê as turmas atribuídas. O histórico de atividades preserva os envios de suas próprias publicações. O banco global mostra publicadas de todas as escolas e rascunhos próprios.
 
 O Contra o Tempo e o Tabuada Flash enviam submissões, respostas e XP às tabelas existentes, após aplicar suas migrações. O detalhe do Tabuada Flash resume acertos e tempo por operação, tabuada, nível e aluno. Os registros fictícios que a prévia anterior guardou no navegador não são importados. A paginação e os filtros atuais são feitos no navegador após a carga autorizada; para escala maior, devem passar às consultas do servidor.
+
+Na matriz do professor, o botão **?** ao lado do título abre a ajuda do Planejamento. Ela apresenta o acompanhamento da turma e a proposta futura de liberar histórias do Vida Matemática por habilidade trabalhada. Para apresentações, **Ctrl + Shift + L** alterna a visibilidade da aba Laboratório 2AFM enquanto a matriz estiver aberta.

@@ -1,31 +1,35 @@
 # Modelo de dados
 
-O `prisma/schema.prisma` e as migrações implementam autenticação, coordenação, a área do professor e a leitura/persistência da área do aluno. O restante do domínio abaixo é proposta para as próximas etapas.
+O [schema Prisma](../../prisma/schema.prisma) define os modelos, relacionamentos, índices e restrições do PostgreSQL. As [migrações versionadas](../../prisma/migrations) acompanham autenticação, atividades, jogos e piloto. A autorização de leitura e escrita também é aplicada nos serviços.
 
-## Implementado
+## Cadastro e sessão
 
-| Entidade | Campos e relações principais |
+| Modelos | Regra |
 | --- | --- |
-| `School` | UUID, nome, endereço, INEP textual único; possui usuários, turmas, questões globais e atividades. |
-| `User` | UUID, escola opcional para admin, turma opcional para aluno, papel, email ou código de acesso, hash bcrypt, situação, primeiro acesso e opções de avatar em JSON. |
-| `AuthSession`, `LoginAttempt` | Sessões revogáveis com hash do refresh token e controle de falhas de login. |
-| `SchoolClass`, `ClassTeacher` | Turma da escola, série 1–5, ano, turno e vínculos de professores. Aluno usa `User.classId`. |
-| `AuditEvent` | Escola, autor, alvo, ação e instante. |
-| `GlobalQuestion` | Autor e escola, rascunho/publicada, tipo, enunciado, assunto, série, dificuldade, alternativas JSON, gabarito e exclusão lógica. Questões publicadas são visíveis a professores de todas as escolas. |
-| `Activity` | Professor, escola, turma, título, descrição, tema, minigame, abertura/fechamento, situação e abertura/fechamento manual. Uma atividade pertence a uma turma. O Tabuada Flash adiciona configuração JSON e arquivamento. |
-| `ActivityQuestion` | Cópia independente da questão na atividade, com posição, conteúdo e gabarito congelados; `sourceGlobalId` é só referência de origem. O Tabuada Flash adiciona os dados da expressão e do modo em JSON. |
-| `ActivitySubmission` | Um envio por aluno e atividade, com data; a unicidade é garantida por `(activityId, studentId)`. O Contra o Tempo também grava `clientAttemptId` único e `gameResult` JSONB. |
-| `XpEvent` | Lançamento de XP por aluno e turma, origem única para idempotência, atividade opcional, motivo e data. O Contra o Tempo concede XP em transação com a submissão. |
-| `ActivityAnswer` | Resposta por questão/envio, nota manual opcional, comentário, revisor e horário; chave composta `(submissionId, questionId)`. O Tabuada Flash registra também acerto, tempo, tentativas, formato e modo. |
+| `School`, `User` | Escola tem código INEP textual único. Usuário guarda papel, situação, identidade, escola conforme o papel, hash da senha e exigência de troca. Aluno usa código de acesso e pode ter avatar em JSON. |
+| `SchoolClass`, `ClassTeacher` | Turma tem escola, ano letivo, série, turno e situação. O vínculo docente é muitos para muitos. `User.classId` representa a turma atual do aluno. |
+| `AuthSession`, `LoginAttempt`, `AuditEvent` | Sessões revogáveis, limite de tentativas por identificador e auditoria das ações instrumentadas. |
 
-As APIs verificam escola, papel, autoria e vínculo da turma antes de consultar ou alterar registros. As chaves estrangeiras sozinhas não substituem essas verificações. A correção automática da subjetiva é calculada a partir do gabarito da cópia da atividade, com prioridade para a decisão manual.
+## Atividades, jogos e diagnóstico
 
-## Ainda proposto
-
-| Entidade | Finalidade |
+| Modelos | Regra |
 | --- | --- |
-| `Enrollment` | Histórico de remanejamento entre turmas. Hoje `User.classId` guarda apenas a turma atual. |
-| `Attempt` | Tentativa com início, interrupção, envio, ID local estável e sincronização offline. |
-| `PerformanceEvent` | Eventos de diagnóstico por minigame. |
+| `GlobalQuestion` | Banco global com autoria e escola, publicação, tipo, série, assunto, dificuldade e gabarito. Publicadas ficam visíveis para professores de qualquer escola. |
+| `Activity`, `ActivityQuestion` | Uma turma e um professor por atividade. A cópia de cada questão congela conteúdo e gabarito. A configuração e os dados da questão da Tabuada Flash ficam em JSON. |
+| `ActivitySubmission`, `ActivityAnswer` | Uma submissão por atividade e aluno, uma resposta por pergunta e submissão. O Contra o Tempo guarda `clientAttemptId` e o resultado. A Tabuada Flash guarda acerto e duração por item, modo, formato e tentativas. `ActivityAnswer` também suporta correção manual com revisão, observação e data. |
+| `XpEvent` | Lançamento por aluno e turma, com origem única, valor, motivo e vínculo opcional com atividade. |
+| `VidaStageCompletion` | Uma conclusão por aluno e fase, personagem, respostas, acertos e tempo. A confirmação registra o XP em transação com a conclusão. |
+| `RouletteMatch`, `RouletteRound` | Partida com turma opcional capturada no início. Cada rodada guarda posição, operação, operandos, horário, resposta, tempo e resultado. |
+| `TeacherDashboardPreference`, `TeacherDashboardGoal` | Turma selecionada pelo professor e metas de acerto e participação por professor e turma. |
 
-A estrutura dos jogos futuros e parte do diagnóstico ainda dependem de especificação. O Contra o Tempo tem regras próprias em [Contra o Tempo](../produto/contra-o-tempo.md). Para a migração do professor, veja [Backend do professor](backend-professor.md).
+## Piloto curricular
+
+| Modelos | Regra |
+| --- | --- |
+| `CurriculumSource`, `CurriculumPlacement`, `CurriculumDescriptor` | Fontes, páginas, ocorrências por série, bimestre e mês, e descritores de referência. |
+| `PilotPeriod`, `CurriculumCoverage` | Período letivo e marcação de cobertura por turma e ocorrência curricular. |
+| `PilotEvidence`, `PilotSimulation`, `PilotAccess` | Registros de prática, exercícios de calibração e apoios pedagógicos com validade. Evidência de prática tem uma oportunidade única por aluno. |
+| `PilotExam`, `PilotAttempt` | Formas congeladas na aplicação, tentativas com versão de atualização, respostas, sondagens, situação e devolutiva. A reposição preserva a tentativa anterior. |
+| `PilotGrant`, `PilotReviewLog`, `PilotFollowUp`, `PilotDecision` | Concessões da Secretaria por escola, histórico de análises, ações de acompanhamento e registro de decisões. |
+
+A série e o ano vinculados a aplicações e evidências preservam o contexto do registro. O cadastro escolar continua usando a turma atual em `User.classId`. Consulte [o piloto curricular](piloto-curricular.md) para as regras por papel e [o backend do aluno](backend-aluno.md) para persistência dos jogos.

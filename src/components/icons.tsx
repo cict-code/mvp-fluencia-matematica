@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-export type IconName = "home" | "games" | "activities" | "ranking" | "profile" | "arrow" | "lock" | "clock" | "sparkles" | "school" | "check" | "chevron" | "eye" | "eyeOff" | "logout" | "users" | "classes" | "plus" | "search" | "edit" | "trash" | "close" | "menu" | "chart" | "mail" | "calendar" | "filter" | "more";
+export type IconName = "home" | "games" | "activities" | "ranking" | "profile" | "arrow" | "lock" | "clock" | "sparkles" | "school" | "check" | "chevron" | "eye" | "eyeOff" | "logout" | "users" | "classes" | "plus" | "search" | "edit" | "trash" | "close" | "menu" | "chart" | "mail" | "calendar" | "filter" | "more" | "circle-question-mark";
 
 export function Icon({ name, size = 20, ...props }: SVGProps<SVGSVGElement> & { name: IconName; size?: number }) {
   const paths: Record<IconName, React.ReactNode> = {
@@ -31,6 +31,7 @@ export function Icon({ name, size = 20, ...props }: SVGProps<SVGSVGElement> & { 
     mail: <><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></>,
     calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></>,
     filter: <><path d="M3 5h18M6 12h12M9 19h6"/></>,
+    "circle-question-mark": <><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></>,
     more: <><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></>,
   };
   return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;

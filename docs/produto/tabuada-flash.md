@@ -10,6 +10,8 @@ O servidor valida novamente as respostas e grava acerto, tempo por questão, mod
 
 Excluir uma atividade sem respostas remove a atividade e suas questões. Havendo respostas, a ação arquiva e fecha a atividade, preservando resultados e XP. A exclusão exige confirmação. Atividades arquivadas permanecem no histórico do professor e, para quem já respondeu, no histórico do aluno.
 
+A preparação e a entrega usam a API autenticada. A versão atual mantém a partida no navegador enquanto a página está aberta, sem fila offline persistente. O XP entra no ranking após a entrega aceita.
+
 ## Rotas e verificação
 
 - `POST /api/teacher/activities/tabuada-flash`: gera e publica a atividade para uma turma atribuída.

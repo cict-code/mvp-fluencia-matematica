@@ -1,29 +1,36 @@
 # Fluência Matemática
 
-MVP de uma plataforma de atividades matemáticas gamificadas para escolas municipais. Há autenticação com Prisma, PostgreSQL Neon, JWT e refresh token. Contra o Tempo e Tabuada Flash são jogáveis e salvam resultados no banco. O professor acompanha turmas e alunos em um dashboard de diagnóstico com exportação CSV e PDF.
+Plataforma web de prática de matemática para escolas municipais. Alunos jogam, acompanham o progresso e consultam o ranking da turma. Professores publicam atividades, corrigem respostas e consultam diagnósticos. A coordenação gerencia usuários e turmas e exporta indicadores da própria escola.
 
-## Executar
+A aplicação oferece Contra o Tempo, Tabuada Flash, Vida Matemática e Roleta Matemática. O piloto curricular local cobre o 2º e o 5º ano nos quatro bimestres, com trilhas, avaliações e diagnóstico experimental pelo Algoritmo de Análise de Fluência Matemática (2AFM).
+
+## Executar a aplicação
+
+Use Node.js 22, conforme [package.json](package.json). Copie `.env.example` para `.env` e preencha `DATABASE_URL`, `DIRECT_URL` e `JWT_SECRET`. Confira se as duas URLs apontam para o mesmo banco de desenvolvimento. O comando de migração grava no banco indicado por `DIRECT_URL`.
 
 ```bash
-npm install
+npm ci
 npm run db:generate
 npm run db:migrate
 npm run dev
 ```
 
-Antes, copie `.env.example` para `.env` e configure as conexões Neon e `JWT_SECRET`. Use `npm run create-school` e `npm run create-user -- student|teacher|coordinator|admin` para provisionar contas. Entre em `/login` com email ou código de aluno e senha. Consulte [autenticação e provisionamento](docs/tecnico/autenticacao-e-provisionamento.md).
+Acesse [o login local](http://localhost:3000/login). Para criar uma escola e suas contas, siga [autenticação e provisionamento](docs/tecnico/autenticacao-e-provisionamento.md).
 
-## Rotas disponíveis
+## Executar o piloto curricular local
 
-- `/aluno` — início, posição, XP, patente, atividade e histórico.
-- `/aluno/vitrine` — jogos disponíveis e bloqueados.
-- `/aluno/atividades` — atividade em andamento e histórico.
-- `/aluno/ranking` — classificação da turma.
-- `/aluno/perfil` — editor de avatar SVG.
-- `/coordenacao` — painel demonstrativo da coordenação, restrito ao papel de coordenador.
-- `/professor` — dashboard inicial com diagnóstico da turma e do aluno, metas, tendências e relatórios; atividades, banco global de questões, turmas e correção integrados ao banco.
-- `/admin` — página de chegada para contas administrativas.
-- `/login` — autenticação real; primeiro acesso exige troca de senha.
+Em Linux com Node.js 22, Bash, OpenSSL e ferramentas do PostgreSQL instalados, execute `npm ci` e `npm run pilot:local`. Informe uma senha descartável para as contas fictícias e abra [o login do piloto](http://127.0.0.1:3102/login). O inicializador configura um banco local isolado. Consulte [o guia técnico do piloto](docs/tecnico/piloto-curricular.md) e [o roteiro integrado](docs/planejamento/fluencia-bimestral/12-diagnostico-e-ensaio.md).
 
-As decisões de produto estão em [docs/README.md](docs/README.md).
-As definições e limites do dashboard, assim como a preparação para Vercel, estão em [docs/tecnico/dashboard-professor.md](docs/tecnico/dashboard-professor.md).
+## Pontos de entrada
+
+| Rota | Uso |
+| --- | --- |
+| `/login` | Email ou código de aluno. Contas novas passam pela troca obrigatória de senha. |
+| `/aluno` | Progresso, vitrine, atividades, ranking da turma e editor de avatar. |
+| `/professor` | Dashboard, atividades, banco de questões, turmas e diagnóstico da Roleta. |
+| `/coordenacao` | Indicadores, relatórios, alertas, usuários e turmas da escola. |
+| `/sec/` | Portal público de demonstração com nove escolas fictícias e exportações. |
+| `/rede-piloto` | Relatórios agregados das escolas concedidas à conta da Secretaria no piloto local. |
+| `/admin` | Página de chegada para o papel de administrador. |
+
+Consulte [o índice da documentação](docs/README.md) para regras, arquitetura, contratos e verificação.

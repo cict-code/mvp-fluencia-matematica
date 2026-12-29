@@ -18,11 +18,11 @@ Ao abrir o jogo online, o servidor entrega todas as questões e um ticket assina
 
 **Limite de integridade:** a correção imediata e os sons de acerto/erro sem rede exigem que o gabarito esteja no dispositivo. O servidor recalcula acertos, XP e relógio e rejeita sequências inválidas, mas não consegue provar que o relógio ou o gabarito não foram manipulados em um navegador offline. O bônus de tempo fica limitado a 20% do XP das questões, e toda atividade aceita apenas uma submissão. Para avaliações de alta exigência, será necessário um modo exclusivamente online com cronômetro e correção no servidor.
 
-O ticket pode ser sincronizado até 24 horas após o fechamento programado (ou 24 horas após a preparação, caso o professor tenha reaberto manualmente). Isso permite terminar uma partida preparada antes do fechamento. Uma segunda tentativa em outro aparelho recebe conflito; a primeira submissão confirmada prevalece. Reenvio com o mesmo `clientAttemptId` devolve o resultado existente. Ao sair da conta, o app avisa sobre envio pendente e limpa o armazenamento local do jogo. O cache e o armazenamento do navegador podem ser apagados pelo sistema; um resultado nunca enviado não é recuperável pelo servidor.
+O ticket expira 24 horas depois do maior entre o horário de preparação e o fechamento programado. Uma atividade reaberta manualmente após o prazo original, por exemplo, dá 24 horas a partir da preparação. Isso permite terminar uma partida preparada antes do fechamento. Uma segunda tentativa em outro aparelho recebe conflito; a primeira submissão confirmada prevalece. Reenvio com o mesmo `clientAttemptId` devolve o resultado existente. Ao sair da conta, o app avisa sobre envio pendente e limpa o armazenamento local do jogo. O cache e o armazenamento do navegador podem ser apagados pelo sistema; um resultado nunca enviado não é recuperável pelo servidor.
 
 ## Implementação
 
-- `GET /api/student/games/contra-o-tempo/[id]`: valida sessão, escola, turma, estado aberto e ausência de submissão; entrega pacote e ticket sem cache HTTP.
+- `GET /api/student/games/contra-o-tempo/[id]`: valida sessão, escola e turma. Retorna o resultado de submissão existente ou, enquanto a atividade estiver aberta, entrega pacote e ticket sem cache HTTP.
 - `POST` na mesma rota: valida ticket, tentativa e sequência; calcula XP no servidor; grava `ActivitySubmission`, `ActivityAnswer` e `XpEvent` em transação. As restrições únicas impedem duplicação.
 - A migração `20261122120000_contra_o_tempo` adiciona `clientAttemptId` único e `gameResult` JSONB à submissão. Aplicar com `npm run db:migrate` no ambiente de destino antes de usar o jogo.
 - Assets do jogo: `public/games/contra-o-tempo/`. A tela usa CSS e os dois recortes 3D gerados para esta mecânica.

@@ -324,15 +324,77 @@
 .foot {
   margin-top: 18px;
 }
-.observe summary,
 .guide summary,
 .calendar summary {
   font-weight: 700;
   color: var(--matrix-action);
 }
-.observe .tools {
-  padding: 14px 0 0;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+.root .observationLayer[open] {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  overflow: hidden;
+}
+.observationDialog {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 720px);
+  max-height: calc(100dvh - 24px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--elevation);
+  overflow: hidden;
+}
+.observationHeader,
+.observationBody,
+.observationFooter {
+  padding: 16px clamp(14px, 3vw, 24px);
+}
+.observationHeader {
+  border-bottom: 1px solid var(--line);
+}
+.observationHeader h2 {
+  margin-bottom: 4px;
+}
+.observationBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.observationHelp {
+  display: grid;
+  gap: 8px;
+  border-radius: var(--radius);
+  background: var(--bg);
+  padding: 12px;
+}
+.observationFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.observationFields > div {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+}
+.observationFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+.root .observationError {
+  flex: 1 0 100%;
+  color: var(--danger);
+}
+@media (max-width: 540px) {
+  .observationFields {
+    grid-template-columns: 1fr;
+  }
 }
 .empty {
   text-align: center;
@@ -501,3 +563,63 @@
 .root .tabs button[aria-pressed="true"] {border-bottom:3px solid var(--primary);background:var(--info)}
 .root .periods button[aria-pressed="true"] {box-shadow:inset 0 -4px var(--accent)}
 .root .tools {gap:12px}
+
+.matrixTitle, .helpHeader, .helpFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.root button.helpTrigger {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+}
+.helpCard {
+  width: min(100%, 600px);
+  max-height: calc(100dvh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: white;
+  color: var(--ink);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--elevation);
+  overflow: hidden;
+}
+.helpHeader, .helpFooter {
+  padding: 10px 16px;
+  justify-content: space-between;
+}
+.helpFooter { border-top: 1px solid var(--line); }
+.helpFooter > span { margin-right: auto; }
+.root .helpHeader button { font-size: 21px; }
+.helpBody {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  animation: helpEnter 220ms ease-out;
+}
+@keyframes helpEnter {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .helpBody { animation: none; }
+}
+.helpScene { position: relative; height: clamp(88px, 21vh, 170px); overflow: hidden; background: var(--bg); }
+.helpScene img:first-child { object-fit: cover; }
+.helpScene img:last-child { position: absolute; right: 8%; bottom: -4%; height: 98%; width: auto; object-fit: contain; }
+.helpCopy { display: grid; gap: 10px; padding: 18px 20px; }
+
+.helpAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

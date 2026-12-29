@@ -19,7 +19,7 @@ Acesse [o login](http://127.0.0.1:3102/login). Use um perfil de navegador por pa
 |---|---|---|
 | 1 | `coordenacao@piloto.test` → Matriz curricular → Apoios | Escolher o 2º ano, habilitar menos movimento e ajustar a validade. Rever o calendário em Planejamento. |
 | 2 | `professor@piloto.test` → Matriz curricular → Avaliações | Selecionar o primeiro bimestre. Conferir os dois cadernos, páginas do programa, cobertura e apoios. Confirmar a conferência e publicar. |
-| 3 | `ITA2026.0002` → Atividades | Abrir a missão A banca das frutas, escolher Fernanda ou Souzinha, dar uma primeira resposta incorreta e concluir após a pista. Voltar às atividades. |
+| 3 | `ITA2026.0002` → Atividades | Abrir a missão A banca das frutas, escolher Mariana ou Souzinha, dar uma primeira resposta incorreta e concluir após a pista. Voltar às atividades. |
 | 4 | Mesma conta → Avaliação bimestral | Treinar os controles, iniciar, ouvir e confirmar a primeira resposta. Demonstrar uma conta, pausar, recarregar e retomar. Completar os blocos e entregar. |
 | 5 | Professor → Evidências e depois Avaliações | Comparar o registro do jogo com a prova. Abrir as sondagens, conferir os cálculos, registrar apenas as rubricas observadas e escolher a próxima ação. Salvar e liberar a orientação. |
 | 6 | Aluna → Atividades | Recarregar a tela e escolher o bimestre. O próximo passo aparece em linguagem simples, sem classificação pública. |

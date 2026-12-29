@@ -1,20 +1,15 @@
 # Área do aluno
 
-## Estado atual
+O layout exige o papel `STUDENT` e consulta dados da conta autenticada. A [camada do servidor](backend-aluno.md) valida a turma atual antes de oferecer atividades ou montar o ranking.
 
-As rotas `/aluno`, `/aluno/atividades`, `/aluno/vitrine`, `/aluno/ranking` e `/aluno/perfil` leem dados da conta autenticada no servidor. O layout exige papel `STUDENT`; consultas de atividades e ranking usam somente a turma ativa da mesma escola. Alunos sem turma veem estados vazios. O antigo módulo de dados demonstrativos foi removido.
+| Rota | Comportamento |
+| --- | --- |
+| `/aluno` | Mostra avatar, patente, XP, colocação e atividades. No piloto, dá acesso à trilha da série e às avaliações. |
+| `/aluno/vitrine` | Oferece Vida Matemática e Roleta Matemática diretamente. Contra o Tempo e Tabuada Flash são liberados quando há atividade aberta e sem envio para aquele aluno. Havendo mais de uma, o cartão leva à lista de atividades. |
+| `/aluno/atividades` | Mostra abertas, agendadas e histórico. No piloto do 2º e do 5º ano, apresenta também a jornada curricular, as avaliações e a orientação devolvida pelo professor. |
+| `/aluno/ranking` | Mostra o ranking por XP confirmado na turma atual, com avatar, primeiro nome e inicial dos colegas. |
+| `/aluno/perfil` | Edita o avatar SVG. As opções são persistidas como dados da conta. Em caso de falha, o editor avisa que não salvou. |
+| `/aluno/jogos/contra-o-tempo/[id]` e `/aluno/jogos/tabuada-flash/[id]` | Partidas abertas pela atividade da turma, em tela de jogo própria. |
+| `/aluno/jogos/vida-matematica` e `/aluno/jogos/roleta-matematica` | Aventura por fases e prática com rodadas cronometradas. |
 
-- **Início:** nome, avatar, posição da turma, XP confirmado, patente, próxima atividade aberta e histórico de envios reais.
-- **Atividades:** separa abertas, agendadas e histórico. Mostra professor, minigame, quantidade de questões e datas. O estado considera abertura/fechamento manual e janela de datas. Um envio pode aparecer como “Aguardando correção” quando há resposta subjetiva ainda não reconhecida automaticamente nem corrigida pelo professor.
-- **Ranking:** lista apenas alunos ativos da própria turma, com primeiro nome e inicial do sobrenome. XP de ranking é filtrado pela turma; empates compartilham posição e são exibidos em ordem alfabética. Sem XP confirmado, o pódio não é exibido.
-- **Perfil:** o editor SVG salva as nove opções do avatar na coluna `User.avatar` por `PUT /api/student/avatar`. A mesma escolha aparece no menu, painel, perfil e ranking, inclusive em outro dispositivo após novo carregamento. O servidor só aceita valores previstos no catálogo de opções.
-- **Patente:** calculada a partir do XP confirmado total em `src/lib/ranks.ts`. Os 18 limiares continuam provisórios até a definição das regras dos minigames.
-- **Vitrine:** usa `showcaseGames` em `src/lib/game-catalog.ts`, um array constante exportado com título, descrição e nome do arquivo do banner de cada jogo. Os PNGs ficam em `src/assets/minigame-banners/`. O banner fica em preto e branco quando não há atividade aberta e pendente de resposta para aquele jogo na turma. Uma atividade do Contra o Tempo ou Tabuada Flash abre o jogo diretamente; com várias atividades, o aluno escolhe uma na lista.
-
-## Imagens
-
-`contra-o-tempo.png` é o banner de **Contra o Tempo**. A arte usa `src/assets/hero-explorer.png` como referência de estilo: personagem 3D, cronômetro roxo e elementos matemáticos. Os recortes 3D do mascote e do troféu ficam em `public/games/contra-o-tempo/`. Também há banners para jogos futuros. Títulos e regras ficam em HTML acessível, fora das imagens.
-
-## Limites
-
-O Contra o Tempo é jogável em tela cheia em `/aluno/jogos/contra-o-tempo/[id]`; o Tabuada Flash usa `/aluno/jogos/tabuada-flash/[id]`. O XP só entra no ranking após a confirmação do servidor. Os limiares atuais de patente são provisórios. O editor de avatar mostra erro se o salvamento falhar; a escolha é otimista na tela e deve ser refeita caso o servidor a rejeite.
+Os banners dos jogos por atividade estão em [src/assets/minigame-banners](../../src/assets/minigame-banners). Os recursos usados nas partidas ficam em [public/games](../../public/games). Consulte [as condições de uso offline](offline-e-sincronizacao.md) e [o guia do piloto](piloto-curricular.md).
