@@ -24,9 +24,13 @@ O [importador](../../src/lib/pilot/catalog.ts) lê o [índice curricular](../pla
 | Coordenação | `/coordenacao/matriz-curricular` permite consultar e organizar o planejamento da escola. `/coordenacao/fluencia` apresenta indicadores agregados e protegidos. |
 | Secretaria | `/rede-piloto` apresenta agregados das escolas concedidas à conta, com exportação e registro de decisões. |
 
-Na aba **Avaliações**, o professor seleciona a turma e o bimestre. A tabela reúne todos os alunos ativos e mostra a situação da tentativa válida e o total de acertos após a entrega, inclusive respostas corretas com pista. O botão **Baixar avaliação em PDF** oferece o caderno inicial ou de reposição, com ou sem gabarito. Após a publicação, o PDF usa a versão das questões fixada para a turma.
+## Avaliações no painel do professor
 
-O nome do aluno abre `/professor/matriz-curricular/avaliacoes/[turma]/[bimestre]/[aluno]`. A ficha reúne respostas e sondagens da tentativa válida, revisão docente, resultado do 2AFM, orientação e reposição. O link **Avaliações da turma** recupera o bimestre selecionado.
+- **Localizar alunos.** Selecione a turma e o bimestre. A tabela lista os alunos ativos em ordem alfabética. Os filtros por nome e por situação podem ser combinados. A busca aceita parte do nome e ignora acentos. O ícone de interrogação ao lado do filtro explica as situações, incluindo o aviso **Prazo encerrado**, exibido junto à situação da tentativa quando o prazo termina sem entrega.
+- **Conferir os acertos.** Um traço indica que ainda não há uma tentativa entregue. Uma entrega sem acertos mostra zero. A tabela conta as respostas corretas da tentativa válida, inclusive as dadas com pista. Na ficha individual, a dimensão Precisão do 2AFM considera as respostas independentes elegíveis.
+- **Consultar ou baixar o caderno.** **Ver avaliação** abre um diálogo com questões, gabarito e cobertura curricular. É possível alternar entre a aplicação inicial e a reposição. **Baixar avaliação em PDF** permite selecionar uma dessas aplicações e escolher se o arquivo inclui o gabarito. Após a publicação, a consulta e o PDF usam as questões fixadas para a turma.
+- **Abrir a ficha individual.** Clique na linha do aluno para acessar `/professor/matriz-curricular/avaliacoes/[turma]/[bimestre]/[aluno]`. Ali ficam as respostas e sondagens da tentativa válida, a revisão docente, o resultado do 2AFM e as ações de devolutiva e reposição. **Avaliações da turma** volta à lista da mesma turma e do mesmo bimestre.
+- **Voltar do diagnóstico.** Em `/professor/fluencia`, a seta ao lado de **Diagnóstico de fluência** volta ao Planejamento. **Abrir avaliações** leva à aba Avaliações. Ambos preservam a turma e o bimestre selecionados.
 
 ## Da atividade ao diagnóstico
 
